@@ -29,3 +29,6 @@ runs/
 .DS_Store
 Thumbs.db
 *.swp
+
+## ── Legacy pipeline (main) ──
+data/features/
