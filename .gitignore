@@ -1,6 +1,37 @@
-.venv/
+## ── Raw & processed data (large binaries) ──────────────────────────────────
 data/raw/
-data/features/
+data/processed/audio16k/
+data/processed/transcripts/
+data/processed/*.npy
+data/processed/*.wav
+
+## ── Model checkpoints (can be very large) ───────────────────────────────────
+data/models/
+*.pt
+*.pth
+
+## ── Logs ────────────────────────────────────────────────────────────────────
+logs/
+*.log
+# Allow committed verification logs
+!verification/*.log
+
+## ── Python cache ────────────────────────────────────────────────────────────
 __pycache__/
 *.pyc
+*.pyo
+*.egg-info/
+.venv/
+runs/
+.pytest_cache/
+
+## ── OS / editor junk ────────────────────────────────────────────────────────
 .DS_Store
+Thumbs.db
+*.swp
+
+## ── Legacy pipeline (main) ──
+data/features/
+
+## ── Dashboard build scratch ──
+dashboard/.taste-skill/

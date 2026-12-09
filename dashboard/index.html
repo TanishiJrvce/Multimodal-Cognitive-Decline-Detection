@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en" data-radius="sharp">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cognitive decline from speech · V2 results dashboard</title>
+<meta name="description" content="Results dashboard for multimodal learning of cognitive-decline trajectories from longitudinal spontaneous speech (DementiaNet, V2 analysis).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chivo:wght@400..700&family=Chivo+Mono:wght@400..500&display=swap" rel="stylesheet">
+<style>
+/* Tokens: tasteskill deal "white-link-blue" + "chivo". Light by default; dark only when chosen. */
+:root {
+  color-scheme: light;
+  --page: #f5f5f3; --bg: #ffffff; --surface: #f3f3f1; --ink: #141414; --muted: #6a6a6a; --line: #e7e7e4; --grid: #efefec;
+  --accent: #1a4be0; --accent-soft: #e8eefc; --accent-ink: #ffffff;
+  --series-1: #257de0; --series-2: #f47230;
+  --pos: #d4393a; --neg: #2370cd; --mid: #bdbdbd;
+  --dim: #c2c2c0; --dim-2: #8c8c8a;
+  --font: "Chivo", system-ui, sans-serif; --mono: "Chivo Mono", ui-monospace, Menlo, monospace;
+  --r: 14px; --r-s: 8px; --side: 264px; --gut: clamp(24px, 3.2vw, 64px); --gap: clamp(20px, 1.6vw, 32px);
+  --shadow: 0 1px 2px rgba(20,20,20,.04), 0 8px 24px rgba(20,20,20,.04);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0e0e0e; --bg: #171717; --surface: #202020; --ink: #f0f0f0; --muted: #9c9c9c; --line: #2a2a2a; --grid: #232323;
+  --accent: #6f8fff; --accent-soft: #1d2440; --accent-ink: #0b0b0b;
+  --series-1: #338ced; --series-2: #e76624;
+  --pos: #eb6263; --neg: #519ced; --mid: #4a4a4a;
+  --dim: #606060; --dim-2: #8f8f8f;
+  --shadow: none;
+}
+*{box-sizing:border-box} html,body{margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--page);color:var(--ink);font:400 16px/1.6 var(--font);-webkit-font-smoothing:antialiased}
+.skip-link{position:absolute;left:-999px;top:8px;background:var(--accent);color:var(--accent-ink);padding:8px 12px;z-index:20;border-radius:var(--r-s)}
+.skip-link:focus{left:16px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* sidebar */
+aside.side{position:fixed;inset:0 auto 0 0;width:var(--side);background:var(--bg);border-right:1px solid var(--line);padding:28px 20px;display:flex;flex-direction:column;gap:28px;z-index:10;overflow-y:auto}
+.mark{display:flex;align-items:center;gap:10px;font-weight:500;letter-spacing:-.01em;font-size:17px;padding:0 8px}
+.mark i{width:24px;height:24px;border-radius:50%;border:2px solid var(--accent);position:relative;display:block;flex-shrink:0}
+.mark i::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--accent)}
+nav.jump{display:flex;flex-direction:column;gap:2px}
+nav.jump a{display:flex;gap:12px;align-items:baseline;color:var(--muted);text-decoration:none;font-size:15px;padding:9px 10px;border-radius:var(--r-s);transition:color .15s,background .15s}
+nav.jump a span{font:500 12px var(--mono);color:var(--dim-2)}
+nav.jump a:hover{color:var(--ink);background:var(--surface)}
+nav.jump a.on{color:var(--accent);background:var(--accent-soft)} nav.jump a.on span{color:var(--accent)}
+.side-h{font-size:12px;font-weight:500;color:var(--muted);padding:0 10px;margin:0 0 6px}
+.facts{list-style:none;margin:0;padding:0 10px}
+.facts li{display:flex;justify-content:space-between;gap:8px;font-size:14px;padding:6px 0;color:var(--muted)}
+.facts li b{font:500 14px var(--mono);color:var(--ink)}
+.side-foot{margin-top:auto;padding:0 8px}
+.btn{font:500 14px var(--font);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-s);padding:9px 14px;cursor:pointer;transition:transform .12s,background .15s;width:100%}
+.btn:hover{transform:translateY(-1px)} .btn:active{transform:translateY(1px)}
+
+/* page */
+.page{margin-left:var(--side);padding:0 var(--gut)}
+.hero{padding:clamp(48px,6vw,96px) 0 clamp(32px,3vw,48px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--gap) clamp(32px,5vw,96px);align-items:end}
+.eyebrow{font:500 13px var(--mono);color:var(--accent);margin:0 0 20px}
+h1{font-weight:400;font-size:clamp(36px,3.6vw,64px);line-height:1.04;letter-spacing:-.04em;margin:0}
+.lede{font-size:18px;line-height:1.65;margin:0;color:var(--ink);max-width:60ch}
+.lede .muted{color:var(--muted)}
+
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--gap);margin:0 0 clamp(48px,5vw,88px)}
+.kpi{background:var(--bg);border-radius:var(--r);padding:26px 26px 24px;box-shadow:var(--shadow);transition:transform .2s}
+.kpi:hover{transform:translateY(-2px)}
+.kpi .k{font-size:14px;font-weight:500;color:var(--muted);margin:0 0 18px}
+.kpi .v{font-size:clamp(34px,2.7vw,46px);line-height:1;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.kpi .v small{font-size:15px;color:var(--muted);letter-spacing:0;margin-left:6px;white-space:nowrap}
+.kpi .v small.sd{display:block;margin:10px 0 0;font-family:var(--mono);font-size:13px}
+.kpi .s{font-size:14px;color:var(--muted);margin:14px 0 0}
+.kpi.lead{background:var(--accent);box-shadow:none}
+.kpi.lead .k,.kpi.lead .s,.kpi.lead .v small{color:color-mix(in srgb,var(--accent-ink) 78%,transparent)} .kpi.lead .v{color:var(--accent-ink)}
+
+main{counter-reset:sec}
+section.block{padding:clamp(40px,4vw,72px) 0 0;scroll-margin-top:24px;counter-increment:sec}
+section.block>h2{font-weight:400;font-size:clamp(26px,2vw,34px);letter-spacing:-.03em;line-height:1.2;margin:0;max-width:62ch}
+section.block>h2::before{content:"0" counter(sec);display:block;font:500 13px var(--mono);color:var(--accent);letter-spacing:0;margin:0 0 14px}
+section.block>h2 .muted{color:var(--muted);display:block}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);margin-top:clamp(24px,2.4vw,40px)}
+.c12{grid-column:span 12}.c7{grid-column:span 7}.c6{grid-column:span 6}.c5{grid-column:span 5}.c4{grid-column:span 4}
+.card{background:var(--bg);border-radius:var(--r);padding:clamp(24px,2vw,36px);min-width:0;box-shadow:var(--shadow)}
+.card-h{display:flex;align-items:flex-start;gap:16px;margin-bottom:20px}
+.card-h h3{font-weight:500;font-size:18px;letter-spacing:-.015em;margin:0}
+.card-h p{margin:6px 0 0;color:var(--muted);font-size:14px;line-height:1.55;max-width:58ch}
+.card-h .tools{margin-left:auto;display:flex;gap:8px;flex-shrink:0}
+.seg{display:inline-flex;background:var(--surface);border-radius:var(--r-s);padding:3px}
+.seg button{font:500 13px var(--font);background:transparent;color:var(--muted);border:0;padding:6px 12px;cursor:pointer;min-height:30px;border-radius:6px;transition:color .15s,background .15s}
+.seg button[aria-pressed="true"]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.seg button:hover:not([aria-pressed="true"]){color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:20px;font-size:13px;color:var(--muted);margin:0 0 12px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.sw{width:10px;height:10px;border-radius:50%;display:inline-block}
+.sw.line{height:2px;width:16px;border-radius:0}
+.sw.dash{height:0;width:16px;border-top:2px dashed var(--dim-2);border-radius:0}
+svg.chart{display:block;width:100%;height:auto;overflow:visible;font-family:var(--font)}
+svg text{fill:var(--muted);font-size:12px}
+svg text.lab{fill:var(--ink);font-size:13px}
+svg text.val{fill:var(--ink);font-size:12px;font-family:var(--mono)}
+svg .gridline{stroke:var(--grid);stroke-width:1}
+svg .ref{stroke:var(--dim-2);stroke-width:1.25;stroke-dasharray:3 4}
+svg .hit{fill:transparent;cursor:default}
+svg .row:hover .rowbg{fill:var(--surface)}
+.note{font-size:13px;line-height:1.6;color:var(--muted);margin:16px 0 0;padding-top:14px;border-top:1px solid var(--grid);max-width:90ch}
+table.data{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+table.data th{font-weight:500;color:var(--muted);text-align:left;border-bottom:1px solid var(--line);padding:10px 8px;font-size:13px}
+table.data td{border-bottom:1px solid var(--grid);padding:9px 8px}
+table.data td.n{font-family:var(--mono);font-size:13px;text-align:right} table.data th.n{text-align:right}
+.tablewrap{max-height:460px;overflow:auto}
+.tip{position:fixed;pointer-events:none;z-index:30;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.5;padding:10px 12px;border-radius:var(--r-s);max-width:280px;opacity:0;transition:opacity .1s;box-shadow:0 8px 28px rgba(0,0,0,.18)}
+.tip b{font-weight:500} .tip .m{font-family:var(--mono);font-size:12px;opacity:.8}
+.bigstat{font-size:64px;letter-spacing:-.045em;line-height:1;margin:4px 0 10px;font-variant-numeric:tabular-nums;color:var(--accent)}
+.bigstat small{font-size:20px;color:var(--muted);letter-spacing:0}
+.checklist{list-style:none;margin:0;padding:0}
+.checklist li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--grid);font-size:15px}
+.checklist li:last-child{border-bottom:0}
+.checklist li span:last-child{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.ok::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--series-1);margin-right:10px;vertical-align:middle}
+.bar-h{height:8px;background:var(--surface);border-radius:999px;overflow:hidden;margin-top:8px}
+.bar-h i{display:block;height:100%;background:var(--dim-2);border-radius:999px}
+.select{font:400 15px var(--font);color:var(--ink);background:var(--surface);border:0;border-radius:var(--r-s);padding:8px 12px;min-height:38px}
+footer{margin-top:clamp(56px,6vw,96px);padding:32px 0 48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+footer p{max-width:100ch;margin:0 0 10px}
+code{font-family:var(--mono);font-size:.9em}
+@media (max-width:1280px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.c7,.c5{grid-column:span 12}.hero{grid-template-columns:1fr}}
+@media (max-width:1000px){:root{--side:0px}aside.side{position:static;width:auto;border-right:0;border-bottom:1px solid var(--line);flex-direction:row;align-items:center;padding:14px var(--gut);gap:16px}
+  aside.side nav.jump,aside.side .side-group{display:none}.side-foot{margin:0 0 0 auto}.btn{width:auto}.c6,.c4{grid-column:span 12}}
+@media (max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.card-h{flex-wrap:wrap}.card-h .tools{margin-left:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<aside class="side">
+  <a class="skip-link" href="#top">Skip to content</a>
+  <div class="mark"><i aria-hidden="true"></i>Speech trajectories</div>
+  <nav class="jump" aria-label="Sections">
+    <a href="#models"><span>01</span>Models</a><a href="#time"><span>02</span>Temporal ordering</a><a href="#speakers"><span>03</span>Speakers</a>
+    <a href="#features"><span>04</span>Features</a><a href="#states"><span>05</span>States and data</a><a href="#checks"><span>06</span>Verification</a>
+  </nav>
+  <div class="side-group"><p class="side-h">Dataset</p><ul class="facts" id="meta"></ul></div>
+  <div class="side-foot"><button class="btn" id="theme" type="button" aria-label="Switch colour theme">Dark mode</button></div>
+</aside>
+
+<div class="page">
+<main id="top">
+  <div class="hero">
+    <div>
+      <p class="eyebrow">V2 analysis · DementiaNet · speaker-grouped 5×5 cross-validation</p>
+      <h1>Learning cognitive-decline trajectories from spontaneous speech</h1>
+    </div>
+    <p class="lede">FusionNet combines handcrafted acoustic and linguistic features with frozen WavLM and BERT embeddings. It is trained to separate the two groups and to rank each person’s later recordings above their earlier ones. <span class="muted">Every number below is read from the committed result tables. None of it supports clinical staging or diagnosis.</span></p>
+  </div>
+
+  <div class="kpis" id="kpis"></div>
+
+  <section class="block" id="models">
+    <h2>Model performance. <span class="muted">Fusion edges past the recording-quality baseline, not far.</span></h2>
+    <div class="grid">
+      <div class="card c12" id="card-models"></div>
+      <div class="card c7" id="card-folds"></div>
+      <div class="card c5" id="card-ensemble"></div>
+    </div>
+  </section>
+
+  <section class="block" id="time">
+    <h2>Temporal ordering. <span class="muted">The ranking loss is what orders a person’s recordings.</span></h2>
+    <div class="grid">
+      <div class="card c6" id="card-temporal"></div>
+      <div class="card c6" id="card-rate"></div>
+    </div>
+  </section>
+
+  <section class="block" id="speakers">
+    <h2>Speaker trajectories. <span class="muted">Held-out progression percentiles across each person’s recordings.</span></h2>
+    <div class="grid"><div class="card c12" id="card-traj"></div></div>
+  </section>
+
+  <section class="block" id="features">
+    <h2>What the models use. <span class="muted">Spectral features carry most of the attribution.</span></h2>
+    <div class="grid">
+      <div class="card c7" id="card-shap"></div>
+      <div class="card c5" id="card-family"></div>
+      <div class="card c6" id="card-groups"></div>
+      <div class="card c6" id="card-assoc"></div>
+    </div>
+  </section>
+
+  <section class="block" id="states">
+    <h2>Latent speech states and data. <span class="muted">No stable multi-state structure was found.</span></h2>
+    <div class="grid">
+      <div class="card c4" id="card-k"></div>
+      <div class="card c4" id="card-data"></div>
+      <div class="card c4" id="card-types"></div>
+    </div>
+  </section>
+
+  <section class="block" id="checks">
+    <h2>Verification. <span class="muted">Every V2 fit was reloaded and reproduced.</span></h2>
+    <div class="grid"><div class="card c12" id="card-verify"></div></div>
+  </section>
+</main>
+
+<footer><div>
+  <p>Source: <code>data/results/v2/*.csv</code>, <code>data/results/speaker_group_effects_v1.csv</code> and <code>data/processed/{manifest,recording_order}.csv</code>. Rebuild with <code>python3 dashboard/build.py</code>.</p>
+  <p>Recording order comes from filename suffix buckets and is not independently verified. ASR provenance of the transcripts is unresolved. Group contrasts are descriptive; none survives Benjamini–Hochberg correction across 37 features.</p>
+  <p>Design tokens from the tasteskill deal “white-link-blue” with Chivo; chart colours, marks and interaction follow the dataviz method.</p>
+</div></footer>
+</div>
+
+<div class="tip" id="tip" role="status" aria-live="polite"></div>
+
+<script>
+const D = {"dataset":{"recordings":275,"speakers":141,"dementia_speakers":80,"comparison_speakers":61,"dementia_recordings":126,"comparison_recordings":149,"types":[{"type":"Alzheimer","n":39},{"type":"Dementia","n":31},{"type":"Lewy body","n":6},{"type":"Parkinson","n":2},{"type":"Primary progressive aphasia","n":2}]},"models":[{"id":"V_audio","name":"FusionNet \u00b7 WavLM + features","family":"fusion","auc":0.6216,"auc_sd":0.0808,"bac":0.5801,"spk_auc":0.622,"spk_auc_sd":0.1072},{"id":"V_cls","name":"FusionNet \u00b7 all streams, classification only","family":"fusion","auc":0.6367,"auc_sd":0.0786,"bac":0.5851,"spk_auc":0.6441,"spk_auc_sd":0.1003},{"id":"V_feat","name":"FusionNet \u00b7 features only","family":"fusion","auc":0.5345,"auc_sd":0.0716,"bac":0.5169,"spk_auc":0.5404,"spk_auc_sd":0.0989},{"id":"V_joint","name":"FusionNet \u00b7 all streams + ranking","family":"fusion","auc":0.628,"auc_sd":0.0971,"bac":0.5718,"spk_auc":0.6377,"spk_auc_sd":0.1148},{"id":"V_text","name":"FusionNet \u00b7 BERT + features","family":"fusion","auc":0.5843,"auc_sd":0.07,"bac":0.54,"spk_auc":0.5989,"spk_auc_sd":0.0859},{"id":"B1_rule","name":"Rule baseline","family":"baseline","auc":0.5746,"auc_sd":0.0917,"bac":0.5396,"spk_auc":null,"spk_auc_sd":null},{"id":"B2_acoustic","name":"Logistic \u00b7 acoustic","family":"baseline","auc":0.5847,"auc_sd":0.0564,"bac":0.5538,"spk_auc":null,"spk_auc_sd":null},{"id":"B3_linguistic","name":"Logistic \u00b7 linguistic","family":"baseline","auc":0.4651,"auc_sd":0.0798,"bac":0.4841,"spk_auc":null,"spk_auc_sd":null},{"id":"B4_RF","name":"Random forest \u00b7 handcrafted","family":"baseline","auc":0.5914,"auc_sd":0.0815,"bac":0.5673,"spk_auc":null,"spk_auc_sd":null},{"id":"B5_SVM","name":"SVM \u00b7 handcrafted","family":"baseline","auc":0.5982,"auc_sd":0.0796,"bac":0.5733,"spk_auc":null,"spk_auc_sd":null},{"id":"B6_GBM","name":"Gradient boosting \u00b7 handcrafted","family":"baseline","auc":0.5433,"auc_sd":0.0746,"bac":0.5325,"spk_auc":null,"spk_auc_sd":null},{"id":"B7_quality_RF","name":"Quality-only random forest","family":"quality","auc":0.6099,"auc_sd":0.068,"bac":0.5869,"spk_auc":null,"spk_auc_sd":null}],"folds":{"V_audio":[{"seed":0,"fold":0,"auc":0.5213},{"seed":0,"fold":1,"auc":0.4947},{"seed":0,"fold":2,"auc":0.6187},{"seed":0,"fold":3,"auc":0.6173},{"seed":0,"fold":4,"auc":0.6233},{"seed":1,"fold":0,"auc":0.5787},{"seed":1,"fold":1,"auc":0.5973},{"seed":1,"fold":2,"auc":0.7173},{"seed":1,"fold":3,"auc":0.8408},{"seed":1,"fold":4,"auc":0.5707},{"seed":2,"fold":0,"auc":0.7},{"seed":2,"fold":1,"auc":0.6293},{"seed":2,"fold":2,"auc":0.564},{"seed":2,"fold":3,"auc":0.4708},{"seed":2,"fold":4,"auc":0.5893},{"seed":3,"fold":0,"auc":0.64},{"seed":3,"fold":1,"auc":0.5756},{"seed":3,"fold":2,"auc":0.5507},{"seed":3,"fold":3,"auc":0.5853},{"seed":3,"fold":4,"auc":0.7147},{"seed":4,"fold":0,"auc":0.6373},{"seed":4,"fold":1,"auc":0.6883},{"seed":4,"fold":2,"auc":0.7213},{"seed":4,"fold":3,"auc":0.6187},{"seed":4,"fold":4,"auc":0.6733}],"V_cls":[{"seed":0,"fold":0,"auc":0.572},{"seed":0,"fold":1,"auc":0.564},{"seed":0,"fold":2,"auc":0.5933},{"seed":0,"fold":3,"auc":0.6013},{"seed":0,"fold":4,"auc":0.6432},{"seed":1,"fold":0,"auc":0.6973},{"seed":1,"fold":1,"auc":0.5867},{"seed":1,"fold":2,"auc":0.7253},{"seed":1,"fold":3,"auc":0.8011},{"seed":1,"fold":4,"auc":0.544},{"seed":2,"fold":0,"auc":0.68},{"seed":2,"fold":1,"auc":0.6773},{"seed":2,"fold":2,"auc":0.632},{"seed":2,"fold":3,"auc":0.4589},{"seed":2,"fold":4,"auc":0.6347},{"seed":3,"fold":0,"auc":0.6613},{"seed":3,"fold":1,"auc":0.6366},{"seed":3,"fold":2,"auc":0.6213},{"seed":3,"fold":3,"auc":0.5587},{"seed":3,"fold":4,"auc":0.8093},{"seed":4,"fold":0,"auc":0.5613},{"seed":4,"fold":1,"auc":0.7122},{"seed":4,"fold":2,"auc":0.68},{"seed":4,"fold":3,"auc":0.612},{"seed":4,"fold":4,"auc":0.6533}],"V_feat":[{"seed":0,"fold":0,"auc":0.528},{"seed":0,"fold":1,"auc":0.4587},{"seed":0,"fold":2,"auc":0.4933},{"seed":0,"fold":3,"auc":0.556},{"seed":0,"fold":4,"auc":0.6101},{"seed":1,"fold":0,"auc":0.44},{"seed":1,"fold":1,"auc":0.6053},{"seed":1,"fold":2,"auc":0.584},{"seed":1,"fold":3,"auc":0.7042},{"seed":1,"fold":4,"auc":0.524},{"seed":2,"fold":0,"auc":0.6307},{"seed":2,"fold":1,"auc":0.388},{"seed":2,"fold":2,"auc":0.576},{"seed":2,"fold":3,"auc":0.4655},{"seed":2,"fold":4,"auc":0.5533},{"seed":3,"fold":0,"auc":0.5093},{"seed":3,"fold":1,"auc":0.5716},{"seed":3,"fold":2,"auc":0.5547},{"seed":3,"fold":3,"auc":0.476},{"seed":3,"fold":4,"auc":0.444},{"seed":4,"fold":0,"auc":0.4987},{"seed":4,"fold":1,"auc":0.5756},{"seed":4,"fold":2,"auc":0.5827},{"seed":4,"fold":3,"auc":0.46},{"seed":4,"fold":4,"auc":0.5733}],"V_joint":[{"seed":0,"fold":0,"auc":0.54},{"seed":0,"fold":1,"auc":0.5413},{"seed":0,"fold":2,"auc":0.5747},{"seed":0,"fold":3,"auc":0.6053},{"seed":0,"fold":4,"auc":0.7281},{"seed":1,"fold":0,"auc":0.6747},{"seed":1,"fold":1,"auc":0.5973},{"seed":1,"fold":2,"auc":0.7027},{"seed":1,"fold":3,"auc":0.8156},{"seed":1,"fold":4,"auc":0.524},{"seed":2,"fold":0,"auc":0.7053},{"seed":2,"fold":1,"auc":0.4827},{"seed":2,"fold":2,"auc":0.5773},{"seed":2,"fold":3,"auc":0.4443},{"seed":2,"fold":4,"auc":0.7187},{"seed":3,"fold":0,"auc":0.6573},{"seed":3,"fold":1,"auc":0.6286},{"seed":3,"fold":2,"auc":0.6627},{"seed":3,"fold":3,"auc":0.5733},{"seed":3,"fold":4,"auc":0.8227},{"seed":4,"fold":0,"auc":0.5573},{"seed":4,"fold":1,"auc":0.7692},{"seed":4,"fold":2,"auc":0.6147},{"seed":4,"fold":3,"auc":0.576},{"seed":4,"fold":4,"auc":0.6053}],"V_text":[{"seed":0,"fold":0,"auc":0.532},{"seed":0,"fold":1,"auc":0.5213},{"seed":0,"fold":2,"auc":0.4827},{"seed":0,"fold":3,"auc":0.5947},{"seed":0,"fold":4,"auc":0.6247},{"seed":1,"fold":0,"auc":0.592},{"seed":1,"fold":1,"auc":0.5107},{"seed":1,"fold":2,"auc":0.6747},{"seed":1,"fold":3,"auc":0.7175},{"seed":1,"fold":4,"auc":0.5253},{"seed":2,"fold":0,"auc":0.5733},{"seed":2,"fold":1,"auc":0.5053},{"seed":2,"fold":2,"auc":0.6267},{"seed":2,"fold":3,"auc":0.5212},{"seed":2,"fold":4,"auc":0.5893},{"seed":3,"fold":0,"auc":0.5973},{"seed":3,"fold":1,"auc":0.5915},{"seed":3,"fold":2,"auc":0.664},{"seed":3,"fold":3,"auc":0.5053},{"seed":3,"fold":4,"auc":0.74},{"seed":4,"fold":0,"auc":0.492},{"seed":4,"fold":1,"auc":0.626},{"seed":4,"fold":2,"auc":0.6427},{"seed":4,"fold":3,"auc":0.556},{"seed":4,"fold":4,"auc":0.6013}],"B1_rule":[{"seed":0,"fold":0,"auc":0.4373},{"seed":0,"fold":1,"auc":0.7627},{"seed":0,"fold":2,"auc":0.6053},{"seed":0,"fold":3,"auc":0.4253},{"seed":0,"fold":4,"auc":0.6247},{"seed":1,"fold":0,"auc":0.392},{"seed":1,"fold":1,"auc":0.5547},{"seed":1,"fold":2,"auc":0.5467},{"seed":1,"fold":3,"auc":0.7029},{"seed":1,"fold":4,"auc":0.6973},{"seed":2,"fold":0,"auc":0.5813},{"seed":2,"fold":1,"auc":0.6867},{"seed":2,"fold":2,"auc":0.5147},{"seed":2,"fold":3,"auc":0.6074},{"seed":2,"fold":4,"auc":0.5373},{"seed":3,"fold":0,"auc":0.48},{"seed":3,"fold":1,"auc":0.6459},{"seed":3,"fold":2,"auc":0.4973},{"seed":3,"fold":3,"auc":0.5587},{"seed":3,"fold":4,"auc":0.5693},{"seed":4,"fold":0,"auc":0.6547},{"seed":4,"fold":1,"auc":0.5597},{"seed":4,"fold":2,"auc":0.4973},{"seed":4,"fold":3,"auc":0.5867},{"seed":4,"fold":4,"auc":0.6387}],"B2_acoustic":[{"seed":0,"fold":0,"auc":0.6093},{"seed":0,"fold":1,"auc":0.5467},{"seed":0,"fold":2,"auc":0.5653},{"seed":0,"fold":3,"auc":0.564},{"seed":0,"fold":4,"auc":0.6154},{"seed":1,"fold":0,"auc":0.4827},{"seed":1,"fold":1,"auc":0.6973},{"seed":1,"fold":2,"auc":0.5413},{"seed":1,"fold":3,"auc":0.6658},{"seed":1,"fold":4,"auc":0.5893},{"seed":2,"fold":0,"auc":0.7227},{"seed":2,"fold":1,"auc":0.5347},{"seed":2,"fold":2,"auc":0.5693},{"seed":2,"fold":3,"auc":0.6021},{"seed":2,"fold":4,"auc":0.6027},{"seed":3,"fold":0,"auc":0.5667},{"seed":3,"fold":1,"auc":0.5968},{"seed":3,"fold":2,"auc":0.5693},{"seed":3,"fold":3,"auc":0.5747},{"seed":3,"fold":4,"auc":0.552},{"seed":4,"fold":0,"auc":0.496},{"seed":4,"fold":1,"auc":0.6499},{"seed":4,"fold":2,"auc":0.552},{"seed":4,"fold":3,"auc":0.616},{"seed":4,"fold":4,"auc":0.5347}],"B3_linguistic":[{"seed":0,"fold":0,"auc":0.444},{"seed":0,"fold":1,"auc":0.5493},{"seed":0,"fold":2,"auc":0.3947},{"seed":0,"fold":3,"auc":0.4307},{"seed":0,"fold":4,"auc":0.4257},{"seed":1,"fold":0,"auc":0.3907},{"seed":1,"fold":1,"auc":0.5893},{"seed":1,"fold":2,"auc":0.5867},{"seed":1,"fold":3,"auc":0.5438},{"seed":1,"fold":4,"auc":0.4173},{"seed":2,"fold":0,"auc":0.6253},{"seed":2,"fold":1,"auc":0.364},{"seed":2,"fold":2,"auc":0.5453},{"seed":2,"fold":3,"auc":0.3355},{"seed":2,"fold":4,"auc":0.5147},{"seed":3,"fold":0,"auc":0.4987},{"seed":3,"fold":1,"auc":0.4483},{"seed":3,"fold":2,"auc":0.5133},{"seed":3,"fold":3,"auc":0.472},{"seed":3,"fold":4,"auc":0.38},{"seed":4,"fold":0,"auc":0.5173},{"seed":4,"fold":1,"auc":0.4761},{"seed":4,"fold":2,"auc":0.3973},{"seed":4,"fold":3,"auc":0.3893},{"seed":4,"fold":4,"auc":0.3773}],"B4_RF":[{"seed":0,"fold":0,"auc":0.6087},{"seed":0,"fold":1,"auc":0.4973},{"seed":0,"fold":2,"auc":0.5633},{"seed":0,"fold":3,"auc":0.5553},{"seed":0,"fold":4,"auc":0.6472},{"seed":1,"fold":0,"auc":0.52},{"seed":1,"fold":1,"auc":0.68},{"seed":1,"fold":2,"auc":0.6273},{"seed":1,"fold":3,"auc":0.7918},{"seed":1,"fold":4,"auc":0.5613},{"seed":2,"fold":0,"auc":0.6993},{"seed":2,"fold":1,"auc":0.574},{"seed":2,"fold":2,"auc":0.5453},{"seed":2,"fold":3,"auc":0.6313},{"seed":2,"fold":4,"auc":0.5613},{"seed":3,"fold":0,"auc":0.5013},{"seed":3,"fold":1,"auc":0.4164},{"seed":3,"fold":2,"auc":0.6793},{"seed":3,"fold":3,"auc":0.7067},{"seed":3,"fold":4,"auc":0.4927},{"seed":4,"fold":0,"auc":0.5633},{"seed":4,"fold":1,"auc":0.561},{"seed":4,"fold":2,"auc":0.6153},{"seed":4,"fold":3,"auc":0.6173},{"seed":4,"fold":4,"auc":0.5673}],"B5_SVM":[{"seed":0,"fold":0,"auc":0.6307},{"seed":0,"fold":1,"auc":0.4693},{"seed":0,"fold":2,"auc":0.548},{"seed":0,"fold":3,"auc":0.644},{"seed":0,"fold":4,"auc":0.7003},{"seed":1,"fold":0,"auc":0.5313},{"seed":1,"fold":1,"auc":0.668},{"seed":1,"fold":2,"auc":0.6027},{"seed":1,"fold":3,"auc":0.7427},{"seed":1,"fold":4,"auc":0.6667},{"seed":2,"fold":0,"auc":0.7633},{"seed":2,"fold":1,"auc":0.4793},{"seed":2,"fold":2,"auc":0.5627},{"seed":2,"fold":3,"auc":0.5729},{"seed":2,"fold":4,"auc":0.5653},{"seed":3,"fold":0,"auc":0.4827},{"seed":3,"fold":1,"auc":0.5053},{"seed":3,"fold":2,"auc":0.6473},{"seed":3,"fold":3,"auc":0.6587},{"seed":3,"fold":4,"auc":0.604},{"seed":4,"fold":0,"auc":0.568},{"seed":4,"fold":1,"auc":0.5146},{"seed":4,"fold":2,"auc":0.6573},{"seed":4,"fold":3,"auc":0.5793},{"seed":4,"fold":4,"auc":0.5893}],"B6_GBM":[{"seed":0,"fold":0,"auc":0.6267},{"seed":0,"fold":1,"auc":0.5987},{"seed":0,"fold":2,"auc":0.5107},{"seed":0,"fold":3,"auc":0.4987},{"seed":0,"fold":4,"auc":0.5159},{"seed":1,"fold":0,"auc":0.4347},{"seed":1,"fold":1,"auc":0.5973},{"seed":1,"fold":2,"auc":0.4907},{"seed":1,"fold":3,"auc":0.7215},{"seed":1,"fold":4,"auc":0.4413},{"seed":2,"fold":0,"auc":0.6387},{"seed":2,"fold":1,"auc":0.564},{"seed":2,"fold":2,"auc":0.484},{"seed":2,"fold":3,"auc":0.4629},{"seed":2,"fold":4,"auc":0.556},{"seed":3,"fold":0,"auc":0.4587},{"seed":3,"fold":1,"auc":0.5371},{"seed":3,"fold":2,"auc":0.5853},{"seed":3,"fold":3,"auc":0.5547},{"seed":3,"fold":4,"auc":0.5387},{"seed":4,"fold":0,"auc":0.4747},{"seed":4,"fold":1,"auc":0.6565},{"seed":4,"fold":2,"auc":0.5693},{"seed":4,"fold":3,"auc":0.6133},{"seed":4,"fold":4,"auc":0.4533}],"B7_quality_RF":[{"seed":0,"fold":0,"auc":0.6193},{"seed":0,"fold":1,"auc":0.5147},{"seed":0,"fold":2,"auc":0.718},{"seed":0,"fold":3,"auc":0.6073},{"seed":0,"fold":4,"auc":0.4894},{"seed":1,"fold":0,"auc":0.5753},{"seed":1,"fold":1,"auc":0.5953},{"seed":1,"fold":2,"auc":0.5267},{"seed":1,"fold":3,"auc":0.6983},{"seed":1,"fold":4,"auc":0.6573},{"seed":2,"fold":0,"auc":0.5607},{"seed":2,"fold":1,"auc":0.668},{"seed":2,"fold":2,"auc":0.5867},{"seed":2,"fold":3,"auc":0.618},{"seed":2,"fold":4,"auc":0.6507},{"seed":3,"fold":0,"auc":0.65},{"seed":3,"fold":1,"auc":0.7129},{"seed":3,"fold":2,"auc":0.5673},{"seed":3,"fold":3,"auc":0.6293},{"seed":3,"fold":4,"auc":0.5053},{"seed":4,"fold":0,"auc":0.6147},{"seed":4,"fold":1,"auc":0.6691},{"seed":4,"fold":2,"auc":0.574},{"seed":4,"fold":3,"auc":0.716},{"seed":4,"fold":4,"auc":0.5227}]},"ensemble":[{"id":"V_audio","auc":0.6488,"low":0.5588,"high":0.7361},{"id":"V_cls","auc":0.6799,"low":0.5865,"high":0.7668},{"id":"V_feat","auc":0.5588,"low":0.4623,"high":0.6564},{"id":"V_joint","auc":0.684,"low":0.5912,"high":0.7705},{"id":"V_text","auc":0.6178,"low":0.5213,"high":0.709},{"id":"quality_RF","auc":0.6667,"low":0.5748,"high":0.7543}],"contrasts":[{"left":"V_joint","right":"V_cls","mean_difference":0.0041,"low":-0.0152,"high":0.024},{"left":"V_joint","right":"quality_RF","mean_difference":0.0173,"low":-0.1143,"high":0.1467},{"left":"V_cls","right":"quality_RF","mean_difference":0.0132,"low":-0.1189,"high":0.1406}],"temporal":[{"id":"V_audio","split":"test","c":0.5376,"low":0.458,"high":0.6194,"n":31},{"id":"V_audio","split":"train","c":0.4941,"low":0.4575,"high":0.5285,"n":31},{"id":"V_cls","split":"test","c":0.4839,"low":0.4108,"high":0.5656,"n":31},{"id":"V_cls","split":"train","c":0.4672,"low":0.4269,"high":0.5065,"n":31},{"id":"V_feat","split":"test","c":0.529,"low":0.4452,"high":0.6129,"n":31},{"id":"V_feat","split":"train","c":0.4651,"low":0.4274,"high":0.5022,"n":31},{"id":"V_joint","split":"test","c":0.7032,"low":0.5914,"high":0.8086,"n":31},{"id":"V_joint","split":"train","c":0.9333,"low":0.9161,"high":0.95,"n":31},{"id":"V_text","split":"test","c":0.4968,"low":0.4194,"high":0.5785,"n":31},{"id":"V_text","split":"train","c":0.472,"low":0.4258,"high":0.5204,"n":31}],"perm":{"n":31,"c":0.7032,"p":0.0012},"rate":[{"id":"log_r","name":"Word rate","pct":-9.03,"low":-17.08,"high":-0.64,"p":0.0479,"q":0.0713},{"id":"log_a","name":"Delivery rate (pauses excluded)","pct":-8.18,"low":-15.45,"high":-0.19,"p":0.0535,"q":0.0713},{"id":"log_nonpause","name":"Share of time speaking","pct":-0.92,"low":-5.07,"high":2.98,"p":0.6729,"q":0.6729},{"id":"log_duration","name":"Recording duration","pct":-31.96,"low":-47.96,"high":-10.57,"p":0.0116,"q":0.0464}],"family":[{"family":"Timing","share":0.1169,"low":0.1077,"high":0.1267,"n":3},{"family":"Language","share":0.0988,"low":0.094,"high":0.1037,"n":5},{"family":"Voice","share":0.1472,"low":0.1403,"high":0.1545,"n":6},{"family":"Spectral","share":0.6371,"low":0.6244,"high":0.6499,"n":23}],"shap":[{"f":"mfcc06_mean","v":0.02623,"low":0.02373,"high":0.02899},{"f":"mfcc13_mean","v":0.02249,"low":0.02013,"high":0.02495},{"f":"mfcc08_std","v":0.01931,"low":0.01618,"high":0.02266},{"f":"pause_ratio","v":0.01888,"low":0.01736,"high":0.02043},{"f":"shimmer","v":0.01735,"low":0.01511,"high":0.01976},{"f":"mfcc09_std","v":0.01599,"low":0.01411,"high":0.01814},{"f":"pause_mean_s","v":0.01463,"low":0.01231,"high":0.01713},{"f":"mfcc06_std","v":0.0126,"low":0.01127,"high":0.01407},{"f":"mfcc03_std","v":0.01171,"low":0.0105,"high":0.01302},{"f":"mfcc08_mean","v":0.01144,"low":0.01046,"high":0.01244},{"f":"mfcc10_mean","v":0.01094,"low":0.00991,"high":0.01211},{"f":"f0_mean","v":0.0106,"low":0.00969,"high":0.01156},{"f":"mfcc05_mean","v":0.01043,"low":0.00911,"high":0.01183},{"f":"bigram_rep","v":0.0101,"low":0.00945,"high":0.01078},{"f":"mfcc07_std","v":0.00972,"low":0.00843,"high":0.01113}],"groups":[{"f":"mfcc13_mean","g":0.3327,"p":0.0531,"q":0.5457,"adj_p":0.051},{"f":"mfcc06_std","g":0.3077,"p":0.0728,"q":0.5457,"adj_p":0.0255},{"f":"mfcc10_mean","g":0.2987,"p":0.0795,"q":0.5457,"adj_p":0.0961},{"f":"pause_ratio","g":0.2888,"p":0.0824,"q":0.5457,"adj_p":0.0371},{"f":"pause_mean_s","g":0.2879,"p":0.0907,"q":0.5457,"adj_p":0.0313},{"f":"mfcc08_std","g":0.2767,"p":0.1048,"q":0.5457,"adj_p":0.0762},{"f":"mfcc08_mean","g":0.2663,"p":0.118,"q":0.5457,"adj_p":0.2256},{"f":"mfcc06_mean","g":-0.2653,"p":0.1141,"q":0.5457,"adj_p":0.0887},{"f":"mfcc09_std","g":0.1964,"p":0.2491,"q":0.8725,"adj_p":0.0917},{"f":"mfcc12_std","g":0.1901,"p":0.2592,"q":0.8725,"adj_p":0.0971},{"f":"mfcc13_std","g":0.1856,"p":0.2701,"q":0.8725,"adj_p":0.1664},{"f":"bigram_rep","g":-0.1826,"p":0.283,"q":0.8725,"adj_p":0.4102},{"f":"mfcc11_std","g":0.1598,"p":0.3482,"q":0.9054,"adj_p":0.2186},{"f":"filler_rate","g":-0.1439,"p":0.4947,"q":0.9054,"adj_p":0.5648}],"assoc":[{"f":"bigram_rep","rho":-0.4198,"p":0.0,"partial":-0.3517},{"f":"mfcc09_std","rho":-0.2885,"p":0.0005,"partial":-0.2557},{"f":"mfcc04_std","rho":-0.2623,"p":0.0017,"partial":-0.1708},{"f":"mattr50","rho":0.2446,"p":0.0036,"partial":0.2403},{"f":"speech_rate","rho":-0.2265,"p":0.0071,"partial":-0.2926},{"f":"mfcc12_std","rho":-0.2201,"p":0.009,"partial":-0.2165},{"f":"mfcc06_std","rho":-0.2177,"p":0.0098,"partial":-0.1079},{"f":"mfcc10_std","rho":-0.2092,"p":0.0131,"partial":-0.167},{"f":"mfcc08_std","rho":-0.1914,"p":0.0235,"partial":-0.1505},{"f":"mfcc13_mean","rho":0.141,"p":0.0967,"partial":0.2015}],"quality_assoc":[{"f":"log_duration","rho":-0.3052,"p":0.0002},{"f":"snr_db","rho":-0.1198,"p":0.1585},{"f":"bw99_hz","rho":-0.0659,"p":0.4392},{"f":"loudness_dbfs","rho":-0.137,"p":0.1065},{"f":"peak","rho":-0.067,"p":0.4313},{"f":"ch_corr","rho":-0.29,"p":0.0005}],"ksel":[{"k":1,"n":24},{"k":2,"n":1}],"verification":{"fits":125,"speaker_disjoint":125,"reloaded":125,"inner":125,"outer":125,"max_err":2.3834228546348868e-07},"trajectories":[{"speaker":"Aileen Hernandez","label":1,"type":"Dementia","points":[{"file":"aileenhernandez_5_1","rank":3,"pct":0.5445,"n":5},{"file":"aileenhernandez_5_2","rank":3,"pct":0.3591,"n":5},{"file":"aileenhernandez_0","rank":4,"pct":0.5055,"n":5}]},{"speaker":"Andrew Sachs","label":1,"type":"Dementia","points":[{"file":"andrewsachs_15","rank":1,"pct":0.33,"n":5},{"file":"andrewsachs_10","rank":2,"pct":0.5009,"n":5}]},{"speaker":"Antony Flew","label":1,"type":"Dementia","points":[{"file":"antonyflew_10","rank":2,"pct":0.5755,"n":5},{"file":"antonyflew_5_1","rank":3,"pct":0.4309,"n":5},{"file":"antonyflew_5_2","rank":3,"pct":0.7227,"n":5}]},{"speaker":"B B King","label":1,"type":"Dementia","points":[{"file":"bbking_15","rank":1,"pct":0.6236,"n":5},{"file":"bbking_10","rank":2,"pct":0.3982,"n":5},{"file":"bbking_0","rank":4,"pct":0.9055,"n":5}]},{"speaker":"Ben Bradlee","label":1,"type":"Alzheimer","points":[{"file":"BenBradlee_15","rank":1,"pct":0.1445,"n":5},{"file":"BenBradlee_5","rank":3,"pct":0.3736,"n":5}]},{"speaker":"Bill Buckner","label":1,"type":"Lewy body","points":[{"file":"BillBuckner_15","rank":1,"pct":0.7836,"n":5},{"file":"BillBuckner_10","rank":2,"pct":0.6555,"n":5},{"file":"BillBuckner_5","rank":3,"pct":0.8918,"n":5}]},{"speaker":"Casey Kasem","label":1,"type":"Lewy body","points":[{"file":"CaseyKasem_15","rank":1,"pct":0.5327,"n":5},{"file":"CaseyKasem_5","rank":3,"pct":0.8045,"n":5}]},{"speaker":"Charles Bronson","label":1,"type":"Alzheimer","points":[{"file":"CharlesBronson_15","rank":1,"pct":0.9255,"n":5},{"file":"CharlesBronson_10","rank":2,"pct":0.8491,"n":5}]},{"speaker":"Charmian Carr","label":1,"type":"Dementia","points":[{"file":"CharmianCarr_15","rank":1,"pct":0.4864,"n":5},{"file":"CharmianCarr_5","rank":3,"pct":0.6527,"n":5}]},{"speaker":"David Milch","label":1,"type":"Alzheimer","points":[{"file":"DavidMilch_15","rank":1,"pct":0.29,"n":5},{"file":"DavidMilch_10","rank":2,"pct":0.7464,"n":5}]},{"speaker":"David Prowse","label":1,"type":"Dementia","points":[{"file":"DavidProwse_10","rank":2,"pct":0.5982,"n":5},{"file":"DavidProwse_5","rank":3,"pct":0.4755,"n":5},{"file":"DavidProwse_0","rank":4,"pct":0.5573,"n":5}]},{"speaker":"Evelyn Keyes","label":1,"type":"Alzheimer","points":[{"file":"EvelynKeyes_10","rank":2,"pct":0.4673,"n":5},{"file":"EvelynKeyes_0","rank":4,"pct":0.3682,"n":5}]},{"speaker":"Gale Sayers","label":1,"type":"Dementia","points":[{"file":"galesayers_5_1","rank":3,"pct":0.3345,"n":5},{"file":"galesayers_5_2","rank":3,"pct":0.7045,"n":5},{"file":"galesayers_0","rank":4,"pct":0.6427,"n":5}]},{"speaker":"Iris Murdoch","label":1,"type":"Alzheimer","points":[{"file":"IrisMurdoch_10","rank":2,"pct":0.3018,"n":5},{"file":"IrisMurdoch_5","rank":3,"pct":0.5882,"n":5}]},{"speaker":"Jack Hanna","label":1,"type":"Alzheimer","points":[{"file":"JackHanna_15","rank":1,"pct":0.3145,"n":5},{"file":"JackHanna_10","rank":2,"pct":0.0209,"n":5}]},{"speaker":"Jack Webster","label":1,"type":"Alzheimer","points":[{"file":"JackWebster_10","rank":2,"pct":0.6345,"n":5},{"file":"JackWebster_5","rank":3,"pct":0.7109,"n":5}]},{"speaker":"Jesse Helms","label":1,"type":"Dementia","points":[{"file":"jessehelms_5_2","rank":3,"pct":0.9473,"n":5},{"file":"jessehelms_5_1","rank":3,"pct":0.6655,"n":5},{"file":"jessehelms_0","rank":4,"pct":0.2018,"n":5}]},{"speaker":"Jim Neidhart","label":1,"type":"Alzheimer","points":[{"file":"JimNeidhart_15","rank":1,"pct":0.2627,"n":5},{"file":"JimNeidhart_10","rank":2,"pct":0.7027,"n":5},{"file":"JimNeidhart_0","rank":4,"pct":0.9327,"n":5}]},{"speaker":"Maurice Hinchey","label":1,"type":"Dementia","points":[{"file":"mauricehinchey_5","rank":3,"pct":0.3409,"n":5},{"file":"mauricehinchey_0_1","rank":4,"pct":0.6573,"n":5},{"file":"mauricehinchey_0_2","rank":4,"pct":0.6309,"n":5}]},{"speaker":"Omar Sharif","label":1,"type":"Alzheimer","points":[{"file":"OmarSharif_10","rank":2,"pct":0.2518,"n":5},{"file":"OmarSharif_0","rank":4,"pct":0.61,"n":5}]},{"speaker":"Paul Hornung","label":1,"type":"Dementia","points":[{"file":"paulhornung_10","rank":2,"pct":0.2409,"n":5},{"file":"paulhornung_0","rank":4,"pct":0.4418,"n":5}]},{"speaker":"Peter Falk","label":1,"type":"Alzheimer","points":[{"file":"PeterFalk_15","rank":1,"pct":0.1618,"n":5},{"file":"PeterFalk_10","rank":2,"pct":0.6909,"n":5}]},{"speaker":"Peter Max","label":1,"type":"Dementia","points":[{"file":"PeterMax_15","rank":1,"pct":0.6882,"n":5},{"file":"PeterMax_10","rank":2,"pct":0.2855,"n":5}]},{"speaker":"Ray Dolby","label":1,"type":"Alzheimer","points":[{"file":"RayDolby_10","rank":2,"pct":0.4473,"n":5},{"file":"RayDolby_0","rank":4,"pct":0.6827,"n":5}]},{"speaker":"Richard Gwyn","label":1,"type":"Alzheimer","points":[{"file":"RichardGwyn_5","rank":3,"pct":0.2782,"n":5},{"file":"RichardGwyn_0","rank":4,"pct":0.6009,"n":5}]},{"speaker":"Ronald Reagan","label":1,"type":"Alzheimer","points":[{"file":"RonaldReagan_10","rank":2,"pct":0.2573,"n":5},{"file":"RonaldReagan_5","rank":3,"pct":0.2373,"n":5}]},{"speaker":"Ted Turner","label":1,"type":"Lewy body","points":[{"file":"TedTurner_5","rank":3,"pct":0.4745,"n":5},{"file":"TedTurner_0","rank":4,"pct":0.64,"n":5}]},{"speaker":"Terry Pratchett","label":1,"type":"Alzheimer","points":[{"file":"TerryPratchett_5","rank":3,"pct":0.4273,"n":5},{"file":"TerryPratchett_0","rank":4,"pct":0.3436,"n":5}]},{"speaker":"Tim Conway","label":1,"type":"Dementia","points":[{"file":"TimConway_10","rank":2,"pct":0.3236,"n":5},{"file":"TimConway_5","rank":3,"pct":0.5473,"n":5}]},{"speaker":"Tony Bennett","label":1,"type":"Alzheimer","points":[{"file":"TonyBennett_15","rank":1,"pct":0.0345,"n":5},{"file":"TonyBennett_0","rank":4,"pct":0.5064,"n":5}]},{"speaker":"Tony Parkes","label":1,"type":"Alzheimer","points":[{"file":"TonyParkes_10","rank":2,"pct":0.3291,"n":5},{"file":"TonyParkes_5","rank":3,"pct":0.6218,"n":5}]}]};
+const NS = "http://www.w3.org/2000/svg";
+const $ = s => document.querySelector(s);
+const f3 = v => v == null ? "—" : (+v).toFixed(3);
+const pct = v => (v * 100).toFixed(1) + "%";
+const nameOf = Object.fromEntries(D.models.map(m => [m.id, m.name]));
+const shortName = { V_joint: "V_joint", V_cls: "V_cls", V_audio: "V_audio", V_text: "V_text", V_feat: "V_feat", quality_RF: "Quality RF" };
+
+/* ---------- theme ---------- */
+const themeBtn = $("#theme");
+function isDark() { return document.documentElement.dataset.theme === "dark"; }
+function syncTheme() { themeBtn.textContent = isDark() ? "Light mode" : "Dark mode"; }
+themeBtn.onclick = () => { document.documentElement.dataset.theme = isDark() ? "light" : "dark"; syncTheme(); renderAll(); };
+syncTheme();
+
+/* ---------- tooltip ---------- */
+const tip = $("#tip");
+function showTip(html, e) {
+  tip.innerHTML = html; tip.style.opacity = 1;
+  const pad = 14, w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = e.clientX + pad, y = e.clientY + pad;
+  if (x + w > innerWidth - 8) x = e.clientX - w - pad;
+  if (y + h > innerHeight - 8) y = e.clientY - h - pad;
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+function hideTip() { tip.style.opacity = 0; }
+function hover(el, html) { el.addEventListener("mousemove", e => showTip(html, e)); el.addEventListener("mouseleave", hideTip); }
+
+/* ---------- svg helpers ---------- */
+function el(tag, attrs = {}, parent) {
+  const n = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) if (v != null) n.setAttribute(k, v);
+  if (parent) parent.appendChild(n);
+  return n;
+}
+function txt(parent, x, y, s, attrs = {}) { const t = el("text", { x, y, ...attrs }, parent); t.textContent = s; return t; }
+function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+function ticks(lo, hi, n = 5) {
+  const step0 = (hi - lo) / n, mag = 10 ** Math.floor(Math.log10(step0));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= step0);
+  const out = []; for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(10));
+  return out;
+}
+
+/* ---------- card scaffold with chart/table toggle ---------- */
+function card(id, { title, sub, tools = "", table }) {
+  const c = document.getElementById(id);
+  c.innerHTML = `<div class="card-h"><div><h3>${title}</h3>${sub ? `<p>${sub}</p>` : ""}</div>
+    <div class="tools">${tools}${table ? `<div class="seg" role="group" aria-label="View"><button type="button" data-v="chart" aria-pressed="true">Chart</button><button type="button" data-v="table" aria-pressed="false">Table</button></div>` : ""}</div></div>
+    <div class="body"></div><div class="tbody tablewrap" hidden></div>`;
+  const body = c.querySelector(".body"), tb = c.querySelector(".tbody");
+  if (table) {
+    tb.innerHTML = tableHTML(table);
+    c.querySelectorAll('[data-v]').forEach(b => b.onclick = () => {
+      c.querySelectorAll('[data-v]').forEach(x => x.setAttribute("aria-pressed", x === b));
+      const t = b.dataset.v === "table"; body.hidden = t; tb.hidden = !t;
+    });
+  }
+  return { c, body };
+}
+function tableHTML({ cols, rows }) {
+  return `<table class="data"><thead><tr>${cols.map(c => `<th class="${c.n ? "n" : ""}">${c.h}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${cols.map(c => `<td class="${c.n ? "n" : ""}">${c.f ? c.f(r) : r[c.k]}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+}
+
+/* ---------- interval plot: dot + whisker per row ---------- */
+function intervalPlot(container, items, o) {
+  const W = Math.max(container.clientWidth, 300), narrow = W < 560;
+  const labW = o.labW ? (narrow ? Math.min(o.labW, 150) : o.labW) : (narrow ? 130 : 230);
+  const rowH = o.rowH || 36, top = 8, bottom = 28, valW = o.valW || 64;
+  const H = top + items.length * rowH + bottom;
+  const x0 = labW + 8, x1 = W - valW;
+  const [lo, hi] = o.domain;
+  const X = v => x0 + (v - lo) / (hi - lo) * (x1 - x0);
+  const svg = el("svg", { class: "chart", viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": o.aria });
+  for (const t of ticks(lo, hi, narrow ? 4 : 6)) {
+    el("line", { class: "gridline", x1: X(t), x2: X(t), y1: top, y2: H - bottom }, svg);
+    txt(svg, X(t), H - 8, o.tick ? o.tick(t) : t, { "text-anchor": "middle" });
+  }
+  (o.refs || []).forEach(r => {
+    el("line", { class: "ref", x1: X(r.v), x2: X(r.v), y1: top - 4, y2: H - bottom }, svg);
+    if (r.label) txt(svg, X(r.v) + 4, top + 6, r.label, { style: "font-size:11px" });
+  });
+  items.forEach((d, i) => {
+    const y = top + i * rowH + rowH / 2;
+    const g = el("g", { class: "row" }, svg);
+    el("rect", { class: "rowbg", x: 0, y: y - rowH / 2, width: W, height: rowH, fill: "transparent", rx: 3 }, g);
+    const label = narrow && d.short ? d.short : d.label;
+    txt(g, labW, y + 4, label, { class: "lab", "text-anchor": "end", style: d.bold ? "font-weight:600" : null });
+    const col = d.color;
+    if (d.low != null) {
+      el("line", { x1: X(d.low), x2: X(d.high), y1: y, y2: y, stroke: col, "stroke-width": 2, "stroke-linecap": "round", opacity: .55 }, g);
+      [d.low, d.high].forEach(v => el("line", { x1: X(v), x2: X(v), y1: y - 5, y2: y + 5, stroke: col, "stroke-width": 2, opacity: .55 }, g));
+    }
+    if (o.bar) el("rect", { x: Math.min(X(o.bar), X(d.v)), y: y - 5, width: Math.abs(X(d.v) - X(o.bar)), height: 10, fill: col, opacity: .18, rx: 2 }, g);
+    if (d.v2 != null) {
+      el("line", { x1: X(d.v), x2: X(d.v2), y1: y, y2: y, stroke: css("--dim-2"), "stroke-width": 1.5 }, g);
+      el("circle", { cx: X(d.v2), cy: y, r: 5.5, fill: d.color2, stroke: css("--bg"), "stroke-width": 2 }, g);
+    }
+    el("circle", { cx: X(d.v), cy: y, r: d.bold ? 7 : 5.5, fill: col, stroke: css("--bg"), "stroke-width": 2 }, g);
+    txt(g, W - 4, y + 4, d.vtext || o.fmt(d.v), { class: "val", "text-anchor": "end" });
+    const hit = el("rect", { class: "hit", x: 0, y: y - rowH / 2, width: W, height: rowH }, g);
+    if (d.tip) hover(hit, d.tip);
+  });
+  container.replaceChildren(svg);
+}
+
+/* ---------- header bits ---------- */
+function renderHeader() {
+  const ds = D.dataset;
+  $("#meta").innerHTML = [
+    [ds.recordings, "recordings"], [ds.speakers, "speakers"], [ds.dementia_speakers, "dementia group"], [ds.comparison_speakers, "comparison group"],
+    [D.perm.n, "longitudinal"], [D.verification.fits, "verified fits"],
+  ].map(([b, s]) => `<li><span>${s}</span><b>${b}</b></li>`).join("");
+  const j = D.models.find(m => m.id === "V_joint"), q = D.models.find(m => m.id === "B7_quality_RF");
+  const wr = D.rate.find(r => r.id === "log_r");
+  const k1 = (D.ksel.find(k => k.k === 1) || { n: 0 }).n, kt = D.ksel.reduce((a, k) => a + k.n, 0);
+  $("#kpis").innerHTML = [
+    { k: "Joint model AUC", v: f3(j.auc), u: `± ${f3(j.auc_sd)}`, s: "recording level, 25 outer folds", lead: 1 },
+    { k: "Speaker-level AUC", v: f3(j.spk_auc), u: `± ${f3(j.spk_auc_sd)}`, s: "predictions averaged per speaker" },
+    { k: "Quality-only baseline", v: f3(q.auc), u: `± ${f3(q.auc_sd)}`, s: "SNR, loudness, duration, bandwidth" },
+    { k: "Temporal concordance", v: (D.perm.c * 100).toFixed(1), u: "%", s: `held-out, ${D.perm.n} speakers, p = ${D.perm.p.toFixed(3)}` },
+    { k: "Word-rate change", v: wr.pct.toFixed(1), u: "%", s: `earliest → latest, p = ${wr.p.toFixed(3)}` },
+  ].map(t => `<div class="kpi${t.lead ? " lead" : ""}"><p class="k">${t.k}</p><div class="v">${t.v}<small class="${t.u.startsWith("±") ? "sd" : ""}">${t.u}</small></div><p class="s">${t.s}</p></div>`).join("");
+}
+
+/* ---------- models ---------- */
+let modelMetric = "auc";
+function renderModels() {
+  const metric = modelMetric;
+  const list = D.models.filter(m => m[metric] != null).slice().sort((a, b) => b[metric] - a[metric]);
+  const { body } = card("card-models", {
+    title: "Mean AUC by model",
+    sub: "Dot is the mean across 25 outer folds (5 folds × 5 seeds); whisker spans ± one standard deviation. Dashed line is the matched quality-only random forest.",
+    tools: `<div class="seg" role="group" aria-label="Metric"><button type="button" data-m="auc" aria-pressed="${metric === "auc"}">Recording</button><button type="button" data-m="spk_auc" aria-pressed="${metric === "spk_auc"}">Speaker</button></div>`,
+    table: { cols: [{ h: "Model", k: "name" }, { h: "AUC", n: 1, f: r => f3(r.auc) }, { h: "SD", n: 1, f: r => f3(r.auc_sd) }, { h: "Balanced acc.", n: 1, f: r => f3(r.bac) }, { h: "Speaker AUC", n: 1, f: r => f3(r.spk_auc) }], rows: D.models.slice().sort((a, b) => b.auc - a.auc) },
+  });
+  document.querySelectorAll("#card-models [data-m]").forEach(b => b.onclick = () => { modelMetric = b.dataset.m; renderModels(); });
+  const legend = document.createElement("div"); legend.className = "legend";
+  legend.innerHTML = `<span><i class="sw" style="background:var(--accent)"></i>Joint model</span><span><i class="sw" style="background:var(--dim-2)"></i>Other FusionNet variants</span><span><i class="sw" style="background:var(--dim)"></i>Classical baselines</span><span><i class="sw dash"></i>Quality-only baseline</span>`;
+  body.before(legend);
+  const q = D.models.find(m => m.id === "B7_quality_RF");
+  const sd = metric === "auc" ? "auc_sd" : "spk_auc_sd";
+  intervalPlot(body, list.map(m => ({
+    label: m.name, short: m.id.replace("B7_quality_RF", "Quality RF").replace(/^B\d_/, ""), v: m[metric], low: m[metric] - m[sd], high: m[metric] + m[sd],
+    color: m.id === "V_joint" ? css("--accent") : m.family === "fusion" ? css("--dim-2") : css("--dim"), bold: m.id === "V_joint",
+    tip: `<b>${m.name}</b><br>${metric === "auc" ? "Recording" : "Speaker"} AUC <span class="m">${f3(m[metric])} ± ${f3(m[sd])}</span><br>Balanced accuracy <span class="m">${f3(m.bac)}</span>`,
+  })), { domain: [0.3, 0.8], fmt: f3, refs: [{ v: metric === "auc" ? q.auc : 0.5, label: metric === "auc" ? "quality RF" : "chance" }], aria: "Mean AUC by model with standard deviation", labW: 320, rowH: 38 });
+  if (metric === "spk_auc") body.insertAdjacentHTML("afterend", `<p class="note">Speaker-level AUC exists for the FusionNet variants only. Dashed line marks chance (0.5).</p>`);
+}
+
+/* ---------- per-fold strip ---------- */
+function renderFolds() {
+  const ids = ["V_joint", "V_cls", "V_audio", "V_text", "V_feat", "B7_quality_RF", "B5_SVM", "B4_RF"];
+  const { body } = card("card-folds", {
+    title: "AUC in each outer fold", sub: "All 25 fold-seed results per model. The spread is wide: 55 test recordings per fold.",
+    table: { cols: [{ h: "Model", k: "m" }, { h: "Min", n: 1, f: r => f3(r.min) }, { h: "Median", n: 1, f: r => f3(r.med) }, { h: "Max", n: 1, f: r => f3(r.max) }, { h: "Folds below 0.5", n: 1, k: "below" }],
+      rows: ids.map(id => { const a = D.folds[id].map(d => d.auc).sort((x, y) => x - y); return { m: nameOf[id], min: a[0], med: a[Math.floor(a.length / 2)], max: a[a.length - 1], below: a.filter(v => v < .5).length }; }) },
+  });
+  const W = Math.max(body.clientWidth, 300), narrow = W < 560, labW = narrow ? 92 : 120, rowH = 40, top = 6, bottom = 28;
+  const H = top + ids.length * rowH + bottom, x0 = labW + 10, x1 = W - 10, lo = 0.25, hi = 0.95;
+  const X = v => x0 + (v - lo) / (hi - lo) * (x1 - x0);
+  const svg = el("svg", { class: "chart", viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Per-fold AUC strip plot" });
+  for (const t of ticks(lo, hi, narrow ? 4 : 7)) { el("line", { class: "gridline", x1: X(t), x2: X(t), y1: top, y2: H - bottom }, svg); txt(svg, X(t), H - 8, t, { "text-anchor": "middle" }); }
+  el("line", { class: "ref", x1: X(.5), x2: X(.5), y1: top, y2: H - bottom }, svg);
+  ids.forEach((id, i) => {
+    const y = top + i * rowH + rowH / 2;
+    const short = { B7_quality_RF: "Quality RF", B5_SVM: "SVM", B4_RF: "RF" }[id] || id;
+    txt(svg, labW, y + 4, short, { class: "lab", "text-anchor": "end", style: id === "V_joint" ? "font-weight:600" : null });
+    const col = id === "V_joint" ? css("--accent") : id.startsWith("V_") ? css("--dim-2") : css("--dim");
+    const pts = D.folds[id];
+    pts.forEach((d, j) => {
+      const jit = ((j * 37) % 11 - 5) * 1.3;
+      const c = el("circle", { cx: X(d.auc), cy: y + jit, r: 4, fill: col, "fill-opacity": .7, stroke: css("--bg"), "stroke-width": 1.5 }, svg);
+      const h = el("circle", { cx: X(d.auc), cy: y + jit, r: 8, fill: "transparent" }, svg);
+      hover(h, `<b>${nameOf[id]}</b><br>seed ${d.seed}, fold ${d.fold}<br>AUC <span class="m">${f3(d.auc)}</span>`);
+    });
+    const mean = pts.reduce((a, d) => a + d.auc, 0) / pts.length;
+    el("line", { x1: X(mean), x2: X(mean), y1: y - 11, y2: y + 11, stroke: css("--ink"), "stroke-width": 2 }, svg);
+  });
+  body.replaceChildren(svg);
+  body.insertAdjacentHTML("afterend", `<p class="note">Short tick is the mean; dashed line marks chance.</p>`);
+}
+
+/* ---------- ensemble ---------- */
+function renderEnsemble() {
+  const list = D.ensemble.slice().sort((a, b) => b.auc - a.auc);
+  const { body } = card("card-ensemble", {
+    title: "Seed-averaged AUC with bootstrap interval",
+    sub: "Out-of-fold predictions averaged over five seeds, then bootstrapped over speakers.",
+    table: { cols: [{ h: "Model", f: r => shortName[r.id] }, { h: "AUC", n: 1, f: r => f3(r.auc) }, { h: "Low", n: 1, f: r => f3(r.low) }, { h: "High", n: 1, f: r => f3(r.high) }], rows: list },
+  });
+  intervalPlot(body, list.map(d => ({ label: shortName[d.id], v: d.auc, low: d.low, high: d.high, bold: d.id === "V_joint",
+    color: d.id === "V_joint" ? css("--accent") : d.id === "quality_RF" ? css("--dim") : css("--dim-2"),
+    tip: `<b>${nameOf[d.id] || "Quality-only random forest"}</b><br>AUC <span class="m">${f3(d.auc)}</span><br>95% interval <span class="m">${f3(d.low)}–${f3(d.high)}</span>` })),
+    { domain: [0.4, 0.8], fmt: f3, refs: [{ v: .5 }], aria: "Ensemble AUC with bootstrap intervals", labW: 96 });
+  const c = D.contrasts.find(x => x.left === "V_joint" && x.right === "quality_RF");
+  body.insertAdjacentHTML("afterend", `<p class="note">V_joint minus quality RF: <b>${c.mean_difference >= 0 ? "+" : ""}${c.mean_difference.toFixed(3)}</b> (interval ${c.low.toFixed(3)} to ${c.high.toFixed(3)}). The interval spans zero.</p>`);
+}
+
+/* ---------- temporal ---------- */
+function renderTemporal() {
+  const ids = ["V_joint", "V_cls", "V_audio", "V_text", "V_feat"];
+  const rows = [];
+  ids.forEach(id => ["test", "train"].forEach(sp => rows.push(D.temporal.find(t => t.id === id && t.split === sp))));
+  const { body } = card("card-temporal", {
+    title: "Within-person temporal concordance",
+    sub: "Share of a person’s ordered recording pairs where the later one scores higher. Only V_joint is trained with the ranking loss.",
+    table: { cols: [{ h: "Model", k: "id" }, { h: "Split", k: "split" }, { h: "Concordance", n: 1, f: r => pct(r.c) }, { h: "Low", n: 1, f: r => pct(r.low) }, { h: "High", n: 1, f: r => pct(r.high) }], rows },
+  });
+  const lg = document.createElement("div"); lg.className = "legend";
+  lg.innerHTML = `<span><i class="sw" style="background:var(--series-1)"></i>Held-out test speakers</span><span><i class="sw" style="background:var(--series-2)"></i>Training speakers</span>`;
+  body.before(lg);
+  intervalPlot(body, rows.map(t => ({ label: t.split === "test" ? t.id : "", v: t.c, low: t.low, high: t.high,
+    color: t.split === "test" ? css("--series-1") : css("--series-2"), bold: t.id === "V_joint" && t.split === "test",
+    tip: `<b>${nameOf[t.id]}</b> · ${t.split}<br>Concordance <span class="m">${pct(t.c)}</span><br>Interval <span class="m">${pct(t.low)}–${pct(t.high)}</span><br>${t.n} speakers` })),
+    { domain: [0.3, 1], fmt: pct, tick: v => Math.round(v * 100) + "%", refs: [{ v: .5, label: "chance" }], aria: "Temporal concordance by model and split", rowH: 26, labW: 84 });
+  body.insertAdjacentHTML("afterend", `<p class="note">V_joint’s 93% on training speakers is what it was fit to; the held-out ${pct(D.perm.c)} is the honest figure (permutation p = ${D.perm.p.toFixed(4)}).</p>`);
+}
+
+/* ---------- rate decomposition ---------- */
+function renderRate() {
+  const { body } = card("card-rate", {
+    title: "Change from earliest to latest recording",
+    sub: `Geometric-mean change across the ${D.perm.n} speakers with ordered recordings, with bootstrap 95% interval.`,
+    table: { cols: [{ h: "Measure", k: "name" }, { h: "Change", n: 1, f: r => r.pct.toFixed(1) + "%" }, { h: "Low", n: 1, f: r => r.low.toFixed(1) + "%" }, { h: "High", n: 1, f: r => r.high.toFixed(1) + "%" }, { h: "p", n: 1, f: r => r.p.toFixed(3) }, { h: "q", n: 1, f: r => r.q.toFixed(3) }], rows: D.rate },
+  });
+  intervalPlot(body, D.rate.map(r => ({ label: r.name, short: r.name.split(" (")[0], v: r.pct, low: r.low, high: r.high,
+    color: r.high < 0 ? css("--neg") : css("--mid") === "" ? "#999" : css("--dim-2"),
+    tip: `<b>${r.name}</b><br>Change <span class="m">${r.pct.toFixed(1)}%</span><br>95% interval <span class="m">${r.low.toFixed(1)}% to ${r.high.toFixed(1)}%</span><br>p <span class="m">${r.p.toFixed(3)}</span> · q <span class="m">${r.q.toFixed(3)}</span>` })),
+    { domain: [-50, 10], fmt: v => (v > 0 ? "+" : "") + v.toFixed(1) + "%", tick: v => v + "%", refs: [{ v: 0 }], bar: 0, aria: "Longitudinal change with intervals", rowH: 56, labW: 230 });
+  body.insertAdjacentHTML("afterend", `<p class="note">Word rate = delivery rate × share of time speaking, so the ~9% decline comes almost entirely from slower delivery, not from more silence. Blue marks an interval that excludes zero. Exploratory; not attributed to disease progression.</p>`);
+}
+
+/* ---------- trajectories ---------- */
+let trajSel = null;
+function renderTraj() {
+  const T = D.trajectories;
+  const nr = s => new Set(s.points.map(p => p.rank)).size;
+  if (!trajSel) trajSel = (T.slice().sort((a, b) => nr(b) - nr(a) || b.points.length - a.points.length)[0] || {}).speaker;
+  const opts = T.map(t => `<option value="${t.speaker}"${t.speaker === trajSel ? " selected" : ""}>${t.speaker} · ${t.label ? t.type : "comparison"}</option>`).join("");
+  const sel = T.find(t => t.speaker === trajSel);
+  const { body } = card("card-traj", {
+    title: "Progression percentile by recording order",
+    sub: "Mean V_joint progression percentile for each recording when its speaker was in the outer-test fold, against the speaker’s ordered recording rank. Grey lines are the other speakers.",
+    tools: `<label class="sr" for="spk" style="position:absolute;left:-999px">Speaker</label><select class="select" id="spk">${opts}</select>`,
+    table: { cols: [{ h: "Speaker", k: "speaker" }, { h: "Group", f: r => r.label ? r.type : "Comparison" }, { h: "Recordings", n: 1, f: r => r.points.length }, { h: "Earliest", n: 1, f: r => pct(r.points[0].pct) }, { h: "Latest", n: 1, f: r => pct(r.points[r.points.length - 1].pct) }, { h: "Change", n: 1, f: r => ((r.points[r.points.length - 1].pct - r.points[0].pct) * 100).toFixed(1) + " pts" }], rows: T },
+  });
+  $("#spk").onchange = e => { trajSel = e.target.value; renderTraj(); };
+  const lg = document.createElement("div"); lg.className = "legend";
+  lg.innerHTML = `<span><i class="sw line" style="background:var(--series-2)"></i>${sel.speaker} (${sel.label ? sel.type : "comparison"})</span><span><i class="sw line" style="background:var(--dim)"></i>Other speakers</span>`;
+  body.before(lg);
+  const W = Math.max(body.clientWidth, 300), H = 420, l = 48, r = 24, t = 12, b = 40;
+  const ranks = T.flatMap(s => s.points.map(p => p.rank)), rmin = Math.min(...ranks), rmax = Math.max(...ranks);
+  const X = v => l + (v - rmin) / Math.max(rmax - rmin, 1) * (W - l - r), Y = v => t + (1 - v) * (H - t - b);
+  const svg = el("svg", { class: "chart", viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `Progression trajectory for ${sel.speaker}` });
+  [0, .25, .5, .75, 1].forEach(v => { el("line", { class: "gridline", x1: l, x2: W - r, y1: Y(v), y2: Y(v) }, svg); txt(svg, l - 8, Y(v) + 4, Math.round(v * 100) + "%", { "text-anchor": "end" }); });
+  for (let k = rmin; k <= rmax; k++) txt(svg, X(k), H - 18, k, { "text-anchor": "middle" });
+  txt(svg, (l + W - r) / 2, H - 2, "Recording rank (earliest → latest)", { "text-anchor": "middle" });
+  const means = pts => { const m = {}; pts.forEach(p => (m[p.rank] = m[p.rank] || []).push(p.pct)); return Object.keys(m).map(Number).sort((a, b) => a - b).map(k => ({ rank: k, pct: m[k].reduce((a, b) => a + b, 0) / m[k].length })); };
+  const path = pts => means(pts).map((p, i) => `${i ? "L" : "M"}${X(p.rank)},${Y(p.pct)}`).join("");
+  T.filter(s => s !== sel).forEach(s => {
+    const p = el("path", { d: path(s.points), fill: "none", stroke: css("--dim"), "stroke-width": 1.5, opacity: .55 }, svg);
+    const h = el("path", { d: path(s.points), fill: "none", stroke: "transparent", "stroke-width": 10, style: "cursor:pointer" }, svg);
+    hover(h, `<b>${s.speaker}</b><br>${s.label ? s.type : "Comparison"} · click to select`);
+    h.addEventListener("click", () => { trajSel = s.speaker; hideTip(); renderTraj(); });
+  });
+  el("path", { d: path(sel.points), fill: "none", stroke: css("--series-2"), "stroke-width": 2.5, "stroke-linejoin": "round" }, svg);
+  sel.points.forEach(p => {
+    el("circle", { cx: X(p.rank), cy: Y(p.pct), r: 5.5, fill: css("--series-2"), stroke: css("--bg"), "stroke-width": 2 }, svg);
+    txt(svg, X(p.rank), Y(p.pct) - 12, pct(p.pct), { class: "val", "text-anchor": "middle" });
+    const h = el("circle", { cx: X(p.rank), cy: Y(p.pct), r: 12, fill: "transparent" }, svg);
+    hover(h, `<b>${p.file}</b><br>Rank ${p.rank}<br>Percentile <span class="m">${pct(p.pct)}</span><br>${p.n} held-out scorings`);
+  });
+  body.replaceChildren(svg);
+  const mm = means(sel.points), up = mm[mm.length - 1].pct > mm[0].pct;
+  body.insertAdjacentHTML("afterend", `<p class="note">${sel.speaker}: ${sel.points.length} recordings across ${mm.length} ranks; the line joins the mean at each rank, and the latest rank scores ${up ? "higher" : "lower"} than the earliest. Click a grey line to switch speakers. Ranks come from unverified filename suffix buckets.</p>`);
+}
+
+/* ---------- SHAP ---------- */
+const famOf = f => /^(speech_rate|pause)/.test(f) ? "Timing" : /^(f0|jitter|shimmer|hnr)/.test(f) ? "Voice" : /^(mfcc|spectral)/.test(f) ? "Spectral" : "Language";
+function renderShap() {
+  const { body } = card("card-shap", {
+    title: "Top 15 features by mean |SHAP|",
+    sub: "Random-forest attribution on out-of-fold predictions; interval from 5,000 speaker-resampled bootstraps.",
+    table: { cols: [{ h: "Feature", k: "f" }, { h: "Family", f: r => famOf(r.f) }, { h: "Mean |SHAP|", n: 1, f: r => r.v.toFixed(4) }, { h: "Low", n: 1, f: r => r.low.toFixed(4) }, { h: "High", n: 1, f: r => r.high.toFixed(4) }], rows: D.shap },
+  });
+  const hiFam = { Timing: css("--accent") };
+  intervalPlot(body, D.shap.map(s => ({ label: s.f, v: s.v, low: s.low, high: s.high, color: hiFam[famOf(s.f)] || css("--dim-2"),
+    tip: `<b>${s.f}</b> · ${famOf(s.f)}<br>Mean |SHAP| <span class="m">${s.v.toFixed(4)}</span><br>Interval <span class="m">${s.low.toFixed(4)}–${s.high.toFixed(4)}</span>` })),
+    { domain: [0, 0.03], fmt: v => v.toFixed(4), tick: v => v.toFixed(3), aria: "Top SHAP features", rowH: 30, labW: 150 });
+  body.insertAdjacentHTML("afterend", `<p class="note">Blue marks timing features (pause ratio, pause length, speech rate); grey is everything else.</p>`);
+}
+function renderFamily() {
+  const { body } = card("card-family", {
+    title: "Attribution share by feature family", sub: "Share of total |SHAP| mass. Spectral is also the largest family (up to 23 features).",
+    table: { cols: [{ h: "Family", k: "family" }, { h: "Features", n: 1, k: "n" }, { h: "Share", n: 1, f: r => pct(r.share) }, { h: "Low", n: 1, f: r => pct(r.low) }, { h: "High", n: 1, f: r => pct(r.high) }, { h: "Share per feature", n: 1, f: r => (r.share / r.n * 100).toFixed(2) + "%" }], rows: D.family },
+  });
+  const list = D.family.slice().sort((a, b) => b.share - a.share);
+  body.innerHTML = list.map(f => `<div style="margin:0 0 16px" class="famrow" data-f="${f.family}">
+    <div style="display:flex;justify-content:space-between;font-size:15px"><span>${f.family} <span style="color:var(--muted);font-size:13px">· ${f.n} features</span></span><span style="font-family:var(--mono);font-size:13px">${pct(f.share)}</span></div>
+    <div class="bar-h"><i style="width:${f.share * 100}%;background:${f.family === "Timing" ? "var(--accent)" : "var(--dim-2)"}"></i></div></div>`).join("");
+  body.querySelectorAll(".famrow").forEach(n => { const f = D.family.find(x => x.family === n.dataset.f); hover(n, `<b>${f.family}</b><br>Share <span class="m">${pct(f.share)}</span> (${pct(f.low)}–${pct(f.high)})<br>Per feature <span class="m">${(f.share / f.n * 100).toFixed(2)}%</span>`); });
+  const t = D.family.find(f => f.family === "Timing"), s = D.family.find(f => f.family === "Spectral");
+  const dens = D.family.map(f => ({ ...f, d: f.share / f.n })).sort((a, b) => b.d - a.d), dmax = dens[0].d;
+  body.insertAdjacentHTML("beforeend", `<p class="side-h" style="padding:0;margin:28px 0 12px">Share per feature</p>` + dens.map(f => `<div style="margin:0 0 14px"><div style="display:flex;justify-content:space-between;font-size:14px"><span>${f.family}</span><span style="font-family:var(--mono);font-size:13px">${(f.d * 100).toFixed(2)}%</span></div><div class="bar-h"><i style="width:${f.d / dmax * 100}%;background:${f.family === "Timing" ? "var(--accent)" : "var(--dim)"}"></i></div></div>`).join(""));
+  body.insertAdjacentHTML("beforeend", `<p class="note">Per feature, timing carries ${((t.share / t.n) / (s.share / s.n)).toFixed(2)}× the attribution of a spectral feature.</p>`);
+}
+
+/* ---------- group effects & associations ---------- */
+function renderGroups() {
+  const { body } = card("card-groups", {
+    title: "Group differences, speaker-averaged",
+    sub: "Hedges g, dementia minus comparison (80 vs 61 speakers). Largest 14 of 37 features.",
+    table: { cols: [{ h: "Feature", k: "f" }, { h: "Hedges g", n: 1, f: r => r.g.toFixed(3) }, { h: "Permutation p", n: 1, f: r => r.p.toFixed(3) }, { h: "BH q", n: 1, f: r => r.q.toFixed(3) }, { h: "Adjusted p", n: 1, f: r => r.adj_p.toFixed(3) }], rows: D.groups },
+  });
+  intervalPlot(body, D.groups.map(g => ({ label: g.f, v: g.g, color: g.g > 0 ? css("--pos") : css("--neg"),
+    tip: `<b>${g.f}</b><br>Hedges g <span class="m">${g.g.toFixed(3)}</span><br>Permutation p <span class="m">${g.p.toFixed(3)}</span> · BH q <span class="m">${g.q.toFixed(3)}</span><br>Covariate-adjusted p <span class="m">${g.adj_p.toFixed(3)}</span>` })),
+    { domain: [-0.4, 0.4], fmt: v => (v > 0 ? "+" : "") + v.toFixed(2), refs: [{ v: 0 }], bar: 0, aria: "Group effect sizes", rowH: 30, labW: 150 });
+  body.insertAdjacentHTML("afterend", `<p class="note">Red: higher in the dementia group; blue: lower. None survives BH correction (smallest q = ${Math.min(...D.groups.map(g => g.q)).toFixed(2)}).</p>`);
+}
+function renderAssoc() {
+  const { body } = card("card-assoc", {
+    title: "What tracks the progression score",
+    sub: "Spearman ρ between speaker-level progression score and each feature, with the partial ρ after controlling for recording quality.",
+    table: { cols: [{ h: "Feature", k: "f" }, { h: "ρ", n: 1, f: r => r.rho.toFixed(3) }, { h: "p", n: 1, f: r => r.p.toFixed(3) }, { h: "Partial ρ (quality)", n: 1, f: r => r.partial.toFixed(3) }], rows: D.assoc },
+  });
+  const lg = document.createElement("div"); lg.className = "legend";
+  lg.innerHTML = `<span><i class="sw" style="background:var(--series-1)"></i>Raw ρ</span><span><i class="sw" style="background:var(--series-2)"></i>Partial ρ, quality removed</span>`;
+  body.before(lg);
+  const sg = v => (v > 0 ? "+" : "") + v.toFixed(2);
+  const items = D.assoc.map(a => ({ label: a.f, v: a.rho, v2: a.partial, color: css("--series-1"), color2: css("--series-2"), vtext: `${sg(a.rho)} → ${sg(a.partial)}`,
+    tip: `<b>${a.f}</b><br>ρ <span class="m">${a.rho.toFixed(3)}</span> (p ${a.p.toFixed(3)})<br>Partial ρ, quality removed <span class="m">${a.partial.toFixed(3)}</span>` }));
+  intervalPlot(body, items, { domain: [-0.5, 0.5], fmt: sg, refs: [{ v: 0 }], aria: "Feature associations with progression score", rowH: 36, labW: 130, valW: 112 });
+  body.insertAdjacentHTML("afterend", `<p class="note">More bigram repetition goes with a lower score (ρ = ${D.assoc[0].rho.toFixed(2)}); slower speech goes with a higher one (speech rate ρ = ${D.assoc.find(a => a.f === "speech_rate").rho.toFixed(2)}, partial ${D.assoc.find(a => a.f === "speech_rate").partial.toFixed(2)}). Recording quality itself tracks the score too: log duration ρ = ${D.quality_assoc.find(q => q.f === "log_duration").rho.toFixed(2)}, channel correlation ρ = ${D.quality_assoc.find(q => q.f === "ch_corr").rho.toFixed(2)}.</p>`);
+}
+
+/* ---------- states, data, verification ---------- */
+function renderStates() {
+  const k1 = (D.ksel.find(k => k.k === 1) || { n: 0 }).n, kt = D.ksel.reduce((a, k) => a + k.n, 0);
+  const { body } = card("card-k", { title: "Components chosen by BIC", sub: "Gaussian mixture on V_joint progression scores, one fit per fold, no forced minimum." });
+  body.innerHTML = `<div class="bigstat">${k1}<small> of ${kt} folds</small></div><p style="margin:0 0 12px">picked a single component: one continuous distribution, not discrete stages.</p>` +
+    D.ksel.map(k => `<div style="margin:0 0 10px"><div style="display:flex;justify-content:space-between;font-size:14px"><span>k = ${k.k}</span><span style="font-family:var(--mono);font-size:13px">${k.n}</span></div><div class="bar-h"><i style="width:${k.n / kt * 100}%;background:${k.k === 1 ? "var(--accent)" : "var(--dim-2)"}"></i></div></div>`).join("");
+}
+function renderData() {
+  const ds = D.dataset;
+  const { body } = card("card-data", { title: "Dataset", sub: "DementiaNet public recordings of public figures; no clinical scores used." });
+  body.innerHTML = `<ul class="checklist">
+    <li><span>Recordings</span><span>${ds.recordings}</span></li>
+    <li><span>Speakers</span><span>${ds.speakers}</span></li>
+    <li><span>Dementia group</span><span>${ds.dementia_speakers} speakers · ${ds.dementia_recordings} rec.</span></li>
+    <li><span>Comparison group</span><span>${ds.comparison_speakers} speakers · ${ds.comparison_recordings} rec.</span></li>
+    <li><span>With ordered recordings</span><span>${D.perm.n} speakers</span></li>
+    <li><span>Test recordings per fold</span><span>55</span></li></ul>`;
+}
+function renderTypes() {
+  const ds = D.dataset, tot = ds.types.reduce((a, t) => a + t.n, 0), max = Math.max(...ds.types.map(t => t.n));
+  const { body } = card("card-types", { title: "Dementia group by recorded type", sub: `Diagnosis label as listed in the corpus, ${tot} speakers.` });
+  body.innerHTML = ds.types.map(t => `<div style="margin:0 0 12px"><div style="display:flex;justify-content:space-between;font-size:14px"><span>${t.type}</span><span style="font-family:var(--mono);font-size:13px">${t.n}</span></div><div class="bar-h"><i style="width:${t.n / max * 100}%"></i></div></div>`).join("");
+}
+function renderVerify() {
+  const v = D.verification;
+  const { body } = card("card-verify", { title: "V2 verification checks", sub: "Each of the 125 neural fits (5 variants × 5 seeds × 5 folds) was reloaded from its checkpoint and its saved predictions regenerated." });
+  body.innerHTML = `<div class="grid" style="margin-top:0"><ul class="checklist c6">
+    <li><span class="ok">Speaker-disjoint train / test</span><span>${v.speaker_disjoint} / ${v.fits}</span></li>
+    <li><span class="ok">Inner preprocessing fit on inner-train only</span><span>${v.inner} / ${v.fits}</span></li>
+    <li><span class="ok">Outer preprocessing fit on outer-train only</span><span>${v.outer} / ${v.fits}</span></li></ul>
+    <ul class="checklist c6">
+    <li><span class="ok">Checkpoint reloaded</span><span>${v.reloaded} / ${v.fits}</span></li>
+    <li><span class="ok">Largest score reproduction error</span><span>${v.max_err.toExponential(1)}</span></li>
+    <li><span class="ok">Test suite</span><span>25 / 25 (V2 log)</span></li></ul></div>`;
+}
+
+function renderAll() {
+  hideTip();
+  renderHeader(); renderModels(); renderFolds(); renderEnsemble(); renderTemporal(); renderRate();
+  renderTraj(); renderShap(); renderFamily(); renderGroups(); renderAssoc(); renderStates(); renderData(); renderTypes(); renderVerify();
+}
+renderAll();
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(renderAll, 150); });
+const links = [...document.querySelectorAll("nav.jump a")];
+const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-30% 0px -60% 0px" });
+document.querySelectorAll("section.block").forEach(s => spy.observe(s));
+</script>
+</body>
+</html>
