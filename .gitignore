@@ -32,3 +32,6 @@ Thumbs.db
 
 ## ── Legacy pipeline (main) ──
 data/features/
+
+## ── Dashboard build scratch ──
+dashboard/.taste-skill/
