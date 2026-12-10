@@ -11,3 +11,6 @@ transformers
 librosa
 opensmile
 spacy
+flask
+joblib
+soundfile

@@ -6,9 +6,11 @@ data/processed/*.npy
 data/processed/*.wav
 
 ## ── Model checkpoints (can be very large) ───────────────────────────────────
-data/models/
+data/models/*
+!data/models/demo/
 *.pt
 *.pth
+!data/models/demo/*.pt
 
 ## ── Logs ────────────────────────────────────────────────────────────────────
 logs/
@@ -38,8 +40,4 @@ dashboard/.taste-skill/
 
 ## ── V3 segment pipeline (regenerable; large or derived from downloaded audio) ──
 data/processed/seg/audio16k/
-data/processed/seg/transcripts/
 data/processed/seg/*.npy
-
-## ── Demo: clips.csv holds real speaker names; never commit ──
-demo/clips.csv
