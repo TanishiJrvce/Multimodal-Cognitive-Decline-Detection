@@ -1,0 +1,64 @@
+{
+  "protocol": "V3-enhanced: matched attention vs mean pooling, train-only deconfounding, full train/test predictions",
+  "timestamp_utc": "2026-12-10T17:34:53Z",
+  "elapsed_seconds": 574.08,
+  "runtime": {
+    "python": "3.12.10",
+    "torch": "2.6.0+cu124",
+    "numpy": "2.2.6",
+    "pandas": "3.0.2",
+    "sklearn": "1.8.0",
+    "device": "cuda",
+    "threads": 4
+  },
+  "models_trained": [
+    "B_lr_wavlm",
+    "B_lr_wavlm_deconf",
+    "B_quality_rf",
+    "seg_mean_audio",
+    "seg_audio",
+    "seg_mean_text",
+    "seg_text",
+    "seg_mean_fused",
+    "seg_fused",
+    "seg_mean_joint",
+    "seg_joint",
+    "seg_audio_deconf",
+    "seg_mean_fused_deconf",
+    "seg_fused_deconf",
+    "seg_mean_joint_deconf",
+    "seg_joint_deconf"
+  ],
+  "n_models_x_folds": 400,
+  "n_oof_rows": 22000,
+  "code_hashes": {
+    "src/mcd/protocol.py": "adcf876ce98914d407f0023f1b73b96034a9666e3a6f0e67920080c88a26b888",
+    "scripts/20_segment_wavlm.py": "50dafbfa663e49adba335f6e1e6824a0750fd64d870bef076ab930c5159a9dec",
+    "scripts/21_segment_text.py": "7c6dac212eef1665954aeb660bbabdf2400aa471b68265997a1c0188b8877e93",
+    "scripts/22_train_segments_v3.py": "24b67f8c5579d57c6e728860603c04c1e93e6b98b0fba4559fa28309ef3a51ae",
+    "scripts/25_train_v3_enhanced.py": "49e638e493804daae94147541b004889aea3b9b36b9322beeadb4fb90a658f36"
+  },
+  "input_hashes": {
+    "data/processed/manifest.csv": "3340be6e885cc87c8bc7768c5eb8fbaf189cc882cc58f631bfd30072cd75c058",
+    "data/processed/quality.csv": "f284b2160eb1b39dc8db2313a1ba4cbf36c84f1a316893b63f209155d9fc7656",
+    "data/processed/recording_order.csv": "46873763339bbb1a5483b21218b172bc50a029a261b23943b95835e0a5b1a3fd",
+    "data/processed/seg/seg_index.csv": "732b8b6feb8492ace14194964de1a6e34ab431af7c875285dc8d3ea7cd292826",
+    "data/processed/seg/text_stats.csv": "45e520b551b7535bffcb85012e8be3f11ede84fe595a5fd1326a4ea57d57ef49",
+    "data/processed/seg/wavlm_layers.npy": "a6eba3889fb4f02a38ea8abdda1b95992a5a4c7a7f8ea6e8a32f0349a40351f0",
+    "data/processed/seg/bert_seg.npy": "4db93b8c5484f0b0615471b74da69ae9b2448141c9da5a87f50821f276f45616"
+  },
+  "asr_provenance": "faster-whisper small.en verified across all 275 data/processed/seg/transcripts/*.json",
+  "chronology_note": "recording_order.csv uses author-curated relative symptom buckets (0, 5, 10, 15); reported as supplied-order concordance",
+  "legacy_table_reproduction": {
+    "results_audio.csv": {
+      "n_rows_matched": 100,
+      "max_abs_auc_diff": 0.04266666666666674,
+      "max_abs_spk_auc_diff": 0.06249999999999989
+    },
+    "results_text.csv": {
+      "n_rows_matched": 75,
+      "max_abs_auc_diff": 0.21199999999999997,
+      "max_abs_spk_auc_diff": 0.2769230769230771
+    }
+  }
+}

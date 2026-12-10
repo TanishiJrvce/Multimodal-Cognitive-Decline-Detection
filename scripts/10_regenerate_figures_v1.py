@@ -250,13 +250,19 @@ def fig_trajectories():
     order = pd.read_csv(PROC / 'recording_order.csv').rename(columns={'recording': 'file'})
     vj    = pred[pred.experiment == 'V_joint']
 
-    speakers = ['Aileen Hernandez', 'Andrew Sachs', 'Antony Flew',
-                'B B King', 'Ben Bradlee', 'Bill Buckner']
+    speakers = [
+        ('P01', 'Aileen Hernandez'),
+        ('P02', 'Andrew Sachs'),
+        ('P03', 'Antony Flew'),
+        ('P04', 'B B King'),
+        ('P05', 'Ben Bradlee'),
+        ('P06', 'Bill Buckner'),
+    ]
 
-    for spk in speakers:
+    for pid, spk in speakers:
         spk_pred = vj[vj.speaker == spk].copy()
         if len(spk_pred) == 0:
-            print(f'  No predictions for {spk}, skipping')
+            print(f'  No predictions for {pid}, skipping')
             continue
 
         # Merge with rank order
@@ -284,14 +290,14 @@ def fig_trajectories():
                         (per_rank['prob'] - per_rank['prob_sd']).clip(0, 1),
                         (per_rank['prob'] + per_rank['prob_sd']).clip(0, 1),
                         alpha=0.18, color=color)
-        ax.set_xlabel('Recording epoch (temporal rank)')
+        ax.set_xlabel('Recording epoch (supplied bucket rank)')
         ax.set_ylabel('Group probability (dementia)')
         ax.set_ylim(0, 1)
         ax.axhline(0.5, ls='--', lw=1, color=GREY)
-        ax.set_title(f'{spk}\n({group}) [V1-corrected, averaged over 5×5 CV]', fontsize=9)
+        ax.set_title(f'Speaker {pid}\n({group}) [V1-corrected, averaged over 5×5 CV]', fontsize=9)
         ax.set_xticks(per_rank['rank'])
         fig.tight_layout()
-        fname = f'trajectory_{spk}.png'
+        fname = f'trajectory_{pid}.png'
         savefig(fig, fname)
 
 # ── 8. 01_speaker_effects.png/.pdf ──────────────────────────────────────────

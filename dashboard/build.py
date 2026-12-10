@@ -144,12 +144,17 @@ for f, vals in scores.items():
     speakers[file_speaker[f]].append({"file": f, "rank": order[f], "pct": r(statistics.mean(vals)), "n": len(vals)})
 trajectories = []
 for s, pts in sorted(speakers.items()):
-    pts.sort(key=lambda d: d["rank"])
+    pts.sort(key=lambda d: (d["rank"], d["file"]))
     if len({p["rank"] for p in pts}) < 2:
         continue
     m = by_speaker[s]
-    trajectories.append({"speaker": s, "label": int(m["label"]), "type": m["dementia type"] or "Comparison",
-                         "points": pts})
+    anon_spk = f"Speaker P{len(trajectories) + 1:02d}"
+    anon_pts = [
+        {"file": f"{anon_spk} · Clip {idx_c}", "rank": p["rank"], "pct": p["pct"], "n": p["n"]}
+        for idx_c, p in enumerate(pts, 1)
+    ]
+    trajectories.append({"speaker": anon_spk, "label": int(m["label"]), "type": m["dementia type"] or "Comparison",
+                         "points": anon_pts})
 
 data = {
     "dataset": dataset, "models": models, "folds": folds, "ensemble": ensemble, "contrasts": contrasts,

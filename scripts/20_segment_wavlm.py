@@ -16,10 +16,14 @@ from transformers import Wav2Vec2FeatureExtractor, WavLMModel
 
 ap = argparse.ArgumentParser(); ap.add_argument("--limit", type=int); a = ap.parse_args()
 root = Path(__file__).resolve().parents[1]; out = root / "data/processed/seg"; (out / "audio16k").mkdir(parents=True, exist_ok=True)
-dev = "mps" if torch.backends.mps.is_available() else "cpu"; print("device", dev)
+dev = "cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu"); print("device", dev)
 WIN, HOP, MIN_TAIL = 10.0, 5.0, 4.0
-proc = Wav2Vec2FeatureExtractor.from_pretrained("microsoft/wavlm-base-plus")
-model = WavLMModel.from_pretrained("microsoft/wavlm-base-plus").to(dev).eval()
+try:
+    proc = Wav2Vec2FeatureExtractor.from_pretrained("microsoft/wavlm-base-plus", local_files_only=True)
+    model = WavLMModel.from_pretrained("microsoft/wavlm-base-plus", local_files_only=True).to(dev).eval()
+except OSError:
+    proc = Wav2Vec2FeatureExtractor.from_pretrained("microsoft/wavlm-base-plus")
+    model = WavLMModel.from_pretrained("microsoft/wavlm-base-plus").to(dev).eval()
 m = pd.read_csv(root / "data/processed/manifest.csv")
 if a.limit: m = m.head(a.limit)
 
@@ -32,6 +36,8 @@ FILES = glob.glob(str(root / "data/raw/audio/*/*/*.wav"))
 emb, idx = [], []
 for r in tqdm(m.itertuples(), total=len(m)):
     hits = [h for h in FILES if Path(h).stem == r.file]  # match on file stem (speaker folder names may differ in punctuation)
+    if len(hits) != 1 and hasattr(r, "audio_path") and isinstance(r.audio_path, str) and (root / r.audio_path).exists():
+        hits = [str(root / r.audio_path)]
     assert len(hits) == 1, (r.file, hits)
     x = load16k(hits[0]); sf.write(out / "audio16k" / f"{r.file}.wav", x, 16000)
     n = len(x) / 16000; starts = [0.0]

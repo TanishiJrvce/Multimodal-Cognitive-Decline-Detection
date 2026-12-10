@@ -1,194 +1,133 @@
-# Verified V2 completion
+# Explainable Multimodal Learning of Cognitive Decline Trajectories from Longitudinal Spontaneous Speech
 
-This V2 analysis supersedes the V1 numerical results below. It preserves the V0 dataset and representations while correcting inner-validation preprocessing, experiment checkpoint names, explicit ranking batches and same-model training-score provenance for mixtures. All 125 neural fits were completed with the supplied embeddings; 25 tests pass. Every checkpoint was independently reloaded and all saved predictions reproduced.
+**DementiaNet Cohort (`275` recordings · `141` speakers · `2,865` 10-second windows)** · MIT Licence
 
-Joint recording AUC: 0.628; classification-only AUC: 0.637; matched quality RF AUC: 0.610. Joint held-out speaker-balanced temporal concordance: 70.3% (31 speakers; bootstrap 59.1–80.9%). BIC selected one component in 24/25 models. These findings support ordinal temporal association, not clinical staging or MCI diagnosis.
+---
 
-Run from this repository with its Python dependencies and original processed features plus the supplied 275-by-768 WavLM and BERT arrays:
+## Executive Summary & Version Separation
 
+This repository investigates acoustic and linguistic representations of longitudinal spontaneous speech in the publicly available DementiaNet corpus (`80` dementia-associated speakers, `61` comparison speakers; `5` outer speaker-grouped folds × `5` random seeds = `25` outer splits). No speaker appears in both training and evaluation partitions at any stage.
+
+Across the verified **V2** (recording-level representations + `37` handcrafted timing/voice/spectral/linguistic features) and **V3** (overlapping 10-second window WavLM 13-layer and Whisper-`small.en` aligned BERT representations with matched pooling, prospective nested layer selection, deconfounding, and window-removal faithfulness audits) pipelines, three primary empirical conclusions emerge:
+
+1. **Frozen acoustic linear probes provide the strongest group discrimination.** A PCA-regularised logistic probe on window-averaged WavLM representations reaches **`0.691 ± 0.079` recording AUC (`0.733 ± 0.074` speaker AUC)** using prespecified layers 4–9, and **`0.709 ± 0.070` recording AUC (`0.731 ± 0.088` speaker AUC)** using the uniform mean of all 13 WavLM layers. Discrimination persists after train-only linear residualisation against five recording-quality covariates (`0.686 ± 0.072`), quality plus gender and ethnicity (`0.722 ± 0.069`), and quality plus demographics and birth year (`0.696 ± 0.078`), outperforming quality-only (`0.609 ± 0.069`) and quality-plus-demographics (`0.586 ± 0.068`) baselines on `22/25` and `24/25` matched folds, respectively.
+2. **Multimodal fusion modestly complements audio inside window encoders, whereas gated window attention does not outperform matched uniform mean pooling.** Under identical windows, embeddings, folds, and optimisation, gated attention and uniform mean pooling achieve nearly identical classification performance across audio-only (`0.652` vs `0.658`), text-only (`0.588` vs `0.587`), multimodal classification (`0.674` vs `0.673`), and multimodal joint ranking (`0.667` vs `0.671`). Adding aligned BERT window features improves audio-only window models by **`+0.022` AUC** under attention (`17/25` folds, positive mean in `5/5` seeds) and **`+0.015` AUC** under mean pooling (`17/25` folds), while still trailing the simpler WavLM linear probe (`0.691`).
+3. **Longitudinal ordering is a distinct, weakly supervised objective evaluated as supplied-order concordance.** Auditing `recording_order.csv` (`82` recordings) against raw `metadata.xlsx` confirms that `79/82` (`96.3%`) map directly to populated YouTube URL cells in DementiaNet's four relative symptom-onset buckets (`10–15y before`, `5–10y before`, `0–5y before`, `after symptoms`), with no independent calendar recording dates in the metadata sheet. Under the identical speaker-balanced, equal-bucket-averaged V2 temporal protocol (`31` dementia speakers with $\ge 2$ distinct buckets), **V2 `V_joint`** (which retains handcrafted speech-timing features) achieves **`70.3%` supplied-order concordance** (`95% CI [59.1%, 80.9%]`, permutation $p = 0.0012$), whereas **V3 `seg_joint`** (embedding windows without handcrafted timing) achieves **`58.7%`** (`[46.0%, 70.3%]`, $p = 0.100$; **`63.9%`**, $p = 0.0357$ for quality-residualised mean-pooled joint training). Notably, the cross-sectional WavLM linear probe logit orders within-person buckets at **`68.0%`** (`[54.0%, 81.1%]`, $p = 0.0086$) without ranking supervision, while quality-only RF scores **`44.3%`**.
+
+> **Interface & version boundaries.**
+> - `dashboard/index.html` (built via `python dashboard/build.py`) visualises **V2** result tables (`data/results/v2/`), using pseudonymised speaker IDs (`Speaker P01`–`Speaker P31`).
+> - `demo/server.py` runs the **V3** held-out clip analysis prototype (`data/models/demo/`, `demo/clips.csv` pseudonymised via `C000`–`C274`, `S001`–`S141`, and SHA-256 file hashes) with CUDA, MPS, or CPU inference. Figures and metrics from V2 and V3 correspond to distinct fitted models and must not be merged without explicit version labels.
+
+---
+
+## Master Version-Labelled Results (V2 & V3)
+
+Every figure below is recomputed directly from saved held-out out-of-fold predictions (`1,375` held-out recording predictions = `25` outer folds × `55` test recordings per model; complete table in [`data/results/v3/master_versioned_results_v2_v3.csv`](data/results/v3/master_versioned_results_v2_v3.csv) and [`.md`](data/results/v3/master_versioned_results_v2_v3.md)). Standard deviations describe repeated-fold variation across the `5 × 5` outer splits, not confidence intervals.
+
+| Ver | Model | Pooling / Architecture | Recording AUC (mean ± SD) | Speaker AUC (mean ± SD) | 5-Seed Ensemble Speaker AUC | Supplied-Order Concordance (95% CI) | Perm. $p$ (1-sided) | Saved Prediction Source |
+|---|---|---|---:|---:|---:|---:|---:|---|
+| **V2** | `B7_quality_RF` | RF (5 quality covariates) | 0.610 ± 0.068 | 0.658 ± 0.084 | 0.667 | — | — | `data/results/v2/baseline_oof.csv` |
+| **V2** | `V_feat` | Recording MLP (handcrafted only) | 0.535 ± 0.072 | 0.540 ± 0.099 | 0.559 | — | — | `data/results/v2/oof_predictions.csv` |
+| **V2** | `V_audio` | Recording MLP (WavLM + handcrafted) | 0.622 ± 0.081 | 0.622 ± 0.107 | 0.649 | — | — | `data/results/v2/oof_predictions.csv` |
+| **V2** | `V_text` | Recording MLP (BERT + handcrafted) | 0.584 ± 0.070 | 0.599 ± 0.086 | 0.618 | — | — | `data/results/v2/oof_predictions.csv` |
+| **V2** | `V_cls` | Recording MLP (all streams, cls only) | 0.637 ± 0.079 | 0.644 ± 0.100 | 0.680 | — | — | `data/results/v2/oof_predictions.csv` |
+| **V2** | `V_joint` | Recording MLP (all streams, $\lambda=0.5$) | 0.628 ± 0.097 | 0.638 ± 0.115 | 0.684 | **0.703** [0.591, 0.809] | **0.0012** | `data/results/v2/oof_predictions.csv` |
+| **V3** | `B_quality_rf` | RF (5 quality covariates) | 0.609 ± 0.069 | 0.642 ± 0.092 | 0.661 | 0.443 *(logit ref)* | — | `data/results/v3/oof_predictions_v3.csv` |
+| **V3** | `B_quality_plus_demog_rf` | RF (quality + gender + ethnicity) | 0.586 ± 0.068 | 0.625 ± 0.080 | 0.636 | — | — | `data/results/v3/confounding_baselines_oof_v3.csv` |
+| **V3** | `B_lr_wavlm` | Layers 4–9 mean + PCA(20) + LR | **0.691 ± 0.079** | **0.733 ± 0.074** | **0.744** | **0.680** [0.540, 0.811] *(logit ref)* | **0.0086** | `data/results/v3/oof_predictions_v3.csv` |
+| **V3** | `B_lr_wavlm_all13` | Layers 0–12 mean + PCA(20) + LR | **0.709 ± 0.070** | **0.731 ± 0.088** | **0.752** | — | — | `data/results/v3/nested_layer_oof_predictions_v3.csv` |
+| **V3** | `B_lr_wavlm_deconf` | Layers 4–9 (-quality Ridge) + PCA + LR | 0.686 ± 0.072 | 0.731 ± 0.068 | 0.749 | 0.632 [0.490, 0.770] *(logit ref)* | 0.0356 | `data/results/v3/oof_predictions_v3.csv` |
+| **V3** | `B_lr_wavlm_deconf_qual_demog` | Layers 4–9 (-qual-demog) + PCA + LR | **0.722 ± 0.069** | **0.771 ± 0.062** | **0.779** | — | — | `data/results/v3/confounding_baselines_oof_v3.csv` |
+| **V3** | `nested_single_layer_inner5cv` | Inner-5CV single layer + PCA + LR | 0.654 ± 0.090 | 0.676 ± 0.098 | 0.715 | — | — | `data/results/v3/nested_layer_oof_predictions_v3.csv` |
+| **V3** | `nested_combo_inner5cv` | Inner-5CV layer/span + PCA + LR | 0.663 ± 0.074 | 0.686 ± 0.092 | 0.730 | — | — | `data/results/v3/nested_layer_oof_predictions_v3.csv` |
+| **V3** | `seg_mean_text` | Window mean pooling (BERT `small.en`) | 0.587 ± 0.088 | 0.602 ± 0.106 | 0.624 | — | — | `data/results/v3/oof_predictions_v3.csv` |
+| **V3** | `seg_text` | Window gated attention (BERT `small.en`) | 0.588 ± 0.078 | 0.607 ± 0.097 | 0.625 | — | — | `data/results/v3/oof_predictions_v3.csv` |
+| **V3** | `seg_mean_audio` | Window mean pooling (WavLM 13-layer mix) | 0.658 ± 0.081 | 0.665 ± 0.111 | 0.684 | — | — | `data/results/v3/oof_predictions_v3.csv` |
+| **V3** | `seg_audio` | Window gated attention (WavLM 13-layer mix) | 0.652 ± 0.087 | 0.659 ± 0.121 | 0.697 | — | — | `data/results/v3/oof_predictions_v3.csv` |
+| **V3** | `seg_mean_fused` | Window mean pooling (WavLM + BERT, cls) | 0.673 ± 0.084 | 0.687 ± 0.114 | 0.699 | — | — | `data/results/v3/oof_predictions_v3.csv` |
+| **V3** | `seg_fused` | Window gated attention (WavLM + BERT, cls) | 0.674 ± 0.086 | 0.683 ± 0.113 | 0.685 | — | — | `data/results/v3/oof_predictions_v3.csv` |
+| **V3** | `seg_fused_deconf` | Window attention (-quality Ridge, cls) | 0.647 ± 0.069 | 0.682 ± 0.087 | 0.695 | — | — | `data/results/v3/oof_predictions_v3.csv` |
+| **V3** | `seg_mean_joint` | Window mean pooling (WavLM + BERT, $\lambda=0.5$) | 0.671 ± 0.088 | 0.676 ± 0.110 | 0.684 | 0.557 [0.422, 0.690] | 0.2215 | `data/results/v3/oof_predictions_v3.csv` |
+| **V3** | `seg_mean_joint_deconf` | Window mean pool (-quality, $\lambda=0.5$) | 0.660 ± 0.077 | 0.691 ± 0.098 | 0.720 | **0.639** [0.497, 0.772] | **0.0357** | `data/results/v3/oof_predictions_v3.csv` |
+| **V3** | `seg_joint` | Window gated attention (WavLM + BERT, $\lambda=0.5$) | 0.667 ± 0.089 | 0.673 ± 0.112 | 0.690 | 0.587 [0.460, 0.703] | 0.1001 | `data/results/v3/oof_predictions_v3.csv` |
+| **V3** | `seg_joint_deconf` | Window attention (-quality, $\lambda=0.5$) | 0.654 ± 0.079 | 0.688 ± 0.100 | 0.715 | 0.596 [0.469, 0.712] | 0.0784 | `data/results/v3/oof_predictions_v3.csv` |
+
+---
+
+## Key V3 Analyses & Methodological Findings
+
+### 1. Matched Pooling & Modality Contrasts (`data/results/v3/pooling_and_model_contrasts_v3.csv`)
+- **Attention vs. Mean Pooling:** Holding windows, embeddings, encoders, folds, and hyperparameters fixed, gated attention yields `-0.007` recording AUC vs. mean pooling on audio-only (`10/25` wins), `+0.0005` on multimodal classification (`16/25` wins), and `-0.003` on multimodal joint ranking (`11/25` wins). Both pooling operators are permutation-invariant across valid windows (`max error 9.5e-7`).
+- **Multimodal Complementation:** Adding window-aligned BERT embeddings improves audio-only `SegNet` by `+0.022` recording AUC under attention (`17/25` folds, `5/5` seeds positive) and `+0.015` under mean pooling (`17/25` folds, `4/5` seeds positive).
+- **Probe vs. Neural Encoder:** `B_lr_wavlm` exceeds `seg_fused` by `+0.017` recording AUC (`+0.050` speaker AUC) and `B_quality_rf` by `+0.083` recording AUC (`22/25` folds, `5/5` seeds positive).
+
+### 2. Prospective Nested WavLM Layer Selection & Learned Layer Mixtures (`data/results/v3/nested_layer_selection_summary_v3.csv`)
+- Exploratory outer-fold layer probing (`data/results/v3/layer_sweep.csv`) peaks at Layer 3 (`0.715 ± 0.062` vs. Layer 12 `0.642 ± 0.078`).
+- When Layer 3 or layer combinations are selected **prospectively inside outer-training folds** via 5-fold speaker-grouped inner CV (`scripts/27_nested_layer_selection_v3.py`), Layer 3 is selected in `11/25` folds, but outer-test AUC is `0.654 ± 0.090` (single layer) and `0.663 ± 0.074` (layer/span combinations) — demonstrating a `+0.061` post-hoc selection-optimism gap on $N \approx 113$ outer-training speakers. Fixed multi-layer averaging avoids discrete selection variance (`0.691` for layers 4–9; `0.709` for all 13 layers).
+- Across all `275` audio-using `SegNet` fits (`data/results/v3/layer_weights_v3.csv`), learned softmax layer mixtures remain near-uniform (`0.070`–`0.083` vs. uniform `1/13 = 0.0769`; mean normalised Shannon entropy `0.99994`–`0.99998`).
+
+### 3. Explanation Faithfulness via Window & Contiguous-Span Removal (`data/results/v3/attention_faithfulness_summary_v3.csv`)
+- Although attention weights are gently peaked (`1.09×` uniform at maximum vs. `0.93×` at minimum), removing high-attention windows on held-out test recordings produces roughly **`2×` larger group-logit perturbations** than random window removal:
+  - `seg_joint` top-20% removal: `|\Delta\text{logit}| = 0.131` vs. random `0.065` ($\Delta = +0.066$, 95% speaker bootstrap CI `[+0.054, +0.079]`).
+  - `seg_fused` top-20% removal: `|\Delta\text{logit}| = 0.154` vs. random `0.070` ($\Delta = +0.083$, 95% CI `[+0.072, +0.096]`).
+  - **20-second contiguous 3-window span removal** (preventing 50%-overlapping adjacent windows from retaining target speech): `|\Delta\text{logit}| = 0.154` vs. random `0.112` ($\Delta = +0.042$, 95% CI `[+0.031, +0.055]`) for `seg_joint`, and `0.173` vs. `0.120` ($\Delta = +0.053$, 95% CI `[+0.041, +0.065]`) for `seg_fused`.
+- Blinded acoustic/transcript inspection (`data/results/v3/window_phenomena_summary_v3.csv`, `blinded_window_phenomena_sample_v3.csv`) shows highest-attention windows contain slightly more pauses $> 0.4\text{ s}$ (`1.53` vs. `1.39`) and **fewer interviewer cues** (`18.3%` vs. `24.4%`) than lowest-attention windows. Attention weights reflect model allocations, not clinical proof of impairment in individual windows.
+
+### 4. Confounding, Speaker-Turn, ASR & Chronology Audits (`scripts/29_confounding_and_provenance_v3.py`)
+- **Structural & Demographic Confounders:** Simple grouped probes on window count (`0.515`), overlapping word count (`0.460`), text-validity fraction (`0.501`), and gender+ethnicity (`0.440`–`0.455`) stay near chance. Retrospective birth-year differences reflect DementiaNet's comparison-cohort longevity criterion (`>85–90` years), yet residualising WavLM representations on outer-train against quality + gender + ethnicity + birth year preserves classification (`0.696 ± 0.078`).
+- **High-Scoring WavLM Probe Windows (`data/results/v3/wavlm_probe_window_audit_v3.csv`):** Across `259` multi-window held-out recordings, highest-scoring probe windows (`mean prob 0.664`) match recording speaker pitch (`1.10` vs. `1.14` semitone deviation from recording median; `0.0%` low-voicing music/noise flags) and exhibit **lower** interviewer-cue rates (`21.2%` vs. `29.3%`) and slightly slower word rates (`2.66` vs. `2.86` words/s) than lowest-scoring windows (`mean prob 0.262`).
+- **ASR Disfluency Sensitivity (`data/results/v3/asr_audit_summary_v3.csv`):** All `275` V3 transcripts explicitly record `"model": "small.en"`. Comparing V3 prompted `small.en` transcripts against the `275` historical V0/V2 transcripts (whose generating model config remained unresolved) shows high stability for word count ($\rho = 0.985$, vocabulary Jaccard `0.906`) and bigram repetition ($\rho = 0.925$), but substantial ASR sensitivity for fine-grained `filler_rate` ($\rho = 0.686$) and `immediate_rep_rate` ($\rho = 0.652$, speaker Hedges $g$ shifting from `-0.025` to `-0.326`).
+- **Interpretable Domain Measurements (V2):** Within-speaker longitudinal log-rate decomposition (`31` speakers: `-9.0%` geometric mean word-rate change, $p = 0.047$, decomposing into `-8.2%` pause-excluded delivery rate and `-0.9%` speaking-time share), speaker-averaged feature contrasts, and GMM BIC k-selection (`k = 1` in `24/25` V2 folds) remain valid exploratory corpus measurements alongside V3.
+
+---
+
+## Reproducing V2 & V3 Workflows
+
+```bash
+pip install -e .
+pip install -r requirements.txt
+```
+
+### V3 Segment Pipeline & Enhanced Verification Suite
+```bash
+# 1. Extract 16 kHz audio, 13-layer WavLM windows, and Whisper-small.en aligned BERT windows (uses CUDA/MPS/CPU)
+python scripts/20_segment_wavlm.py
+python scripts/21_segment_text.py
+
+# 2. Train matched pooling, modality, and deconfounded V3 models (saves predictions, checkpoints & provenance)
+python scripts/25_train_v3_enhanced.py
+
+# 3. Evaluate V3 longitudinal progression under the exact V2 temporal protocol
+python scripts/26_evaluate_v3_longitudinal.py
+
+# 4. Run prospective inner-fold WavLM layer selection & learned layer-weight analysis
+python scripts/27_nested_layer_selection_v3.py
+
+# 5. Run held-out window & contiguous-span removal faithfulness tests + blinded window audit
+python scripts/28_attention_faithfulness_v3.py
+
+# 6. Run chronology provenance, demographics/confounding, probe-window speaker, and ASR audits
+python scripts/29_confounding_and_provenance_v3.py
+
+# 7. Compile verified V2/V3 master results table directly from saved OOF predictions
+python scripts/30_build_master_v3_table.py
+
+# 8. Run full regression & verification test suite (V1, V2, and V3 tests)
+python -m pytest tests
+```
+
+### V2 Recording-Level Pipeline
 ```bash
 python scripts/06_train_baselines_v2.py
 python scripts/07_train_joint_v2.py
 python scripts/08_states_v2.py
 python scripts/18_analyze_v2.py
 python scripts/19_verify_v2_outputs.py
-python -m pytest tests
-```
-
-The V2 scripts are the corrected workflow. Historical V1 state results used cross-model proxy training scores and must not be treated as genuine same-model state validation. Development fits under `pilot_no_modality_dropout` are excluded from primary results. Historical ASR identity remains unknown; no transcripts were regenerated. Institutional ethics and consent declarations require the authors' actual confirmation. Changes are on a local branch based on V0 commit 98ebd6a; they have not been pushed to GitHub.
-
----
-
-# Explainable Multimodal Learning of Cognitive Decline Trajectories from Longitudinal Spontaneous Speech
-
-**Tanishi Jain** · V0 · DementiaNet (MIT licence)
-
----
-
-## Overview
-
-This repository presents a multimodal framework for learning dementia-associated speech trajectories from longitudinal spontaneous speech. Rather than framing the task as binary classification, the framework jointly optimises a group-discrimination objective and a weak pairwise temporal ranking loss over within-person recording pairs, producing both a group probability and an uncalibrated progression score per recording. All analyses use the publicly available DementiaNet corpus and are conducted without access to clinical severity ratings, MMSE scores, or approval-gated data.
-
-The central question is whether acoustic and linguistic representations, trained with minimal supervision, can capture speech changes associated with dementia and reveal reproducible intermediate patterns of speech organisation — without enforcing hard ordinal labels or clinical staging assumptions.
-
-> **Note on corrected evaluation (V1).** Results reported here supersede an earlier version of this repository. Three implementation errors in the original evaluation have been identified and corrected: (1) modality masking logic that zeroed handcrafted features whenever the audio stream was absent, causing V_feat and V_text to receive all-zero inputs; (2) global feature screening applied before cross-validation folds were defined, which allowed test-speaker information to influence feature selection; and (3) the absence of a held-out inner validation split, which caused the same partition to be used for early stopping and final AUC estimation. All corrected scripts carry a `_v1` suffix. Original results are preserved in files without that suffix. The ASR provenance of the existing transcripts remains unresolved: the extraction configuration names `small.en` while the transcription script defaulted to `medium.en`; SHA-256 hashes of all 275 transcripts are fixed in `data/results/transcript_provenance_v1.csv`.
-
----
-
-## Results
-
-Evaluation follows strict speaker-grouped cross-validation (5 outer folds × 5 seeds, 275 recordings, 141 speakers). No speaker appears in both training and test partitions at any stage. Feature screening, imputation, and standardisation are fitted exclusively on outer-training speakers within each fold. Early stopping uses a speaker-disjoint inner validation split drawn from the outer-training set; outer-test data never influence preprocessing, epoch selection, or threshold choice.
-
-### Model performance
-
-| Model | Streams | AUC mean ± SD | Balanced accuracy |
-|---|---|---|---|
-| Quality-only baseline (RF) | SNR, loudness, duration | 0.610 ± 0.068 | — |
-| SVM, handcrafted features | 37 handcrafted | 0.598 ± 0.082 | — |
-| FusionNet — features only (V_feat) | 37 handcrafted | 0.543 ± 0.074 | 0.509 |
-| FusionNet — WavLM + features (V_audio) | WavLM + 37 handcrafted | 0.623 ± 0.086 | 0.581 |
-| FusionNet — BERT + features (V_text) | BERT + 37 handcrafted | 0.593 ± 0.089 | 0.554 |
-| FusionNet — all modalities, cls only (V_cls) | WavLM + BERT + 37 handcrafted | 0.639 ± 0.084 | 0.582 |
-| **FusionNet — all modalities + ranking (V_joint)** | WavLM + BERT + 37 handcrafted | **0.637 ± 0.096** | **0.574** |
-
-Averaging predictions across a speaker's recordings yields a speaker-level AUC of **0.648 ± 0.114** for V_joint.
-
-The quality-only baseline (0.610 ± 0.068) is a matched 5×5 cross-validated Random Forest using recording-quality covariates (log-duration, SNR, bandwidth, loudness, peak, channel correlation). Exceeding this baseline does not establish that a model is free of recording-quality confounding.
-
-The V_feat improvement from the original 0.500 (zero AUC) to 0.543 reflects correction of the modality masking bug, which previously caused the handcrafted-feature stream to receive all-zero inputs.
-
-### Cross-validation structure
-
-Each of the 25 outer folds contains 220 outer-training recordings (113 speakers) and 55 outer-test recordings (28–29 speakers). The inner split uses 176 inner-training and 44 inner-validation recordings. Across all 25 folds: outer-test speakers appear zero times in inner training, zero times in inner validation, and zero times in outer training. Preprocessing for epoch selection is fitted on inner-training speakers only; final preprocessing before outer-test evaluation is fitted on outer-training speakers only.
-
-### Temporal consistency
-
-Held-out temporal concordance (outer-test recordings only, V_joint progression scores ranked within each fold against the fold's outer-training distribution) yielded a mean concordance of **0.619** across 155 speaker×fold pairs. Within-person recording pairs sharing the same temporal rank bucket are excluded from both training and evaluation ordering. Per-fold eligible pair counts range from 33 to 40; same-bucket pairs excluded range from 5 to 12 per fold. The ranking term contributes gradients in all 25 folds.
-
-Temporal concordance should not be compared directly to the figure reported in the original evaluation, which included training-partition recordings in the concordance calculation.
-
-### Speech-feature group differences
-
-Speaker-averaged comparisons across 80 dementia-associated and 61 comparison speakers (5,000 bootstrap resamples, 10,000 label permutations) identify pause duration (Hedges g ≈ 0.288, permutation p = 0.091) and pause proportion (Hedges g ≈ 0.289, permutation p = 0.082) as the most consistently directional differences among the prespecified timing and linguistic features. The strongest raw signal is in spectral features (MFCC-13 mean: g ≈ 0.333, p = 0.053). No feature survives Benjamini–Hochberg correction at the 37-feature family level after permutation testing. Covariate-adjusted models (sex, recording duration, SNR, bandwidth, loudness, peak, channel correlation) retain the direction of pause effects at nominal significance. All group-contrast findings are descriptive and hypothesis-generating.
-
-### Within-person longitudinal change
-
-Among 31 speakers with two or more distinct ordered recording epochs, the geometric mean word rate declined by **9.0%** between earliest and latest available recordings (bootstrap CI: 1.0%–17.4%; sign-flip p = 0.047). An exact log decomposition attributes approximately 8.2% to the pause-excluded delivery component and 0.9% to the non-pause share, distinguishing within-speaker delivery dynamics from accumulating silence. Recording duration declined by a geometric mean of **32.1%** (sign-flip p = 0.010). These are exploratory endpoint comparisons; causal attribution to dementia-related progression is not established.
-
-### Latent speech states
-
-Gaussian mixture modelling of progression scores on training folds selected k by BIC without a forced minimum. BIC selected k = 1 in **7 of 25** folds, k = 2 in **15 of 25**, and k = 3 in **3 of 25**. An operational two-state summary is used for description where relevant, but this partition does not reflect a model-identified optimal structure in all folds. No state is labelled with any clinical category; states are referred to as State-0 and State-1 only.
-
-### Feature attribution
-
-Random Forest SHAP analysis (5,000 speaker-resampled bootstraps) identifies timing features (speech rate, pause duration, pause proportion) and spectral features as the dominant contributors to attribution mass. Bootstrap uncertainty intervals are reported per feature in `data/results/shap_speaker_bootstrap_v1.csv`. Feature family shares are reported in `data/results/shap_family_uncertainty_v1.csv`.
-
-### Fixed-specification logistic probes
-
-Speaker-level logistic regression probes (5-fold CV, 5 seeds, speaker-averaged features) with pre-specified feature families yield AUCs of 0.573 for Spectral-23 features, 0.553 for quality-only features, 0.543 for all 37 handcrafted features, and 0.530 for the three timing features alone. No family substantially exceeds the quality-only probe, which is consistent with recording quality functioning as a partial confounder of observed group differences.
-
----
-
-## Repository structure
-
-```
-├── src/mcd/
-│   ├── models.py                   FusionNet architecture and joint loss (V1: apply_modality_mask)
-│   ├── states.py                   State discovery utilities
-│   ├── evaluate.py                 Evaluation helpers
-│   └── data.py                     Data loading utilities
-│
-├── scripts/
-│   ├── 01–05_*.py                  Data preparation, feature extraction, embeddings
-│   ├── 06_train_baselines_v1.py    Fold-local matched baselines including quality-only RF
-│   ├── 07_train_joint_v1.py        V1 training: fold-local screening, inner split, phase-2 refit
-│   ├── 08_states_v1.py             GMM state discovery without forced k ≥ 2
-│   ├── 09_*.py                     Original pipeline figures (V0)
-│   ├── 10_figures_v1.py            V1 corrected result figures
-│   ├── 11_group_analysis_v1.py     Group effects, longitudinal, model contrasts
-│   ├── 12_model_probes_v1.py       Speaker-level logistic probes, score structure
-│   ├── 13_domain_synthesis_v1.py   Fluency index, rate decomposition, SHAP uncertainty
-│   ├── 14_robustness_v1.py         Relative rate robustness, timing identity
-│   ├── 15_validate_v1.py           71-check validation suite
-│   └── 16_downstream_v1.py         Temporal concordance, SHAP, orig-vs-V1 comparison
-│
-├── tests/
-│   └── test_v1_corrections.py      13 regression tests (all pass)
-│
-├── data/
-│   ├── processed/                  Manifest, features, embeddings index, ordering
-│   └── results/                    All result tables (*_v1.csv = corrected; others = original V0)
-│
-└── figures/                        Figures (*_v1.png = corrected; others = original V0)
+python dashboard/build.py
 ```
 
 ---
 
-## Pipeline
+## Ethical Scope & Limitations
 
-### Stage 1 — Data preparation
-Raw audio and metadata from DementiaNet are assembled into a speaker-grouped manifest with stratified splits. Recordings are resampled to 16 kHz mono and transcribed using faster-whisper with word-level timestamps. ASR provenance is unresolved: SHA-256 hashes of all 275 transcripts are recorded in `data/results/transcript_provenance_v1.csv`; the transcripts are treated as a fixed external asset.
-
-### Stage 2 — Feature extraction
-Forty-one handcrafted acoustic and linguistic features are extracted without librosa (pure NumPy/SciPy spectral processing). Frozen WavLM-base-plus and BERT-base-uncased embeddings (768-dim each) are extracted for all recordings.
-
-### Stage 3 — Model training and evaluation (V1)
-Feature screening by quality-covariate correlation and VIF is performed within each outer fold using outer-training speakers only, retaining 33–37 features per fold. FusionNet is trained with a speaker-disjoint inner validation split for early stopping. After epoch selection, preprocessing and a fresh model are refit on all outer-training speakers and evaluated once on outer-test speakers. Modality variants receive their intended feature streams independently: V_feat uses handcrafted features only; V_audio uses WavLM plus handcrafted features; V_text uses BERT plus handcrafted features; V_joint and V_cls use all three streams. Same-bucket temporal pairs are excluded from ranking supervision.
-
-### Stage 4 — Post-hoc analysis
-Scripts 11–14 perform bootstrap group contrasts, within-person longitudinal endpoint comparisons, rate decomposition, fixed-specification logistic probes, full-pipeline permutation tests, and attribution uncertainty. Training score distributions for percentile normalisation are taken from `states_assignments_v1.csv` (split = train), which contains actual outer-training scores on the same scale as test scores.
-
----
-
-## Model
-
-**FusionNet** (`src/mcd/models.py`)
-
-Three input streams — handcrafted features (ℝ³⁷), WavLM embeddings (ℝ⁷⁶⁸), BERT embeddings (ℝ⁷⁶⁸) — are independently encoded to 64-dimensional representations and concatenated. A shared MLP produces two outputs: a group logit and a progression score. Stream inclusion is controlled by `apply_modality_mask()`, which zeros each stream independently based on the variant configuration.
-
-**Joint loss:**  BCE(group_logit, y) + λ · mean softplus(−(s_later − s_earlier))
-
-The ranking term applies a soft preference for increasing progression scores over defensibly ordered within-person pairs (λ = 0.5). Pairs sharing the same temporal rank bucket are excluded. Pairs are drawn exclusively from `data/processed/recording_order.csv`; no ordering is inferred from filename structure.
-
----
-
-## Ethical Considerations
-
-The progression score is a research measure and has not been validated against any clinical instrument. It must not be used to infer individual diagnosis or severity. No per-person decline verdicts are published for named individuals. Recording quality features are treated as covariates throughout. Intermediate latent states are labelled State-0 and State-1 only and carry no clinical interpretation. All analyses are post-hoc and hypothesis-generating; none constitutes preregistered confirmatory evidence.
-
----
-
-## Setup
-
-```bash
-pip install -e .
-pip install torch transformers faster-whisper soundfile praat-parselmouth shap scipy
-```
-
-Place DementiaNet files in `data/raw/` (not committed). Run scripts in order: 01 → 05 for data preparation; 06–08 for V1 training and states; 10–16 for figures and analysis. Scripts 05 and 07 require network access on first run for model downloads (HuggingFace Hub). A CUDA-capable GPU is recommended for script 07; all other scripts run on CPU.
-
-To reproduce V1 results from scratch:
-```bash
-python scripts/06_train_baselines_v1.py
-python scripts/07_train_joint_v1.py
-python scripts/08_states_v1.py
-python scripts/11_group_analysis_v1.py
-python scripts/12_model_probes_v1.py
-python scripts/13_domain_synthesis_v1.py
-python scripts/14_robustness_v1.py
-python scripts/15_validate_v1.py   # 71 checks, all pass
-python scripts/16_downstream_v1.py
-python scripts/10_figures_v1.py
-```
-
----
-
-## References
-
-1. De Looze et al. (2021). Cognitive and Structural Correlates of Conversational Speech Timing in MCI and Alzheimer's Disease. *Front. Aging Neurosci.* doi:10.3389/fnagi.2021.637404
-2. Mueller et al. (2018). Declines in Connected Language Are Associated with Very Early MCI. *Front. Aging Neurosci.* doi:10.3389/fnagi.2017.00437
-3. Fraser, Meltzer & Rudzicz (2016). Linguistic Features Identify Alzheimer's Disease in Narrative Speech. *J. Alzheimer's Dis.* doi:10.3233/JAD-150520
-4. Chen et al. (2022). WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing. *IEEE J-STSP.*
-5. Devlin et al. (2019). BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding. *NAACL.*
-6. Lundberg & Lee (2017). A Unified Approach to Interpreting Model Predictions. *NeurIPS.*
-7. Gao et al. (2025). ADCeleb: A Longitudinal Speech Dataset from Public Figures for Early Detection of Alzheimer's Disease. *Interspeech.* doi:10.21437/Interspeech.2025-523
+All models and progression scores are retrospective research analyses on public speech recordings without clinical severity anchors (no MMSE, MoCA, CDR, neuropsychological testing, or neuroimaging). Results support group-level acoustic discrimination and weak agreement with supplied relative-onset buckets, **not** clinical diagnosis, MCI staging, individual conversion risk, or diagnostic screening. Named individual trajectories are excluded from public figures, dashboard builds, and demo metadata tables.

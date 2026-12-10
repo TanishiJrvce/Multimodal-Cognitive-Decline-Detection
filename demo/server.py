@@ -9,7 +9,7 @@ Honesty rules baked in:
   * the ground-truth group is revealed only in the final event, after the prediction.
 Research prototype: NOT a diagnostic tool.
 """
-import importlib.util, json, sys, threading, math
+import hashlib, importlib.util, json, sys, threading, math
 from pathlib import Path
 import numpy as np, pandas as pd, soundfile as sf, torch, joblib
 from flask import Flask, Response, abort, jsonify, send_file, send_from_directory
@@ -21,17 +21,34 @@ from transformers import Wav2Vec2FeatureExtractor, WavLMModel, BertTokenizerFast
 
 SEG = ROOT / "data/processed/seg"; MODELS = ROOT / "data/models/demo"
 WIN, HOP, MIN_TAIL, KMAX = 10.0, 5.0, 4.0, v3.KMAX
-dev = "mps" if torch.backends.mps.is_available() else "cpu"
+dev = "cuda" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu")
 clips = pd.read_csv(ROOT / "demo/clips.csv").set_index("clip_id")
 feat = pd.read_csv(ROOT / "data/processed/features_acoustic.csv").merge(
     pd.read_csv(ROOT / "data/processed/features_linguistic.csv"), on="file").set_index("file")
+HASH_TO_FILE = {hashlib.sha256(str(fn).encode("utf-8")).hexdigest()[:16]: str(fn) for fn in feat.index}
+
+
+def resolve_clip_file(row) -> str:
+    if "file" in row.index and pd.notna(row["file"]):
+        return str(row["file"])
+    h = str(row["file_sha256"])
+    if h not in HASH_TO_FILE:
+        abort(404)
+    return HASH_TO_FILE[h]
 FEATS = {"speech_rate": "Speech rate (words/s)", "pause_ratio": "Share of time paused", "pause_mean_s": "Mean pause length (s)",
          "mattr50": "Lexical diversity", "filler_rate": "Filler rate"}
 
 print("loading models on", dev, flush=True)
-proc = Wav2Vec2FeatureExtractor.from_pretrained("microsoft/wavlm-base-plus")
-wavlm = WavLMModel.from_pretrained("microsoft/wavlm-base-plus").to(dev).eval()
-tok = BertTokenizerFast.from_pretrained("bert-base-uncased"); bert = BertModel.from_pretrained("bert-base-uncased").to(dev).eval()
+try:
+    proc = Wav2Vec2FeatureExtractor.from_pretrained("microsoft/wavlm-base-plus", local_files_only=True)
+    wavlm = WavLMModel.from_pretrained("microsoft/wavlm-base-plus", local_files_only=True).to(dev).eval()
+    tok = BertTokenizerFast.from_pretrained("bert-base-uncased", local_files_only=True)
+    bert = BertModel.from_pretrained("bert-base-uncased", local_files_only=True).to(dev).eval()
+except OSError:
+    proc = Wav2Vec2FeatureExtractor.from_pretrained("microsoft/wavlm-base-plus")
+    wavlm = WavLMModel.from_pretrained("microsoft/wavlm-base-plus").to(dev).eval()
+    tok = BertTokenizerFast.from_pretrained("bert-base-uncased")
+    bert = BertModel.from_pretrained("bert-base-uncased").to(dev).eval()
 _W = np.load(SEG / "wavlm_layers.npy").astype(np.float32); _norm = np.linalg.norm(_W, axis=2)       # (windows, 13)
 NORM_MU, NORM_SD = _norm.mean(0), _norm.std(0) + 1e-6; del _W
 LR = {k: joblib.load(MODELS / f"lr_fold{k}.joblib") for k in range(5)}
@@ -65,11 +82,12 @@ def api_clips():
 @app.get("/api/audio/<cid>")
 def api_audio(cid):
     if cid not in clips.index: abort(404)
-    return send_file(SEG / "audio16k" / f"{clips.loc[cid, 'file']}.wav", mimetype="audio/wav")
+    fname = resolve_clip_file(clips.loc[cid])
+    return send_file(SEG / "audio16k" / f"{fname}.wav", mimetype="audio/wav")
 
 
 def analyze(cid):
-    r = clips.loc[cid]; fold = int(r.fold); x, sr = sf.read(SEG / "audio16k" / f"{r.file}.wav", dtype="float32"); n = len(x) / sr
+    r = clips.loc[cid]; fname = resolve_clip_file(r); fold = int(r.fold); x, sr = sf.read(SEG / "audio16k" / f"{fname}.wav", dtype="float32"); n = len(x) / sr
     yield ev("start", clip=cid, speaker=r.speaker_id, device=dev, fold=fold)
     env = np.abs(x[: len(x) // 400 * 400]).reshape(400, -1).max(1)
     wins = windows_for(n)
@@ -84,7 +102,7 @@ def analyze(cid):
         yield ev("wavlm_window", w=w, energy=energy)
     A = np.stack(layers).astype(np.float16); K = len(wins)
     # --- transcript (cached Whisper small.en) + live BERT per window ---
-    words = json.loads((SEG / "transcripts" / f"{r.file}.json").read_text())["words"]
+    words = json.loads((SEG / "transcripts" / f"{fname}.json").read_text(encoding="utf-8"))["words"]
     T = np.zeros((K, 768), np.float32); tmask = np.zeros(K, np.float32); wcount = []
     for w, (s, e) in enumerate(wins):
         ws = [q["w"] for q in words if s <= (q["s"] + q["e"]) / 2 < e]; wcount.append(len(ws))
@@ -111,7 +129,7 @@ def analyze(cid):
     prog = float(ps[0]); pct = float((train_prog < prog).mean())
     yield ev("attention", weights=wt[0, :K].numpy().round(4).tolist(), layer_weights=lw.round(4).tolist(), prob=sig(float(lg[0])), prog=prog, prog_percentile=pct)
     # --- interpretable handcrafted features (precomputed) ---
-    fr = feat.loc[r.file]; out = []
+    fr = feat.loc[fname]; out = []
     for k, label in FEATS.items():
         col = feat[k].dropna(); out.append(dict(key=k, label=label, value=float(fr[k]), percentile=float((col < fr[k]).mean())))
     yield ev("features", items=out)

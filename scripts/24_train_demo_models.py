@@ -3,7 +3,7 @@
 Each clip is scored by the fold model whose training set did NOT contain that clip's speaker, so every demo
 prediction is a genuine held-out prediction. Saves to data/models/demo/ (git-ignored) and writes demo/clips.csv.
 """
-import importlib.util, sys, json
+import hashlib, importlib.util, sys, json
 from pathlib import Path
 import numpy as np, pandas as pd, torch, joblib
 root = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(root / "src"))
@@ -34,8 +34,16 @@ for fold, (otr, ote) in enumerate(outer_splits(d, SEED)):
     print(fold, "epochs", ep, "lr AUC", round(roc_auc_score(y[ote], oof_lr[ote]), 3), "att AUC", round(roc_auc_score(y[ote], oof_att[ote]), 3), flush=True)
 f = pd.DataFrame(rows).sort_values("i")
 dur = d.duration_s.to_numpy()
-clips = pd.DataFrame(dict(file=d.file, speaker=d.speaker, label=y, fold=f.fold.to_numpy(), duration_s=dur,
-                          lr_prob=oof_lr, att_prob=oof_att))
-clips["clip_id"] = [f"C{k:03d}" for k in anon]; clips["speaker_id"] = clips.speaker.map(lambda s: f"S{spk_ids[s]:03d}")
-(root / "demo").mkdir(exist_ok=True); clips.sort_values("clip_id").to_csv(root / "demo/clips.csv", index=False)  # contains real names: git-ignored
+file_sha = [hashlib.sha256(str(fn).encode("utf-8")).hexdigest()[:16] for fn in d.file]
+clips = pd.DataFrame(dict(
+    clip_id=[f"C{k:03d}" for k in anon],
+    speaker_id=d.speaker.map(lambda s: f"S{spk_ids[s]:03d}"),
+    file_sha256=file_sha,
+    label=y,
+    fold=f.fold.to_numpy(),
+    duration_s=dur,
+    lr_prob=oof_lr,
+    att_prob=oof_att,
+))
+(root / "demo").mkdir(exist_ok=True); clips.sort_values("clip_id").to_csv(root / "demo/clips.csv", index=False)  # pseudonymised: no plain-text speaker/file names
 print("overall held-out AUC  lr", round(roc_auc_score(y, oof_lr), 3), " att", round(roc_auc_score(y, oof_att), 3))

@@ -23,36 +23,55 @@ from sklearn.pipeline import make_pipeline
 from sklearn.ensemble import RandomForestClassifier
 from mcd.protocol import load_candidates, outer_splits, inner_split, rank_pairs, QUALITY
 
-VARIANTS = {"seg_audio": (True, False, 0.0), "seg_text": (False, True, 0.0),
-            "seg_fused": (True, True, 0.0), "seg_joint": (True, True, 0.5)}
+VARIANTS = {
+    "seg_audio": (True, False, 0.0, "attn"),
+    "seg_text": (False, True, 0.0, "attn"),
+    "seg_fused": (True, True, 0.0, "attn"),
+    "seg_joint": (True, True, 0.5, "attn"),
+    "seg_mean_audio": (True, False, 0.0, "mean"),
+    "seg_mean_text": (False, True, 0.0, "mean"),
+    "seg_mean_fused": (True, True, 0.0, "mean"),
+    "seg_mean_joint": (True, True, 0.5, "mean"),
+}
 KMAX = 32
 
 
-def seed_all(s): random.seed(s); np.random.seed(s); torch.manual_seed(s)
+def seed_all(s):
+    random.seed(s); np.random.seed(s); torch.manual_seed(s)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(s)
 
 
 class SegNet(nn.Module):
-    def __init__(self, use_a, use_t, n_layers=13, dim=768, hid=64, drop=0.3):
+    def __init__(self, use_a, use_t, n_layers=13, dim=768, hid=64, drop=0.3, pool="attn"):
         super().__init__()
-        self.use_a, self.use_t = use_a, use_t
+        if pool not in ("attn", "mean"):
+            raise ValueError(f"Unsupported pooling mode: {pool!r}")
+        self.use_a, self.use_t, self.pool = use_a, use_t, pool
         self.layer_w = nn.Parameter(torch.zeros(n_layers))
         self.enc_a = nn.Sequential(nn.LayerNorm(dim), nn.Dropout(drop), nn.Linear(dim, hid), nn.GELU())
         self.enc_t = nn.Sequential(nn.LayerNorm(dim), nn.Dropout(drop), nn.Linear(dim, hid), nn.GELU())
         d = hid * (int(use_a) + int(use_t))
         self.proj = nn.Sequential(nn.Linear(d, hid), nn.GELU(), nn.Dropout(drop))
-        self.att_v, self.att_u, self.att_w = nn.Linear(hid, hid), nn.Linear(hid, hid), nn.Linear(hid, 1)
+        if pool == "attn":
+            self.att_v, self.att_u, self.att_w = nn.Linear(hid, hid), nn.Linear(hid, hid), nn.Linear(hid, 1)
         self.group_head, self.prog_head = nn.Linear(hid, 1), nn.Linear(hid, 1)
 
     def forward(self, A, T, tmask, smask, return_attn=False):
         # A (B,K,L,D) T (B,K,D) tmask (B,K) smask (B,K) bool
         parts = []
         if self.use_a:
-            a = (A * F.softmax(self.layer_w, 0)[None, None, :, None]).sum(2); parts.append(self.enc_a(a))
+            a = torch.einsum("bkld,l->bkd", A, F.softmax(self.layer_w, 0))
+            parts.append(self.enc_a(a))
         if self.use_t:
             parts.append(self.enc_t(T) * tmask[..., None])
         h = self.proj(torch.cat(parts, -1))
-        s = self.att_w(torch.tanh(self.att_v(h)) * torch.sigmoid(self.att_u(h))).squeeze(-1)
-        s = s.masked_fill(~smask, -1e9); w = F.softmax(s, 1)
+        if self.pool == "attn":
+            s = self.att_w(torch.tanh(self.att_v(h)) * torch.sigmoid(self.att_u(h))).squeeze(-1)
+            s = s.masked_fill(~smask, -1e9); w = F.softmax(s, 1)
+        else:
+            mf = smask.to(h.dtype)
+            w = mf / mf.sum(1, keepdim=True).clamp(min=1.0)
         z = (w[..., None] * h).sum(1)
         out = (self.group_head(z).squeeze(-1), self.prog_head(z).squeeze(-1))
         return (*out, w) if return_attn else out
@@ -78,21 +97,31 @@ def build_tensors(d, root):
 
 def deconfound(A, T, Q, sm, tm, train_idx, alpha=10.0):
     """Remove quality-predictable part of window embeddings; fit on TRAIN windows only."""
-    qs = StandardScaler().fit(Q[train_idx]); Qz = qs.transform(Q)
+    qs = StandardScaler().fit(Q[train_idx]); Qz = qs.transform(Q).astype(np.float32)
     rep = lambda X, m, idx: (X[idx][m[idx]].astype(np.float32), np.repeat(Qz[idx][:, None], KMAX, 1)[m[idx]])
     out = []
     for X, mask in [(A.reshape(len(A), KMAX, -1), sm), (T, sm & (tm > 0))]:
         Xt, Qt = rep(X, mask, train_idx); r = Ridge(alpha=alpha).fit(Qt, Xt)
-        Xn = X.astype(np.float32).copy()
-        for i in range(len(X)):
-            k = mask[i]
-            if k.any(): Xn[i, k] -= r.predict(np.repeat(Qz[i][None], k.sum(), 0))
+        pred_rec = r.predict(Qz).astype(np.float32)  # (N, D_flat), constant across windows of a recording
+        Xn = X.astype(np.float32) - pred_rec[:, None, :] * mask[:, :, None].astype(np.float32)
         out.append(Xn)
     return out[0].reshape(A.shape).astype(np.float16), out[1].astype(np.float16)
 
 
+def to_torch_tensors(tens, dev="cpu"):
+    A, T, tm, sm = tens
+    return (
+        torch.as_tensor(A, dtype=torch.float32, device=dev),
+        torch.as_tensor(T, dtype=torch.float32, device=dev),
+        torch.as_tensor(tm, dtype=torch.float32, device=dev),
+        torch.as_tensor(sm, dtype=torch.bool, device=dev),
+    )
+
+
 def batch(tens, idx, dev):
     A, T, tm, sm = tens
+    if isinstance(A, torch.Tensor):
+        return A[idx], T[idx], tm[idx], sm[idx]
     return (torch.as_tensor(A[idx], dtype=torch.float32, device=dev), torch.as_tensor(T[idx], dtype=torch.float32, device=dev),
             torch.as_tensor(tm[idx], device=dev), torch.as_tensor(sm[idx], device=dev))
 
@@ -128,8 +157,11 @@ def val_bce(model, tens, y, idx, dev):
 
 
 def fit_model(variant, tens, y, d, tr, pairs_local_to_global, order, dev, init_seed, epochs=None, val=None, max_epochs=60, patience=8):
-    use_a, use_t, lam = VARIANTS[variant]; seed_all(init_seed)
-    model = SegNet(use_a, use_t).to(dev); opt = torch.optim.AdamW(model.parameters(), lr=3e-4, weight_decay=1e-2)
+    cfg = VARIANTS[variant]
+    use_a, use_t, lam = cfg[0], cfg[1], cfg[2]
+    pool = cfg[3] if len(cfg) > 3 else "attn"
+    seed_all(init_seed)
+    model = SegNet(use_a, use_t, pool=pool).to(dev); opt = torch.optim.AdamW(model.parameters(), lr=3e-4, weight_decay=1e-2)
     rng = np.random.default_rng(init_seed); pairs, _ = rank_pairs(d, tr, order)
     gp = [(tr[a], tr[b]) for a, b in pairs]  # global indices
     best, best_ep, wait = np.inf, 1, 0

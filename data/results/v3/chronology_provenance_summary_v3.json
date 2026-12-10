@@ -1,0 +1,20 @@
+{
+  "n_ordered_recordings": 82,
+  "n_ordered_speakers": 36,
+  "raw_metadata_xlsx_checked": true,
+  "rank_mapping": {
+    "15 (10-15y before symptoms)": 1,
+    "10 (5-10y before symptoms)": 2,
+    "5 (0-5y before symptoms)": 3,
+    "0 (after symptoms)": 4
+  },
+  "direction_verified": "Monotonic increasing toward/after symptom onset (rank 1 = earliest pre-onset bucket, rank 4 = post-symptom bucket)",
+  "status_counts": {
+    "metadata_bucket_confirmed_no_calendar_date": 79,
+    "suffix_only_bucket_empty_in_sheet": 3
+  },
+  "n_bucket_populated_in_sheet": 79,
+  "n_url_count_covers_clip_index": 74,
+  "calendar_dates_present_in_metadata": false,
+  "recommended_terminology": "supplied-order concordance (agreement with DementiaNet relative symptom-onset buckets)"
+}

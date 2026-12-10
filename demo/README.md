@@ -25,6 +25,7 @@ The saved models (`data/models/demo/`), the Whisper transcripts (`data/processed
 If loading a model fails with a scikit-learn or torch version error, rebuild them (about a minute): `python scripts/24_train_demo_models.py`.
 
 ## Notes
-- Speaker names and file names are never sent to the browser; clips appear as C000 to C274.
+- Speaker names and raw file names are omitted from `demo/clips.csv` (which stores only `C000`–`C274`, `S001`–`S141`, and 16-char SHA-256 file hashes) and are never sent to the browser.
+- `demo/server.py` automatically selects `cuda`, `mps`, or `cpu`.
 - Server start-up takes 10 to 20 seconds while WavLM and BERT load.
 - Port 8765 must be free.

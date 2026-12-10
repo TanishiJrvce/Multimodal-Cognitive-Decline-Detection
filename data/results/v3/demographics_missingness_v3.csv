@@ -1,0 +1,8 @@
+variable,recordings_non_missing,recordings_missing,recordings_missing_pct,speakers_non_missing,speakers_missing,speakers_missing_pct,dementia_speakers_missing,comparison_speakers_missing,modeling_treatment
+gender,273,2,0.73,140,1,0.71,1,0,Included in demographics baseline
+ethnicity,273,2,0.73,140,1,0.71,1,0,Included in demographics baseline
+birth_year,275,0,0.0,141,0,0.0,0,0,Sensitivity only: retrospective longevity selection confounds birth cohort
+death,273,2,0.73,140,1,0.71,1,0,Excluded: survival >85/90 defines comparison cohort
+language,114,161,58.55,47,94,66.67,80,14,Sparse annotation (mostly blank in dementia sheet); documented only
+first symptoms,118,157,57.09,75,66,46.81,5,61,Excluded: target-defining (only exists for dementia group)
+dementia type,126,149,54.18,80,61,43.26,0,61,Excluded: target-defining (only exists for dementia group)
