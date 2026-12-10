@@ -35,3 +35,8 @@ data/features/
 
 ## ── Dashboard build scratch ──
 dashboard/.taste-skill/
+
+## ── V3 segment pipeline (regenerable; large or derived from downloaded audio) ──
+data/processed/seg/audio16k/
+data/processed/seg/transcripts/
+data/processed/seg/*.npy

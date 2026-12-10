@@ -1,0 +1,2866 @@
+file,speaker,label,win,start_s,end_s
+daningram_15,Dan Ingram,1,0,0.0,10.0
+daningram_15,Dan Ingram,1,1,5.0,15.0
+daningram_15,Dan Ingram,1,2,10.0,20.0
+daningram_15,Dan Ingram,1,3,15.0,25.0
+daningram_15,Dan Ingram,1,4,20.0,30.0
+daningram_15,Dan Ingram,1,5,25.0,35.0
+daningram_15,Dan Ingram,1,6,30.0,40.0
+daningram_15,Dan Ingram,1,7,35.0,45.0
+daningram_15,Dan Ingram,1,8,40.0,46.0
+terryjones_5,Terry Jones,1,0,0.0,10.0
+terryjones_5,Terry Jones,1,1,5.0,15.0
+terryjones_5,Terry Jones,1,2,10.0,20.0
+terryjones_5,Terry Jones,1,3,15.0,25.0
+terryjones_5,Terry Jones,1,4,20.0,30.0
+terryjones_5,Terry Jones,1,5,25.0,35.0
+terryjones_5,Terry Jones,1,6,30.0,40.0
+terryjones_5,Terry Jones,1,7,35.0,44.0
+maureenforrester_5,Maureen Forrester,1,0,0.0,10.0
+maureenforrester_5,Maureen Forrester,1,1,5.0,15.0
+maureenforrester_5,Maureen Forrester,1,2,10.0,20.0
+maureenforrester_5,Maureen Forrester,1,3,15.0,25.0
+maureenforrester_5,Maureen Forrester,1,4,20.0,30.0
+maureenforrester_5,Maureen Forrester,1,5,25.0,35.0
+maureenforrester_5,Maureen Forrester,1,6,30.0,40.0
+maureenforrester_5,Maureen Forrester,1,7,35.0,45.0
+maureenforrester_5,Maureen Forrester,1,8,40.0,50.0
+maureenforrester_5,Maureen Forrester,1,9,45.0,55.0
+maureenforrester_5,Maureen Forrester,1,10,50.0,58.0
+aileenhernandez_0,Aileen Hernandez,1,0,0.0,10.0
+aileenhernandez_0,Aileen Hernandez,1,1,5.0,15.0
+aileenhernandez_0,Aileen Hernandez,1,2,10.0,20.0
+aileenhernandez_0,Aileen Hernandez,1,3,15.0,25.0
+aileenhernandez_0,Aileen Hernandez,1,4,20.0,30.0
+aileenhernandez_0,Aileen Hernandez,1,5,25.0,35.0
+aileenhernandez_0,Aileen Hernandez,1,6,30.0,40.0
+aileenhernandez_0,Aileen Hernandez,1,7,35.0,45.0
+aileenhernandez_0,Aileen Hernandez,1,8,40.0,47.0
+aileenhernandez_5_1,Aileen Hernandez,1,0,0.0,10.0
+aileenhernandez_5_1,Aileen Hernandez,1,1,5.0,15.0
+aileenhernandez_5_1,Aileen Hernandez,1,2,10.0,20.0
+aileenhernandez_5_1,Aileen Hernandez,1,3,15.0,25.0
+aileenhernandez_5_1,Aileen Hernandez,1,4,20.0,30.0
+aileenhernandez_5_1,Aileen Hernandez,1,5,25.0,35.0
+aileenhernandez_5_1,Aileen Hernandez,1,6,30.0,38.0
+aileenhernandez_5_2,Aileen Hernandez,1,0,0.0,10.0
+aileenhernandez_5_2,Aileen Hernandez,1,1,5.0,15.0
+aileenhernandez_5_2,Aileen Hernandez,1,2,10.0,20.0
+aileenhernandez_5_2,Aileen Hernandez,1,3,15.0,25.0
+aileenhernandez_5_2,Aileen Hernandez,1,4,20.0,30.0
+aileenhernandez_5_2,Aileen Hernandez,1,5,25.0,35.0
+aileenhernandez_5_2,Aileen Hernandez,1,6,30.0,40.0
+aileenhernandez_5_2,Aileen Hernandez,1,7,35.0,45.0
+aileenhernandez_5_2,Aileen Hernandez,1,8,40.0,50.0
+aileenhernandez_5_2,Aileen Hernandez,1,9,45.0,55.0
+aileenhernandez_5_2,Aileen Hernandez,1,10,50.0,60.0
+aileenhernandez_5_2,Aileen Hernandez,1,11,55.0,65.0
+aileenhernandez_5_2,Aileen Hernandez,1,12,60.0,70.0
+aileenhernandez_5_2,Aileen Hernandez,1,13,65.0,75.0
+aileenhernandez_5_2,Aileen Hernandez,1,14,70.0,80.0
+aileenhernandez_5_2,Aileen Hernandez,1,15,75.0,85.0
+aileenhernandez_5_2,Aileen Hernandez,1,16,80.0,90.0
+SteveLawrence_15,Steve Lawrence,1,0,0.0,10.0
+SteveLawrence_15,Steve Lawrence,1,1,5.0,15.0
+SteveLawrence_15,Steve Lawrence,1,2,10.0,20.0
+SteveLawrence_15,Steve Lawrence,1,3,15.0,25.0
+SteveLawrence_15,Steve Lawrence,1,4,20.0,30.0
+SteveLawrence_15,Steve Lawrence,1,5,25.0,35.0
+SteveLawrence_15,Steve Lawrence,1,6,30.0,40.0
+SteveLawrence_15,Steve Lawrence,1,7,35.0,45.0
+SteveLawrence_15,Steve Lawrence,1,8,40.0,50.0
+SteveLawrence_15,Steve Lawrence,1,9,45.0,55.0
+SteveLawrence_15,Steve Lawrence,1,10,50.0,60.0
+SteveLawrence_15,Steve Lawrence,1,11,55.0,65.0
+SteveLawrence_15,Steve Lawrence,1,12,60.0,70.0
+SteveLawrence_15,Steve Lawrence,1,13,65.0,75.0
+SteveLawrence_15,Steve Lawrence,1,14,70.0,80.0
+SteveLawrence_15,Steve Lawrence,1,15,75.0,85.0
+SteveLawrence_15,Steve Lawrence,1,16,80.0,90.0
+SteveLawrence_15,Steve Lawrence,1,17,85.0,95.0
+SteveLawrence_15,Steve Lawrence,1,18,90.0,100.0
+SteveLawrence_15,Steve Lawrence,1,19,95.0,102.0009375
+RayGalton_5,Ray Galton,1,0,0.0,10.0
+RayGalton_5,Ray Galton,1,1,5.0,15.0
+RayGalton_5,Ray Galton,1,2,10.0,20.0
+RayGalton_5,Ray Galton,1,3,15.0,25.0
+RayGalton_5,Ray Galton,1,4,20.0,30.0
+RayGalton_5,Ray Galton,1,5,25.0,35.0
+RayGalton_5,Ray Galton,1,6,30.0,40.0
+RayGalton_5,Ray Galton,1,7,35.0,45.0
+RayGalton_5,Ray Galton,1,8,40.0,50.0
+RayGalton_5,Ray Galton,1,9,45.0,55.0
+RayGalton_5,Ray Galton,1,10,50.0,60.0
+RayGalton_5,Ray Galton,1,11,55.0,65.0
+RayGalton_5,Ray Galton,1,12,60.0,70.0
+RayGalton_5,Ray Galton,1,13,65.0,71.01175
+BobbyWomack_0,Bobby Womack,1,0,0.0,10.0
+BobbyWomack_0,Bobby Womack,1,1,5.0,15.0
+BobbyWomack_0,Bobby Womack,1,2,10.0,20.0
+BobbyWomack_0,Bobby Womack,1,3,15.0,25.0
+BobbyWomack_0,Bobby Womack,1,4,20.0,30.0
+BobbyWomack_0,Bobby Womack,1,5,25.0,35.0
+BobbyWomack_0,Bobby Womack,1,6,30.0,38.00575
+PaulinePhillips_10,Pauline Phillips,1,0,0.0,10.0
+PaulinePhillips_10,Pauline Phillips,1,1,5.0,15.0
+PaulinePhillips_10,Pauline Phillips,1,2,10.0,20.0
+PaulinePhillips_10,Pauline Phillips,1,3,15.0,25.0
+PaulinePhillips_10,Pauline Phillips,1,4,20.0,30.0
+PaulinePhillips_10,Pauline Phillips,1,5,25.0,35.0
+PaulinePhillips_10,Pauline Phillips,1,6,30.0,40.0
+PaulinePhillips_10,Pauline Phillips,1,7,35.0,45.0
+PaulinePhillips_10,Pauline Phillips,1,8,40.0,50.0
+PaulinePhillips_10,Pauline Phillips,1,9,45.0,55.0
+PaulinePhillips_10,Pauline Phillips,1,10,50.0,60.0
+PaulinePhillips_10,Pauline Phillips,1,11,55.0,65.0
+PaulinePhillips_10,Pauline Phillips,1,12,60.0,70.0
+PaulinePhillips_10,Pauline Phillips,1,13,65.0,75.0
+PaulinePhillips_10,Pauline Phillips,1,14,70.0,80.0
+PaulinePhillips_10,Pauline Phillips,1,15,75.0,85.0
+PaulinePhillips_10,Pauline Phillips,1,16,80.0,90.0
+PaulinePhillips_10,Pauline Phillips,1,17,85.0,90.0005625
+antonyflew_5_1,Antony Flew,1,0,0.0,10.0
+antonyflew_5_1,Antony Flew,1,1,5.0,15.0
+antonyflew_5_1,Antony Flew,1,2,10.0,20.0
+antonyflew_5_1,Antony Flew,1,3,15.0,25.0
+antonyflew_5_1,Antony Flew,1,4,20.0,30.0
+antonyflew_5_1,Antony Flew,1,5,25.0,35.0
+antonyflew_5_1,Antony Flew,1,6,30.0,40.0
+antonyflew_5_1,Antony Flew,1,7,35.0,45.0
+antonyflew_5_1,Antony Flew,1,8,40.0,50.0
+antonyflew_5_1,Antony Flew,1,9,45.0,55.0
+antonyflew_5_1,Antony Flew,1,10,50.0,60.0
+antonyflew_5_1,Antony Flew,1,11,55.0,65.0
+antonyflew_5_1,Antony Flew,1,12,60.0,70.0
+antonyflew_5_1,Antony Flew,1,13,65.0,73.0
+antonyflew_10,Antony Flew,1,0,0.0,10.0
+antonyflew_10,Antony Flew,1,1,5.0,15.0
+antonyflew_10,Antony Flew,1,2,10.0,20.0
+antonyflew_10,Antony Flew,1,3,15.0,25.0
+antonyflew_10,Antony Flew,1,4,20.0,30.0
+antonyflew_10,Antony Flew,1,5,25.0,35.0
+antonyflew_10,Antony Flew,1,6,30.0,40.0
+antonyflew_10,Antony Flew,1,7,35.0,45.0
+antonyflew_10,Antony Flew,1,8,40.0,50.0
+antonyflew_10,Antony Flew,1,9,45.0,55.0
+antonyflew_10,Antony Flew,1,10,50.0,60.0
+antonyflew_10,Antony Flew,1,11,55.0,65.0
+antonyflew_10,Antony Flew,1,12,60.0,70.0
+antonyflew_10,Antony Flew,1,13,65.0,75.0
+antonyflew_10,Antony Flew,1,14,70.0,80.0
+antonyflew_10,Antony Flew,1,15,75.0,85.0
+antonyflew_10,Antony Flew,1,16,80.0,90.0
+antonyflew_5_2,Antony Flew,1,0,0.0,10.0
+antonyflew_5_2,Antony Flew,1,1,5.0,15.0
+antonyflew_5_2,Antony Flew,1,2,10.0,20.0
+antonyflew_5_2,Antony Flew,1,3,15.0,25.0
+antonyflew_5_2,Antony Flew,1,4,20.0,26.0
+emilegriffith_5,Emile Griffith,1,0,0.0,10.0
+johnmackey_15_1,John Mackey,1,0,0.0,10.0
+johnmackey_15_1,John Mackey,1,1,5.0,15.0
+johnmackey_15_1,John Mackey,1,2,10.0,20.0
+johnmackey_15_1,John Mackey,1,3,15.0,25.0
+johnmackey_15_1,John Mackey,1,4,20.0,30.0
+johnmackey_15_1,John Mackey,1,5,25.0,35.0
+johnmackey_15_1,John Mackey,1,6,30.0,40.0
+johnmackey_15_1,John Mackey,1,7,35.0,45.0
+johnmackey_15_1,John Mackey,1,8,40.0,50.0
+johnmackey_15_1,John Mackey,1,9,45.0,55.0
+johnmackey_15_1,John Mackey,1,10,50.0,57.0
+johnmackey_15_2,John Mackey,1,0,0.0,10.0
+johnmackey_15_2,John Mackey,1,1,5.0,11.0
+DavidProwse_10,David Prowse,1,0,0.0,10.0
+DavidProwse_10,David Prowse,1,1,5.0,15.0
+DavidProwse_10,David Prowse,1,2,10.0,20.0
+DavidProwse_10,David Prowse,1,3,15.0,25.0
+DavidProwse_10,David Prowse,1,4,20.0,30.0
+DavidProwse_10,David Prowse,1,5,25.0,35.0
+DavidProwse_10,David Prowse,1,6,30.0,40.0
+DavidProwse_10,David Prowse,1,7,35.0,45.0
+DavidProwse_10,David Prowse,1,8,40.0,50.0
+DavidProwse_10,David Prowse,1,9,45.0,55.0
+DavidProwse_10,David Prowse,1,10,50.0,60.0
+DavidProwse_10,David Prowse,1,11,55.0,65.0
+DavidProwse_10,David Prowse,1,12,60.0,70.0
+DavidProwse_10,David Prowse,1,13,65.0,75.0
+DavidProwse_10,David Prowse,1,14,70.0,80.0
+DavidProwse_10,David Prowse,1,15,75.0,85.0
+DavidProwse_10,David Prowse,1,16,80.0,90.0
+DavidProwse_10,David Prowse,1,17,85.0,90.0084375
+DavidProwse_5,David Prowse,1,0,0.0,10.0
+DavidProwse_5,David Prowse,1,1,5.0,15.0
+DavidProwse_5,David Prowse,1,2,10.0,20.0
+DavidProwse_5,David Prowse,1,3,15.0,25.0
+DavidProwse_5,David Prowse,1,4,20.0,30.0
+DavidProwse_5,David Prowse,1,5,25.0,35.0
+DavidProwse_5,David Prowse,1,6,30.0,40.0
+DavidProwse_5,David Prowse,1,7,35.0,45.0
+DavidProwse_5,David Prowse,1,8,40.0,50.0
+DavidProwse_5,David Prowse,1,9,45.0,55.0
+DavidProwse_5,David Prowse,1,10,50.0,57.0006875
+DavidProwse_0,David Prowse,1,0,0.0,10.0
+DavidProwse_0,David Prowse,1,1,5.0,15.0
+DavidProwse_0,David Prowse,1,2,10.0,20.0
+DavidProwse_0,David Prowse,1,3,15.0,25.0
+DavidProwse_0,David Prowse,1,4,20.0,30.0
+DavidProwse_0,David Prowse,1,5,25.0,35.0
+DavidProwse_0,David Prowse,1,6,30.0,40.0
+DavidProwse_0,David Prowse,1,7,35.0,45.0
+DavidProwse_0,David Prowse,1,8,40.0,45.0026875
+jimmclean_10,Jim McLean,1,0,0.0,10.0
+jimmclean_10,Jim McLean,1,1,5.0,15.0
+jimmclean_10,Jim McLean,1,2,10.0,20.0
+jimmclean_10,Jim McLean,1,3,15.0,25.0
+jimmclean_10,Jim McLean,1,4,20.0,30.0
+jimmclean_10,Jim McLean,1,5,25.0,35.0
+jimmclean_10,Jim McLean,1,6,30.0,40.0
+jimmclean_10,Jim McLean,1,7,35.0,45.0
+jimmclean_10,Jim McLean,1,8,40.0,50.0
+jimmclean_10,Jim McLean,1,9,45.0,55.0
+jimmclean_10,Jim McLean,1,10,50.0,60.0
+jimmclean_10,Jim McLean,1,11,55.0,65.0
+jimmclean_10,Jim McLean,1,12,60.0,70.0
+jimmclean_10,Jim McLean,1,13,65.0,75.0
+jimmclean_10,Jim McLean,1,14,70.0,80.0
+jimmclean_10,Jim McLean,1,15,75.0,85.0
+jimmclean_10,Jim McLean,1,16,80.0,90.0
+AllanBurns_5,Allan Burns,1,0,0.0,10.0
+AllanBurns_5,Allan Burns,1,1,5.0,15.0
+AllanBurns_5,Allan Burns,1,2,10.0,20.0
+AllanBurns_5,Allan Burns,1,3,15.0,25.0
+AllanBurns_5,Allan Burns,1,4,20.0,30.0
+AllanBurns_5,Allan Burns,1,5,25.0,35.0
+AllanBurns_5,Allan Burns,1,6,30.0,40.0
+AllanBurns_5,Allan Burns,1,7,35.0,45.0
+AllanBurns_5,Allan Burns,1,8,40.0,50.0
+AllanBurns_5,Allan Burns,1,9,45.0,55.0
+AllanBurns_5,Allan Burns,1,10,50.0,60.0
+AllanBurns_5,Allan Burns,1,11,55.0,65.0
+AllanBurns_5,Allan Burns,1,12,60.0,70.0
+AllanBurns_5,Allan Burns,1,13,65.0,75.0
+AllanBurns_5,Allan Burns,1,14,70.0,80.0
+AllanBurns_5,Allan Burns,1,15,75.0,85.0
+AllanBurns_5,Allan Burns,1,16,80.0,90.0
+AllanBurns_5,Allan Burns,1,17,85.0,90.0005625
+OtisChandler_5,Otis Chandler,1,0,0.0,10.0
+OtisChandler_5,Otis Chandler,1,1,5.0,15.0
+OtisChandler_5,Otis Chandler,1,2,10.0,20.0
+OtisChandler_5,Otis Chandler,1,3,15.0,25.0
+OtisChandler_5,Otis Chandler,1,4,20.0,30.0
+OtisChandler_5,Otis Chandler,1,5,25.0,35.0
+OtisChandler_5,Otis Chandler,1,6,30.0,40.0
+OtisChandler_5,Otis Chandler,1,7,35.0,45.0
+OtisChandler_5,Otis Chandler,1,8,40.0,48.0094375
+PeterFalk_10,Peter Falk,1,0,0.0,10.0
+PeterFalk_10,Peter Falk,1,1,5.0,15.0
+PeterFalk_10,Peter Falk,1,2,10.0,20.0
+PeterFalk_10,Peter Falk,1,3,15.0,21.015875
+PeterFalk_15,Peter Falk,1,0,0.0,10.0
+PeterFalk_15,Peter Falk,1,1,5.0,15.0
+PeterFalk_15,Peter Falk,1,2,10.0,20.0
+PeterFalk_15,Peter Falk,1,3,15.0,25.0
+PeterFalk_15,Peter Falk,1,4,20.0,26.000375
+mauricehinchey_5,Maurice Hinchey,1,0,0.0,10.0
+mauricehinchey_5,Maurice Hinchey,1,1,5.0,15.0
+mauricehinchey_5,Maurice Hinchey,1,2,10.0,20.0
+mauricehinchey_5,Maurice Hinchey,1,3,15.0,25.0
+mauricehinchey_5,Maurice Hinchey,1,4,20.0,30.0
+mauricehinchey_5,Maurice Hinchey,1,5,25.0,35.0
+mauricehinchey_5,Maurice Hinchey,1,6,30.0,40.0
+mauricehinchey_5,Maurice Hinchey,1,7,35.0,45.0
+mauricehinchey_5,Maurice Hinchey,1,8,40.0,50.0
+mauricehinchey_5,Maurice Hinchey,1,9,45.0,55.0
+mauricehinchey_5,Maurice Hinchey,1,10,50.0,60.0
+mauricehinchey_5,Maurice Hinchey,1,11,55.0,65.0
+mauricehinchey_5,Maurice Hinchey,1,12,60.0,70.0
+mauricehinchey_5,Maurice Hinchey,1,13,65.0,75.0
+mauricehinchey_5,Maurice Hinchey,1,14,70.0,80.0
+mauricehinchey_5,Maurice Hinchey,1,15,75.0,85.0
+mauricehinchey_5,Maurice Hinchey,1,16,80.0,89.0
+mauricehinchey_0_1,Maurice Hinchey,1,0,0.0,10.0
+mauricehinchey_0_1,Maurice Hinchey,1,1,5.0,15.0
+mauricehinchey_0_1,Maurice Hinchey,1,2,10.0,20.0
+mauricehinchey_0_1,Maurice Hinchey,1,3,15.0,25.0
+mauricehinchey_0_1,Maurice Hinchey,1,4,20.0,30.0
+mauricehinchey_0_1,Maurice Hinchey,1,5,25.0,35.0
+mauricehinchey_0_1,Maurice Hinchey,1,6,30.0,40.0
+mauricehinchey_0_1,Maurice Hinchey,1,7,35.0,45.0
+mauricehinchey_0_1,Maurice Hinchey,1,8,40.0,50.0
+mauricehinchey_0_1,Maurice Hinchey,1,9,45.0,55.0
+mauricehinchey_0_1,Maurice Hinchey,1,10,50.0,60.0
+mauricehinchey_0_1,Maurice Hinchey,1,11,55.0,65.0
+mauricehinchey_0_1,Maurice Hinchey,1,12,60.0,70.0
+mauricehinchey_0_1,Maurice Hinchey,1,13,65.0,75.0
+mauricehinchey_0_1,Maurice Hinchey,1,14,70.0,80.0
+mauricehinchey_0_1,Maurice Hinchey,1,15,75.0,85.0
+mauricehinchey_0_1,Maurice Hinchey,1,16,80.0,90.0
+mauricehinchey_0_2,Maurice Hinchey,1,0,0.0,10.0
+mauricehinchey_0_2,Maurice Hinchey,1,1,5.0,15.0
+mauricehinchey_0_2,Maurice Hinchey,1,2,10.0,16.0
+paulhornung_10,Paul Hornung,1,0,0.0,10.0
+paulhornung_10,Paul Hornung,1,1,5.0,15.0
+paulhornung_10,Paul Hornung,1,2,10.0,20.0
+paulhornung_10,Paul Hornung,1,3,15.0,25.0
+paulhornung_10,Paul Hornung,1,4,20.0,30.0
+paulhornung_10,Paul Hornung,1,5,25.0,35.0
+paulhornung_10,Paul Hornung,1,6,30.0,40.0
+paulhornung_10,Paul Hornung,1,7,35.0,45.0
+paulhornung_10,Paul Hornung,1,8,40.0,50.0
+paulhornung_10,Paul Hornung,1,9,45.0,55.0
+paulhornung_10,Paul Hornung,1,10,50.0,60.0
+paulhornung_10,Paul Hornung,1,11,55.0,65.0
+paulhornung_10,Paul Hornung,1,12,60.0,70.0
+paulhornung_10,Paul Hornung,1,13,65.0,75.0
+paulhornung_10,Paul Hornung,1,14,70.0,80.0
+paulhornung_10,Paul Hornung,1,15,75.0,85.0
+paulhornung_10,Paul Hornung,1,16,80.0,90.0
+paulhornung_0,Paul Hornung,1,0,0.0,10.0
+paulhornung_0,Paul Hornung,1,1,5.0,15.0
+paulhornung_0,Paul Hornung,1,2,10.0,20.0
+paulhornung_0,Paul Hornung,1,3,15.0,25.0
+paulhornung_0,Paul Hornung,1,4,20.0,30.0
+paulhornung_0,Paul Hornung,1,5,25.0,35.0
+paulhornung_0,Paul Hornung,1,6,30.0,40.0
+paulhornung_0,Paul Hornung,1,7,35.0,45.0
+paulhornung_0,Paul Hornung,1,8,40.0,50.0
+paulhornung_0,Paul Hornung,1,9,45.0,55.0
+paulhornung_0,Paul Hornung,1,10,50.0,60.0
+paulhornung_0,Paul Hornung,1,11,55.0,65.0
+paulhornung_0,Paul Hornung,1,12,60.0,70.0
+paulhornung_0,Paul Hornung,1,13,65.0,75.0
+paulhornung_0,Paul Hornung,1,14,70.0,80.0
+paulhornung_0,Paul Hornung,1,15,75.0,81.0
+JamesStewart_5,James Stewart,1,0,0.0,10.0
+JamesStewart_5,James Stewart,1,1,5.0,15.0
+JamesStewart_5,James Stewart,1,2,10.0,20.0
+JamesStewart_5,James Stewart,1,3,15.0,25.0
+JamesStewart_5,James Stewart,1,4,20.0,30.0
+JamesStewart_5,James Stewart,1,5,25.0,35.0
+JamesStewart_5,James Stewart,1,6,30.0,40.0
+JamesStewart_5,James Stewart,1,7,35.0,45.0
+JamesStewart_5,James Stewart,1,8,40.0,47.0180625
+andrewsachs_15,Andrew Sachs,1,0,0.0,10.0
+andrewsachs_15,Andrew Sachs,1,1,5.0,15.0
+andrewsachs_15,Andrew Sachs,1,2,10.0,20.0
+andrewsachs_15,Andrew Sachs,1,3,15.0,25.0
+andrewsachs_15,Andrew Sachs,1,4,20.0,30.0
+andrewsachs_15,Andrew Sachs,1,5,25.0,35.0
+andrewsachs_15,Andrew Sachs,1,6,30.0,40.0
+andrewsachs_15,Andrew Sachs,1,7,35.0,45.0
+andrewsachs_15,Andrew Sachs,1,8,40.0,50.0
+andrewsachs_15,Andrew Sachs,1,9,45.0,55.0
+andrewsachs_15,Andrew Sachs,1,10,50.0,60.0
+andrewsachs_15,Andrew Sachs,1,11,55.0,65.0
+andrewsachs_15,Andrew Sachs,1,12,60.0,70.0
+andrewsachs_15,Andrew Sachs,1,13,65.0,75.0
+andrewsachs_15,Andrew Sachs,1,14,70.0,80.0
+andrewsachs_15,Andrew Sachs,1,15,75.0,85.0
+andrewsachs_15,Andrew Sachs,1,16,80.0,90.0
+andrewsachs_10,Andrew Sachs,1,0,0.0,10.0
+andrewsachs_10,Andrew Sachs,1,1,5.0,15.0
+andrewsachs_10,Andrew Sachs,1,2,10.0,20.0
+andrewsachs_10,Andrew Sachs,1,3,15.0,25.0
+andrewsachs_10,Andrew Sachs,1,4,20.0,30.0
+andrewsachs_10,Andrew Sachs,1,5,25.0,35.0
+andrewsachs_10,Andrew Sachs,1,6,30.0,40.0
+andrewsachs_10,Andrew Sachs,1,7,35.0,45.0
+andrewsachs_10,Andrew Sachs,1,8,40.0,50.0
+andrewsachs_10,Andrew Sachs,1,9,45.0,55.0
+andrewsachs_10,Andrew Sachs,1,10,50.0,60.0
+andrewsachs_10,Andrew Sachs,1,11,55.0,65.0
+andrewsachs_10,Andrew Sachs,1,12,60.0,70.0
+andrewsachs_10,Andrew Sachs,1,13,65.0,75.0
+andrewsachs_10,Andrew Sachs,1,14,70.0,77.0
+DonaldSterling_5,Donald Sterling,1,0,0.0,10.0
+DonaldSterling_5,Donald Sterling,1,1,5.0,15.0
+DonaldSterling_5,Donald Sterling,1,2,10.0,20.0
+DonaldSterling_5,Donald Sterling,1,3,15.0,25.0
+DonaldSterling_5,Donald Sterling,1,4,20.0,30.0
+DonaldSterling_5,Donald Sterling,1,5,25.0,35.0
+DonaldSterling_5,Donald Sterling,1,6,30.0,40.0
+DonaldSterling_5,Donald Sterling,1,7,35.0,45.0
+DonaldSterling_5,Donald Sterling,1,8,40.0,50.0
+DonaldSterling_5,Donald Sterling,1,9,45.0,55.0
+DonaldSterling_5,Donald Sterling,1,10,50.0,58.02025
+TimConway_5,Tim Conway,1,0,0.0,10.0
+TimConway_5,Tim Conway,1,1,5.0,15.0
+TimConway_5,Tim Conway,1,2,10.0,20.0
+TimConway_5,Tim Conway,1,3,15.0,25.0
+TimConway_5,Tim Conway,1,4,20.0,30.0
+TimConway_5,Tim Conway,1,5,25.0,35.0
+TimConway_5,Tim Conway,1,6,30.0,40.0
+TimConway_5,Tim Conway,1,7,35.0,43.022625
+TimConway_10,Tim Conway,1,0,0.0,10.0
+TimConway_10,Tim Conway,1,1,5.0,15.0
+TimConway_10,Tim Conway,1,2,10.0,20.0
+TimConway_10,Tim Conway,1,3,15.0,25.0
+TimConway_10,Tim Conway,1,4,20.0,30.0
+TimConway_10,Tim Conway,1,5,25.0,35.0
+TimConway_10,Tim Conway,1,6,30.0,40.0
+TimConway_10,Tim Conway,1,7,35.0,45.0
+TimConway_10,Tim Conway,1,8,40.0,50.0
+TimConway_10,Tim Conway,1,9,45.0,55.0
+TimConway_10,Tim Conway,1,10,50.0,60.0
+TimConway_10,Tim Conway,1,11,55.0,65.0
+TimConway_10,Tim Conway,1,12,60.0,70.0
+TimConway_10,Tim Conway,1,13,65.0,75.0
+TimConway_10,Tim Conway,1,14,70.0,80.0
+TimConway_10,Tim Conway,1,15,75.0,85.0
+TimConway_10,Tim Conway,1,16,80.0,90.0
+TimConway_10,Tim Conway,1,17,85.0,90.0005625
+georgeklein_5_1,George Klein,1,0,0.0,10.0
+georgeklein_5_1,George Klein,1,1,5.0,13.0
+georgeklein_5_3,George Klein,1,0,0.0,10.0
+georgeklein_5_3,George Klein,1,1,5.0,15.0
+georgeklein_5_3,George Klein,1,2,10.0,16.0
+georgeklein_5_2,George Klein,1,0,0.0,10.0
+georgeklein_5_2,George Klein,1,1,5.0,15.0
+georgeklein_5_2,George Klein,1,2,10.0,20.0
+georgeklein_5_2,George Klein,1,3,15.0,25.0
+georgeklein_5_2,George Klein,1,4,20.0,30.0
+georgeklein_5_2,George Klein,1,5,25.0,35.0
+georgeklein_5_2,George Klein,1,6,30.0,40.0
+georgeklein_5_2,George Klein,1,7,35.0,45.0
+georgeklein_5_2,George Klein,1,8,40.0,50.0
+georgeklein_5_2,George Klein,1,9,45.0,55.0
+georgeklein_5_2,George Klein,1,10,50.0,60.0
+georgeklein_5_2,George Klein,1,11,55.0,63.0
+CharlesKKao_0,Charles K Kao,1,0,0.0,10.0
+CharlesKKao_0,Charles K Kao,1,1,5.0,15.0
+CharlesKKao_0,Charles K Kao,1,2,10.0,20.0
+CharlesKKao_0,Charles K Kao,1,3,15.0,25.0
+CharlesKKao_0,Charles K Kao,1,4,20.0,30.0
+CharlesKKao_0,Charles K Kao,1,5,25.0,35.0
+CharlesKKao_0,Charles K Kao,1,6,30.0,40.0
+CharlesKKao_0,Charles K Kao,1,7,35.0,45.0
+CharlesKKao_0,Charles K Kao,1,8,40.0,50.0
+CharlesKKao_0,Charles K Kao,1,9,45.0,55.0
+CharlesKKao_0,Charles K Kao,1,10,50.0,60.0
+CharlesKKao_0,Charles K Kao,1,11,55.0,65.0
+CharlesKKao_0,Charles K Kao,1,12,60.0,70.0
+CharlesKKao_0,Charles K Kao,1,13,65.0,70.008375
+BarryCohen_5,Barry Cohen,1,0,0.0,10.0
+BarryCohen_5,Barry Cohen,1,1,5.0,15.0
+BarryCohen_5,Barry Cohen,1,2,10.0,20.0
+BarryCohen_5,Barry Cohen,1,3,15.0,25.0
+BarryCohen_5,Barry Cohen,1,4,20.0,30.0
+BarryCohen_5,Barry Cohen,1,5,25.0,35.0
+BarryCohen_5,Barry Cohen,1,6,30.0,40.0
+BarryCohen_5,Barry Cohen,1,7,35.0,45.0
+BarryCohen_5,Barry Cohen,1,8,40.0,50.0
+BarryCohen_5,Barry Cohen,1,9,45.0,53.0226875
+JackHanna_15,Jack Hanna,1,0,0.0,10.0
+JackHanna_15,Jack Hanna,1,1,5.0,15.0
+JackHanna_15,Jack Hanna,1,2,10.0,20.0
+JackHanna_15,Jack Hanna,1,3,15.0,25.0
+JackHanna_15,Jack Hanna,1,4,20.0,26.01425
+JackHanna_10,Jack Hanna,1,0,0.0,10.0
+JackHanna_10,Jack Hanna,1,1,5.0,15.0
+JackHanna_10,Jack Hanna,1,2,10.0,20.0
+JackHanna_10,Jack Hanna,1,3,15.0,25.0
+JackHanna_10,Jack Hanna,1,4,20.0,30.0
+JackHanna_10,Jack Hanna,1,5,25.0,35.0
+JackHanna_10,Jack Hanna,1,6,30.0,40.0
+JackHanna_10,Jack Hanna,1,7,35.0,45.0
+JackHanna_10,Jack Hanna,1,8,40.0,50.0
+JackHanna_10,Jack Hanna,1,9,45.0,55.0
+JackHanna_10,Jack Hanna,1,10,50.0,60.0
+JackHanna_10,Jack Hanna,1,11,55.0,60.0115625
+DennisMoore_5,Dennis Moore,1,0,0.0,10.0
+DennisMoore_5,Dennis Moore,1,1,5.0,15.0
+DennisMoore_5,Dennis Moore,1,2,10.0,20.0
+DennisMoore_5,Dennis Moore,1,3,15.0,25.0
+DennisMoore_5,Dennis Moore,1,4,20.0,30.0
+DennisMoore_5,Dennis Moore,1,5,25.0,35.0
+DennisMoore_5,Dennis Moore,1,6,30.0,40.0
+DennisMoore_5,Dennis Moore,1,7,35.0,45.0
+DennisMoore_5,Dennis Moore,1,8,40.0,50.0
+DennisMoore_5,Dennis Moore,1,9,45.0,55.0
+DennisMoore_5,Dennis Moore,1,10,50.0,60.0
+DennisMoore_5,Dennis Moore,1,11,55.0,65.0
+DennisMoore_5,Dennis Moore,1,12,60.0,70.0
+DennisMoore_5,Dennis Moore,1,13,65.0,75.0
+DennisMoore_5,Dennis Moore,1,14,70.0,80.0
+DennisMoore_5,Dennis Moore,1,15,75.0,85.0
+DennisMoore_5,Dennis Moore,1,16,80.0,90.0
+DennisMoore_5,Dennis Moore,1,17,85.0,90.01625
+thomasdorsey_0,Thomas Dorsey,1,0,0.0,10.0
+thomasdorsey_0,Thomas Dorsey,1,1,5.0,15.0
+thomasdorsey_0,Thomas Dorsey,1,2,10.0,18.0
+alanramsey_10,Alan Ramsey,1,0,0.0,10.0
+alanramsey_10,Alan Ramsey,1,1,5.0,15.0
+alanramsey_10,Alan Ramsey,1,2,10.0,20.0
+alanramsey_10,Alan Ramsey,1,3,15.0,25.0
+alanramsey_10,Alan Ramsey,1,4,20.0,30.0
+alanramsey_10,Alan Ramsey,1,5,25.0,35.0
+alanramsey_10,Alan Ramsey,1,6,30.0,40.0
+alanramsey_10,Alan Ramsey,1,7,35.0,45.0
+alanramsey_10,Alan Ramsey,1,8,40.0,50.0
+alanramsey_10,Alan Ramsey,1,9,45.0,55.0
+TedTurner_5,Ted Turner,1,0,0.0,10.0
+TedTurner_5,Ted Turner,1,1,5.0,15.0
+TedTurner_5,Ted Turner,1,2,10.0,20.0
+TedTurner_5,Ted Turner,1,3,15.0,25.0
+TedTurner_5,Ted Turner,1,4,20.0,30.0
+TedTurner_5,Ted Turner,1,5,25.0,35.0
+TedTurner_5,Ted Turner,1,6,30.0,37.0051875
+TedTurner_0,Ted Turner,1,0,0.0,10.0
+TedTurner_0,Ted Turner,1,1,5.0,15.0
+TedTurner_0,Ted Turner,1,2,10.0,16.0174375
+galesayers_5_1,Gale Sayers,1,0,0.0,10.0
+galesayers_5_1,Gale Sayers,1,1,5.0,15.0
+galesayers_5_1,Gale Sayers,1,2,10.0,20.0
+galesayers_5_1,Gale Sayers,1,3,15.0,25.0
+galesayers_5_1,Gale Sayers,1,4,20.0,30.0
+galesayers_5_1,Gale Sayers,1,5,25.0,35.0
+galesayers_5_1,Gale Sayers,1,6,30.0,40.0
+galesayers_5_1,Gale Sayers,1,7,35.0,44.0
+galesayers_5_2,Gale Sayers,1,0,0.0,10.0
+galesayers_5_2,Gale Sayers,1,1,5.0,15.0
+galesayers_5_2,Gale Sayers,1,2,10.0,20.0
+galesayers_5_2,Gale Sayers,1,3,15.0,25.0
+galesayers_5_2,Gale Sayers,1,4,20.0,30.0
+galesayers_5_2,Gale Sayers,1,5,25.0,35.0
+galesayers_5_2,Gale Sayers,1,6,30.0,40.0
+galesayers_5_2,Gale Sayers,1,7,35.0,45.0
+galesayers_5_2,Gale Sayers,1,8,40.0,50.0
+galesayers_5_2,Gale Sayers,1,9,45.0,53.0
+galesayers_0,Gale Sayers,1,0,0.0,10.0
+galesayers_0,Gale Sayers,1,1,5.0,15.0
+galesayers_0,Gale Sayers,1,2,10.0,20.0
+galesayers_0,Gale Sayers,1,3,15.0,25.0
+galesayers_0,Gale Sayers,1,4,20.0,30.0
+galesayers_0,Gale Sayers,1,5,25.0,35.0
+galesayers_0,Gale Sayers,1,6,30.0,40.0
+galesayers_0,Gale Sayers,1,7,35.0,45.0
+galesayers_0,Gale Sayers,1,8,40.0,50.0
+galesayers_0,Gale Sayers,1,9,45.0,55.0
+galesayers_0,Gale Sayers,1,10,50.0,60.0
+galesayers_0,Gale Sayers,1,11,55.0,65.0
+galesayers_0,Gale Sayers,1,12,60.0,70.0
+galesayers_0,Gale Sayers,1,13,65.0,75.0
+galesayers_0,Gale Sayers,1,14,70.0,80.0
+galesayers_0,Gale Sayers,1,15,75.0,83.0
+EvelynKeyes_10,Evelyn Keyes,1,0,0.0,10.0
+EvelynKeyes_10,Evelyn Keyes,1,1,5.0,15.0
+EvelynKeyes_10,Evelyn Keyes,1,2,10.0,20.0
+EvelynKeyes_10,Evelyn Keyes,1,3,15.0,25.0
+EvelynKeyes_10,Evelyn Keyes,1,4,20.0,30.0
+EvelynKeyes_10,Evelyn Keyes,1,5,25.0,35.0
+EvelynKeyes_10,Evelyn Keyes,1,6,30.0,40.0
+EvelynKeyes_10,Evelyn Keyes,1,7,35.0,45.0
+EvelynKeyes_10,Evelyn Keyes,1,8,40.0,50.0
+EvelynKeyes_10,Evelyn Keyes,1,9,45.0,55.0
+EvelynKeyes_10,Evelyn Keyes,1,10,50.0,60.0
+EvelynKeyes_10,Evelyn Keyes,1,11,55.0,63.0178125
+EvelynKeyes_0,Evelyn Keyes,1,0,0.0,10.0
+EvelynKeyes_0,Evelyn Keyes,1,1,5.0,15.0
+EvelynKeyes_0,Evelyn Keyes,1,2,10.0,20.0
+EvelynKeyes_0,Evelyn Keyes,1,3,15.0,25.0
+EvelynKeyes_0,Evelyn Keyes,1,4,20.0,30.0
+EvelynKeyes_0,Evelyn Keyes,1,5,25.0,30.0165625
+DavidMilch_10,David Milch,1,0,0.0,10.0
+DavidMilch_10,David Milch,1,1,5.0,15.0
+DavidMilch_10,David Milch,1,2,10.0,20.0
+DavidMilch_10,David Milch,1,3,15.0,25.0
+DavidMilch_10,David Milch,1,4,20.0,30.0
+DavidMilch_10,David Milch,1,5,25.0,35.0
+DavidMilch_10,David Milch,1,6,30.0,40.0
+DavidMilch_10,David Milch,1,7,35.0,45.0
+DavidMilch_10,David Milch,1,8,40.0,50.0
+DavidMilch_10,David Milch,1,9,45.0,55.0
+DavidMilch_10,David Milch,1,10,50.0,60.0
+DavidMilch_10,David Milch,1,11,55.0,65.0
+DavidMilch_10,David Milch,1,12,60.0,70.0
+DavidMilch_10,David Milch,1,13,65.0,75.0
+DavidMilch_10,David Milch,1,14,70.0,80.0
+DavidMilch_10,David Milch,1,15,75.0,85.0
+DavidMilch_10,David Milch,1,16,80.0,90.0
+DavidMilch_10,David Milch,1,17,85.0,90.00075
+DavidMilch_15,David Milch,1,0,0.0,10.0
+DavidMilch_15,David Milch,1,1,5.0,15.0
+DavidMilch_15,David Milch,1,2,10.0,20.0
+DavidMilch_15,David Milch,1,3,15.0,25.0
+DavidMilch_15,David Milch,1,4,20.0,30.0
+DavidMilch_15,David Milch,1,5,25.0,35.0
+DavidMilch_15,David Milch,1,6,30.0,40.0
+DavidMilch_15,David Milch,1,7,35.0,45.0
+DavidMilch_15,David Milch,1,8,40.0,50.0
+DavidMilch_15,David Milch,1,9,45.0,55.0
+DavidMilch_15,David Milch,1,10,50.0,60.0
+DavidMilch_15,David Milch,1,11,55.0,65.0
+DavidMilch_15,David Milch,1,12,60.0,70.0
+DavidMilch_15,David Milch,1,13,65.0,75.0
+DavidMilch_15,David Milch,1,14,70.0,80.0
+DavidMilch_15,David Milch,1,15,75.0,85.0
+DavidMilch_15,David Milch,1,16,80.0,90.0
+DavidMilch_15,David Milch,1,17,85.0,90.0045
+CharlesBronson_15,Charles Bronson,1,0,0.0,10.0
+CharlesBronson_15,Charles Bronson,1,1,5.0,15.0
+CharlesBronson_15,Charles Bronson,1,2,10.0,20.0
+CharlesBronson_15,Charles Bronson,1,3,15.0,22.0025625
+CharlesBronson_10,Charles Bronson,1,0,0.0,10.0
+CharlesBronson_10,Charles Bronson,1,1,5.0,15.0
+CharlesBronson_10,Charles Bronson,1,2,10.0,20.0
+CharlesBronson_10,Charles Bronson,1,3,15.0,25.0
+CharlesBronson_10,Charles Bronson,1,4,20.0,30.0
+CharlesBronson_10,Charles Bronson,1,5,25.0,35.0
+CharlesBronson_10,Charles Bronson,1,6,30.0,36.0149375
+IrisMurdoch_10,Iris Murdoch,1,0,0.0,10.0
+IrisMurdoch_10,Iris Murdoch,1,1,5.0,15.0
+IrisMurdoch_10,Iris Murdoch,1,2,10.0,20.0
+IrisMurdoch_10,Iris Murdoch,1,3,15.0,25.0
+IrisMurdoch_10,Iris Murdoch,1,4,20.0,30.0
+IrisMurdoch_10,Iris Murdoch,1,5,25.0,35.0
+IrisMurdoch_10,Iris Murdoch,1,6,30.0,40.0
+IrisMurdoch_10,Iris Murdoch,1,7,35.0,45.0
+IrisMurdoch_10,Iris Murdoch,1,8,40.0,50.0
+IrisMurdoch_10,Iris Murdoch,1,9,45.0,55.0
+IrisMurdoch_10,Iris Murdoch,1,10,50.0,58.0178125
+IrisMurdoch_5,Iris Murdoch,1,0,0.0,10.0
+IrisMurdoch_5,Iris Murdoch,1,1,5.0,15.0
+IrisMurdoch_5,Iris Murdoch,1,2,10.0,20.0
+IrisMurdoch_5,Iris Murdoch,1,3,15.0,25.0
+IrisMurdoch_5,Iris Murdoch,1,4,20.0,30.0
+IrisMurdoch_5,Iris Murdoch,1,5,25.0,35.0
+IrisMurdoch_5,Iris Murdoch,1,6,30.0,40.0
+IrisMurdoch_5,Iris Murdoch,1,7,35.0,41.0220625
+RichardGwyn_0,Richard Gwyn,1,0,0.0,10.0
+RichardGwyn_0,Richard Gwyn,1,1,5.0,15.0
+RichardGwyn_0,Richard Gwyn,1,2,10.0,20.0
+RichardGwyn_0,Richard Gwyn,1,3,15.0,25.0
+RichardGwyn_0,Richard Gwyn,1,4,20.0,30.0
+RichardGwyn_0,Richard Gwyn,1,5,25.0,35.0
+RichardGwyn_0,Richard Gwyn,1,6,30.0,40.0
+RichardGwyn_0,Richard Gwyn,1,7,35.0,43.002125
+RichardGwyn_5,Richard Gwyn,1,0,0.0,10.0
+RichardGwyn_5,Richard Gwyn,1,1,5.0,15.0
+RichardGwyn_5,Richard Gwyn,1,2,10.0,20.0
+RichardGwyn_5,Richard Gwyn,1,3,15.0,25.0
+RichardGwyn_5,Richard Gwyn,1,4,20.0,30.0
+RichardGwyn_5,Richard Gwyn,1,5,25.0,35.0
+RichardGwyn_5,Richard Gwyn,1,6,30.0,40.0
+RichardGwyn_5,Richard Gwyn,1,7,35.0,45.0
+RichardGwyn_5,Richard Gwyn,1,8,40.0,50.0
+RichardGwyn_5,Richard Gwyn,1,9,45.0,55.0
+RichardGwyn_5,Richard Gwyn,1,10,50.0,60.0
+RichardGwyn_5,Richard Gwyn,1,11,55.0,65.0
+RichardGwyn_5,Richard Gwyn,1,12,60.0,70.0
+RichardGwyn_5,Richard Gwyn,1,13,65.0,75.0
+RichardGwyn_5,Richard Gwyn,1,14,70.0,80.0
+RichardGwyn_5,Richard Gwyn,1,15,75.0,85.0
+RichardGwyn_5,Richard Gwyn,1,16,80.0,90.0
+RichardGwyn_5,Richard Gwyn,1,17,85.0,95.0
+RichardGwyn_5,Richard Gwyn,1,18,90.0,100.0
+RichardGwyn_5,Richard Gwyn,1,19,95.0,105.0
+RichardGwyn_5,Richard Gwyn,1,20,100.0,110.0
+RichardGwyn_5,Richard Gwyn,1,21,105.0,115.0
+RichardGwyn_5,Richard Gwyn,1,22,110.0,120.0
+RichardGwyn_5,Richard Gwyn,1,23,115.0,125.0
+RichardGwyn_5,Richard Gwyn,1,24,120.0,130.0
+RichardGwyn_5,Richard Gwyn,1,25,125.0,135.0
+RichardGwyn_5,Richard Gwyn,1,26,130.0,140.0
+RichardGwyn_5,Richard Gwyn,1,27,135.0,145.0
+RichardGwyn_5,Richard Gwyn,1,28,140.0,150.0
+RichardGwyn_5,Richard Gwyn,1,29,145.0,155.0
+RichardGwyn_5,Richard Gwyn,1,30,150.0,160.0
+RichardGwyn_5,Richard Gwyn,1,31,155.0,162.00375
+OmarSharif_0,Omar Sharif,1,0,0.0,10.0
+OmarSharif_0,Omar Sharif,1,1,5.0,14.0079375
+OmarSharif_10,Omar Sharif,1,0,0.0,10.0
+OmarSharif_10,Omar Sharif,1,1,5.0,15.0
+OmarSharif_10,Omar Sharif,1,2,10.0,20.0
+OmarSharif_10,Omar Sharif,1,3,15.0,25.0
+OmarSharif_10,Omar Sharif,1,4,20.0,30.0
+OmarSharif_10,Omar Sharif,1,5,25.0,35.0
+OmarSharif_10,Omar Sharif,1,6,30.0,40.0
+OmarSharif_10,Omar Sharif,1,7,35.0,45.0
+OmarSharif_10,Omar Sharif,1,8,40.0,50.0
+OmarSharif_10,Omar Sharif,1,9,45.0,55.0
+OmarSharif_10,Omar Sharif,1,10,50.0,60.0
+OmarSharif_10,Omar Sharif,1,11,55.0,65.0
+OmarSharif_10,Omar Sharif,1,12,60.0,70.0
+OmarSharif_10,Omar Sharif,1,13,65.0,75.0
+OmarSharif_10,Omar Sharif,1,14,70.0,79.0128125
+TonyBennett_15,Tony Bennett,1,0,0.0,10.0
+TonyBennett_15,Tony Bennett,1,1,5.0,15.0
+TonyBennett_15,Tony Bennett,1,2,10.0,20.0
+TonyBennett_15,Tony Bennett,1,3,15.0,25.0
+TonyBennett_15,Tony Bennett,1,4,20.0,30.0
+TonyBennett_15,Tony Bennett,1,5,25.0,35.0
+TonyBennett_15,Tony Bennett,1,6,30.0,40.0
+TonyBennett_15,Tony Bennett,1,7,35.0,45.0
+TonyBennett_15,Tony Bennett,1,8,40.0,50.0
+TonyBennett_15,Tony Bennett,1,9,45.0,55.0
+TonyBennett_15,Tony Bennett,1,10,50.0,60.0
+TonyBennett_15,Tony Bennett,1,11,55.0,65.0
+TonyBennett_15,Tony Bennett,1,12,60.0,70.0
+TonyBennett_15,Tony Bennett,1,13,65.0,75.0
+TonyBennett_15,Tony Bennett,1,14,70.0,80.0
+TonyBennett_15,Tony Bennett,1,15,75.0,85.0
+TonyBennett_15,Tony Bennett,1,16,80.0,86.0038125
+TonyBennett_0,Tony Bennett,1,0,0.0,10.0
+TonyBennett_0,Tony Bennett,1,1,5.0,15.0
+TonyBennett_0,Tony Bennett,1,2,10.0,20.0
+TonyBennett_0,Tony Bennett,1,3,15.0,25.0
+TonyBennett_0,Tony Bennett,1,4,20.0,27.008
+GregFingersTaylor_10,Greg Fingers Taylor,1,0,0.0,10.0
+GregFingersTaylor_10,Greg Fingers Taylor,1,1,5.0,15.0
+GregFingersTaylor_10,Greg Fingers Taylor,1,2,10.0,20.0
+GregFingersTaylor_10,Greg Fingers Taylor,1,3,15.0,25.0
+GregFingersTaylor_10,Greg Fingers Taylor,1,4,20.0,30.0
+GregFingersTaylor_10,Greg Fingers Taylor,1,5,25.0,35.0
+GregFingersTaylor_10,Greg Fingers Taylor,1,6,30.0,40.0
+GregFingersTaylor_10,Greg Fingers Taylor,1,7,35.0,45.0
+GregFingersTaylor_10,Greg Fingers Taylor,1,8,40.0,50.0
+GregFingersTaylor_10,Greg Fingers Taylor,1,9,45.0,55.0
+GregFingersTaylor_10,Greg Fingers Taylor,1,10,50.0,60.0
+GregFingersTaylor_10,Greg Fingers Taylor,1,11,55.0,65.0
+GregFingersTaylor_10,Greg Fingers Taylor,1,12,60.0,70.0
+GregFingersTaylor_10,Greg Fingers Taylor,1,13,65.0,75.0
+GregFingersTaylor_10,Greg Fingers Taylor,1,14,70.0,80.0
+GregFingersTaylor_10,Greg Fingers Taylor,1,15,75.0,85.0
+GregFingersTaylor_10,Greg Fingers Taylor,1,16,80.0,90.0
+GregFingersTaylor_10,Greg Fingers Taylor,1,17,85.0,90.002375
+JimNeidhart_10,Jim Neidhart,1,0,0.0,10.0
+JimNeidhart_10,Jim Neidhart,1,1,5.0,15.0
+JimNeidhart_10,Jim Neidhart,1,2,10.0,17.01575
+JimNeidhart_15,Jim Neidhart,1,0,0.0,10.0
+JimNeidhart_15,Jim Neidhart,1,1,5.0,15.0
+JimNeidhart_15,Jim Neidhart,1,2,10.0,20.0
+JimNeidhart_15,Jim Neidhart,1,3,15.0,25.0
+JimNeidhart_15,Jim Neidhart,1,4,20.0,30.0
+JimNeidhart_15,Jim Neidhart,1,5,25.0,35.0
+JimNeidhart_15,Jim Neidhart,1,6,30.0,40.0
+JimNeidhart_15,Jim Neidhart,1,7,35.0,40.0114375
+JimNeidhart_0,Jim Neidhart,1,0,0.0,10.0
+JimNeidhart_0,Jim Neidhart,1,1,5.0,15.0
+JimNeidhart_0,Jim Neidhart,1,2,10.0,20.0
+JimNeidhart_0,Jim Neidhart,1,3,15.0,25.0
+JimNeidhart_0,Jim Neidhart,1,4,20.0,25.005
+peterreveen_15,Peter Reveen,1,0,0.0,10.0
+peterreveen_15,Peter Reveen,1,1,5.0,15.0
+peterreveen_15,Peter Reveen,1,2,10.0,20.0
+peterreveen_15,Peter Reveen,1,3,15.0,25.0
+peterreveen_15,Peter Reveen,1,4,20.0,30.0
+peterreveen_15,Peter Reveen,1,5,25.0,35.0
+peterreveen_15,Peter Reveen,1,6,30.0,40.0
+StellaStevens_15,Stella Stevens,1,0,0.0,10.0
+StellaStevens_15,Stella Stevens,1,1,5.0,15.0
+StellaStevens_15,Stella Stevens,1,2,10.0,20.0
+StellaStevens_15,Stella Stevens,1,3,15.0,25.0
+StellaStevens_15,Stella Stevens,1,4,20.0,30.0
+StellaStevens_15,Stella Stevens,1,5,25.0,31.00075
+patpariseau_10_1,Pat Pariseau,1,0,0.0,10.0
+patpariseau_10_1,Pat Pariseau,1,1,5.0,15.0
+patpariseau_10_1,Pat Pariseau,1,2,10.0,20.0
+patpariseau_10_1,Pat Pariseau,1,3,15.0,25.0
+patpariseau_10_1,Pat Pariseau,1,4,20.0,30.0
+patpariseau_10_1,Pat Pariseau,1,5,25.0,35.0
+patpariseau_10_1,Pat Pariseau,1,6,30.0,40.0
+patpariseau_10_1,Pat Pariseau,1,7,35.0,45.0
+patpariseau_10_1,Pat Pariseau,1,8,40.0,50.0
+patpariseau_10_1,Pat Pariseau,1,9,45.0,55.0
+patpariseau_10_1,Pat Pariseau,1,10,50.0,60.0
+patpariseau_10_1,Pat Pariseau,1,11,55.0,65.0
+patpariseau_10_1,Pat Pariseau,1,12,60.0,70.0
+patpariseau_10_1,Pat Pariseau,1,13,65.0,75.0
+patpariseau_10_1,Pat Pariseau,1,14,70.0,80.0
+patpariseau_10_1,Pat Pariseau,1,15,75.0,85.0
+patpariseau_10_1,Pat Pariseau,1,16,80.0,90.0
+patpariseau_10_2,Pat Pariseau,1,0,0.0,10.0
+patpariseau_10_2,Pat Pariseau,1,1,5.0,15.0
+patpariseau_10_2,Pat Pariseau,1,2,10.0,20.0
+patpariseau_10_2,Pat Pariseau,1,3,15.0,25.0
+patpariseau_10_2,Pat Pariseau,1,4,20.0,30.0
+patpariseau_10_2,Pat Pariseau,1,5,25.0,34.0
+TeresaGorman_10,Teresa Gorman,1,0,0.0,10.0
+TeresaGorman_10,Teresa Gorman,1,1,5.0,15.0
+TeresaGorman_10,Teresa Gorman,1,2,10.0,16.022875
+TonyParkes_5,Tony Parkes,1,0,0.0,10.0
+TonyParkes_5,Tony Parkes,1,1,5.0,15.0
+TonyParkes_5,Tony Parkes,1,2,10.0,20.0
+TonyParkes_5,Tony Parkes,1,3,15.0,25.0
+TonyParkes_5,Tony Parkes,1,4,20.0,30.0
+TonyParkes_5,Tony Parkes,1,5,25.0,33.011125
+TonyParkes_10,Tony Parkes,1,0,0.0,10.0
+TonyParkes_10,Tony Parkes,1,1,5.0,15.0
+TonyParkes_10,Tony Parkes,1,2,10.0,20.0
+TonyParkes_10,Tony Parkes,1,3,15.0,25.0
+TonyParkes_10,Tony Parkes,1,4,20.0,30.0
+TonyParkes_10,Tony Parkes,1,5,25.0,35.0
+TonyParkes_10,Tony Parkes,1,6,30.0,40.0
+TonyParkes_10,Tony Parkes,1,7,35.0,45.0
+TonyParkes_10,Tony Parkes,1,8,40.0,48.018875
+TerryPratchett_0,Terry Pratchett,1,0,0.0,10.0
+TerryPratchett_0,Terry Pratchett,1,1,5.0,15.0
+TerryPratchett_0,Terry Pratchett,1,2,10.0,20.0
+TerryPratchett_0,Terry Pratchett,1,3,15.0,25.0
+TerryPratchett_0,Terry Pratchett,1,4,20.0,30.0
+TerryPratchett_0,Terry Pratchett,1,5,25.0,35.0
+TerryPratchett_0,Terry Pratchett,1,6,30.0,40.0
+TerryPratchett_0,Terry Pratchett,1,7,35.0,45.0
+TerryPratchett_0,Terry Pratchett,1,8,40.0,50.0
+TerryPratchett_0,Terry Pratchett,1,9,45.0,55.0
+TerryPratchett_0,Terry Pratchett,1,10,50.0,60.0
+TerryPratchett_0,Terry Pratchett,1,11,55.0,65.0
+TerryPratchett_0,Terry Pratchett,1,12,60.0,70.0
+TerryPratchett_0,Terry Pratchett,1,13,65.0,75.0
+TerryPratchett_0,Terry Pratchett,1,14,70.0,80.0
+TerryPratchett_0,Terry Pratchett,1,15,75.0,80.0089375
+TerryPratchett_5,Terry Pratchett,1,0,0.0,10.0
+TerryPratchett_5,Terry Pratchett,1,1,5.0,15.0
+TerryPratchett_5,Terry Pratchett,1,2,10.0,20.0
+TerryPratchett_5,Terry Pratchett,1,3,15.0,25.0
+TerryPratchett_5,Terry Pratchett,1,4,20.0,30.0
+TerryPratchett_5,Terry Pratchett,1,5,25.0,35.0
+TerryPratchett_5,Terry Pratchett,1,6,30.0,40.0
+TerryPratchett_5,Terry Pratchett,1,7,35.0,45.0
+TerryPratchett_5,Terry Pratchett,1,8,40.0,50.0
+TerryPratchett_5,Terry Pratchett,1,9,45.0,55.0
+TerryPratchett_5,Terry Pratchett,1,10,50.0,60.0
+TerryPratchett_5,Terry Pratchett,1,11,55.0,64.0184375
+ronano'rahilly_15_2,Ronan O'Rahilly,1,0,0.0,10.0
+ronano'rahilly_15_2,Ronan O'Rahilly,1,1,5.0,15.0
+ronano'rahilly_15_2,Ronan O'Rahilly,1,2,10.0,20.0
+ronano'rahilly_15_2,Ronan O'Rahilly,1,3,15.0,24.0
+ronano'rahilly_15_1,Ronan O'Rahilly,1,0,0.0,10.0
+ronano'rahilly_15_1,Ronan O'Rahilly,1,1,5.0,15.0
+ronano'rahilly_15_1,Ronan O'Rahilly,1,2,10.0,20.0
+ronano'rahilly_15_1,Ronan O'Rahilly,1,3,15.0,25.0
+ronano'rahilly_15_1,Ronan O'Rahilly,1,4,20.0,30.0
+ronano'rahilly_15_1,Ronan O'Rahilly,1,5,25.0,35.0
+ronano'rahilly_15_1,Ronan O'Rahilly,1,6,30.0,40.0
+ronano'rahilly_15_1,Ronan O'Rahilly,1,7,35.0,45.0
+ronano'rahilly_15_1,Ronan O'Rahilly,1,8,40.0,50.0
+ronano'rahilly_15_1,Ronan O'Rahilly,1,9,45.0,55.0
+ronano'rahilly_15_1,Ronan O'Rahilly,1,10,50.0,60.0
+ronano'rahilly_15_1,Ronan O'Rahilly,1,11,55.0,65.0
+ronano'rahilly_15_1,Ronan O'Rahilly,1,12,60.0,70.0
+ronano'rahilly_15_1,Ronan O'Rahilly,1,13,65.0,75.0
+ronano'rahilly_15_1,Ronan O'Rahilly,1,14,70.0,80.0
+ronano'rahilly_15_1,Ronan O'Rahilly,1,15,75.0,85.0
+ronano'rahilly_15_1,Ronan O'Rahilly,1,16,80.0,88.0
+georgerobb_10,George Robb,1,0,0.0,10.0
+georgerobb_10,George Robb,1,1,5.0,15.0
+georgerobb_10,George Robb,1,2,10.0,20.0
+georgerobb_10,George Robb,1,3,15.0,22.0
+jessehelms_0,Jesse Helms,1,0,0.0,10.0
+jessehelms_0,Jesse Helms,1,1,5.0,15.0
+jessehelms_0,Jesse Helms,1,2,10.0,20.0
+jessehelms_0,Jesse Helms,1,3,15.0,25.0
+jessehelms_0,Jesse Helms,1,4,20.0,30.0
+jessehelms_0,Jesse Helms,1,5,25.0,35.0
+jessehelms_0,Jesse Helms,1,6,30.0,40.0
+jessehelms_0,Jesse Helms,1,7,35.0,45.0
+jessehelms_0,Jesse Helms,1,8,40.0,50.0
+jessehelms_0,Jesse Helms,1,9,45.0,55.0
+jessehelms_0,Jesse Helms,1,10,50.0,60.0
+jessehelms_0,Jesse Helms,1,11,55.0,65.0
+jessehelms_0,Jesse Helms,1,12,60.0,70.0
+jessehelms_0,Jesse Helms,1,13,65.0,75.0
+jessehelms_0,Jesse Helms,1,14,70.0,80.0
+jessehelms_0,Jesse Helms,1,15,75.0,85.0
+jessehelms_0,Jesse Helms,1,16,80.0,90.0
+jessehelms_5_2,Jesse Helms,1,0,0.0,8.5
+jessehelms_5_1,Jesse Helms,1,0,0.0,10.0
+jessehelms_5_1,Jesse Helms,1,1,5.0,15.0
+jessehelms_5_1,Jesse Helms,1,2,10.0,20.0
+jessehelms_5_1,Jesse Helms,1,3,15.0,25.0
+jessehelms_5_1,Jesse Helms,1,4,20.0,30.0
+jessehelms_5_1,Jesse Helms,1,5,25.0,35.0
+jessehelms_5_1,Jesse Helms,1,6,30.0,38.0
+leonredbone_15,Leon Redbone,1,0,0.0,10.0
+leonredbone_15,Leon Redbone,1,1,5.0,15.0
+leonredbone_15,Leon Redbone,1,2,10.0,20.0
+leonredbone_15,Leon Redbone,1,3,15.0,25.0
+leonredbone_15,Leon Redbone,1,4,20.0,30.0
+leonredbone_15,Leon Redbone,1,5,25.0,35.0
+leonredbone_15,Leon Redbone,1,6,30.0,40.0
+leonredbone_15,Leon Redbone,1,7,35.0,45.0
+leonredbone_15,Leon Redbone,1,8,40.0,48.0
+UnitaBlackwell_15,Unita Blackwell,1,0,0.0,10.0
+UnitaBlackwell_15,Unita Blackwell,1,1,5.0,15.0
+UnitaBlackwell_15,Unita Blackwell,1,2,10.0,20.0
+UnitaBlackwell_15,Unita Blackwell,1,3,15.0,25.0
+UnitaBlackwell_15,Unita Blackwell,1,4,20.0,30.0
+UnitaBlackwell_15,Unita Blackwell,1,5,25.0,35.0
+UnitaBlackwell_15,Unita Blackwell,1,6,30.0,40.0
+UnitaBlackwell_15,Unita Blackwell,1,7,35.0,45.0
+UnitaBlackwell_15,Unita Blackwell,1,8,40.0,50.0
+UnitaBlackwell_15,Unita Blackwell,1,9,45.0,55.0
+UnitaBlackwell_15,Unita Blackwell,1,10,50.0,60.0
+UnitaBlackwell_15,Unita Blackwell,1,11,55.0,65.0
+UnitaBlackwell_15,Unita Blackwell,1,12,60.0,70.0
+UnitaBlackwell_15,Unita Blackwell,1,13,65.0,75.0
+UnitaBlackwell_15,Unita Blackwell,1,14,70.0,80.0
+UnitaBlackwell_15,Unita Blackwell,1,15,75.0,85.0
+UnitaBlackwell_15,Unita Blackwell,1,16,80.0,90.0
+UnitaBlackwell_15,Unita Blackwell,1,17,85.0,90.0005625
+RobertAnderson_10,Robert Anderson,1,0,0.0,10.0
+RobertAnderson_10,Robert Anderson,1,1,5.0,15.0
+RobertAnderson_10,Robert Anderson,1,2,10.0,20.0
+RobertAnderson_10,Robert Anderson,1,3,15.0,25.0
+RobertAnderson_10,Robert Anderson,1,4,20.0,30.0
+RobertAnderson_10,Robert Anderson,1,5,25.0,35.0
+RobertAnderson_10,Robert Anderson,1,6,30.0,40.0
+RobertAnderson_10,Robert Anderson,1,7,35.0,45.0
+RobertAnderson_10,Robert Anderson,1,8,40.0,50.0
+RobertAnderson_10,Robert Anderson,1,9,45.0,55.0
+RobertAnderson_10,Robert Anderson,1,10,50.0,60.0
+RobertAnderson_10,Robert Anderson,1,11,55.0,65.0
+RobertAnderson_10,Robert Anderson,1,12,60.0,70.0
+RobertAnderson_10,Robert Anderson,1,13,65.0,75.0
+RobertAnderson_10,Robert Anderson,1,14,70.0,80.0
+RobertAnderson_10,Robert Anderson,1,15,75.0,85.0
+RobertAnderson_10,Robert Anderson,1,16,80.0,90.0
+RobertAnderson_10,Robert Anderson,1,17,85.0,90.0005625
+JackWebster_10,Jack Webster,1,0,0.0,10.0
+JackWebster_10,Jack Webster,1,1,5.0,15.0
+JackWebster_10,Jack Webster,1,2,10.0,15.0075
+JackWebster_5,Jack Webster,1,0,0.0,10.0
+JackWebster_5,Jack Webster,1,1,5.0,15.0
+JackWebster_5,Jack Webster,1,2,10.0,20.0
+JackWebster_5,Jack Webster,1,3,15.0,20.0015625
+StanBowles_5,Stan Bowles,1,0,0.0,10.0
+StanBowles_5,Stan Bowles,1,1,5.0,15.0
+StanBowles_5,Stan Bowles,1,2,10.0,20.0
+StanBowles_5,Stan Bowles,1,3,15.0,25.0
+StanBowles_5,Stan Bowles,1,4,20.0,26.0081875
+ralphklein_5_2,Ralph Klein,1,0,0.0,10.0
+ralphklein_5_2,Ralph Klein,1,1,5.0,15.0
+ralphklein_5_2,Ralph Klein,1,2,10.0,20.0
+ralphklein_5_2,Ralph Klein,1,3,15.0,25.0
+ralphklein_5_2,Ralph Klein,1,4,20.0,30.0
+ralphklein_5_2,Ralph Klein,1,5,25.0,33.0
+ralphklein_5_1,Ralph Klein,1,0,0.0,10.0
+ralphklein_5_1,Ralph Klein,1,1,5.0,15.0
+ralphklein_5_1,Ralph Klein,1,2,10.0,20.0
+ralphklein_5_1,Ralph Klein,1,3,15.0,25.0
+ralphklein_5_1,Ralph Klein,1,4,20.0,30.0
+ralphklein_5_1,Ralph Klein,1,5,25.0,35.0
+ralphklein_5_1,Ralph Klein,1,6,30.0,40.0
+ralphklein_5_1,Ralph Klein,1,7,35.0,45.0
+ralphklein_5_1,Ralph Klein,1,8,40.0,46.0
+woodydurham_0_2,Woody Durham,1,0,0.0,10.0
+woodydurham_0_2,Woody Durham,1,1,5.0,15.0
+woodydurham_0_2,Woody Durham,1,2,10.0,20.0
+woodydurham_0_2,Woody Durham,1,3,15.0,25.0
+woodydurham_0_2,Woody Durham,1,4,20.0,30.0
+woodydurham_0_2,Woody Durham,1,5,25.0,35.0
+woodydurham_0_2,Woody Durham,1,6,30.0,40.0
+woodydurham_0_2,Woody Durham,1,7,35.0,45.0
+woodydurham_0_2,Woody Durham,1,8,40.0,50.0
+woodydurham_0_2,Woody Durham,1,9,45.0,55.0
+woodydurham_0_2,Woody Durham,1,10,50.0,60.0
+woodydurham_0_2,Woody Durham,1,11,55.0,65.0
+woodydurham_0_2,Woody Durham,1,12,60.0,70.0
+woodydurham_0_2,Woody Durham,1,13,65.0,75.0
+woodydurham_0_2,Woody Durham,1,14,70.0,80.0
+woodydurham_0_2,Woody Durham,1,15,75.0,85.0
+woodydurham_0_2,Woody Durham,1,16,80.0,90.0
+TrevorPeacock_5,Trevor Peacock,1,0,0.0,10.0
+TrevorPeacock_5,Trevor Peacock,1,1,5.0,15.0
+TrevorPeacock_5,Trevor Peacock,1,2,10.0,20.0
+TrevorPeacock_5,Trevor Peacock,1,3,15.0,25.0
+TrevorPeacock_5,Trevor Peacock,1,4,20.0,30.0
+TrevorPeacock_5,Trevor Peacock,1,5,25.0,34.01575
+BenBradlee_15,Ben Bradlee,1,0,0.0,10.0
+BenBradlee_15,Ben Bradlee,1,1,5.0,15.0
+BenBradlee_15,Ben Bradlee,1,2,10.0,20.0
+BenBradlee_15,Ben Bradlee,1,3,15.0,25.0
+BenBradlee_15,Ben Bradlee,1,4,20.0,30.0
+BenBradlee_15,Ben Bradlee,1,5,25.0,35.0
+BenBradlee_15,Ben Bradlee,1,6,30.0,40.0
+BenBradlee_15,Ben Bradlee,1,7,35.0,45.0
+BenBradlee_15,Ben Bradlee,1,8,40.0,50.0
+BenBradlee_15,Ben Bradlee,1,9,45.0,55.0
+BenBradlee_15,Ben Bradlee,1,10,50.0,60.0
+BenBradlee_15,Ben Bradlee,1,11,55.0,60.0078125
+BenBradlee_5,Ben Bradlee,1,0,0.0,10.0
+BenBradlee_5,Ben Bradlee,1,1,5.0,15.0
+BenBradlee_5,Ben Bradlee,1,2,10.0,20.0
+BenBradlee_5,Ben Bradlee,1,3,15.0,25.0
+BenBradlee_5,Ben Bradlee,1,4,20.0,30.0
+BenBradlee_5,Ben Bradlee,1,5,25.0,34.0019375
+JeanneLittle_10,Jeanne Little,1,0,0.0,10.0
+JeanneLittle_10,Jeanne Little,1,1,5.0,15.0
+JeanneLittle_10,Jeanne Little,1,2,10.0,20.0
+JeanneLittle_10,Jeanne Little,1,3,15.0,25.0
+JeanneLittle_10,Jeanne Little,1,4,20.0,30.0
+JeanneLittle_10,Jeanne Little,1,5,25.0,35.0
+JeanneLittle_10,Jeanne Little,1,6,30.0,40.0
+JeanneLittle_10,Jeanne Little,1,7,35.0,45.0
+JeanneLittle_10,Jeanne Little,1,8,40.0,48.01025
+SparkyAnderson_0,Sparky Anderson,1,0,0.0,10.0
+SparkyAnderson_0,Sparky Anderson,1,1,5.0,15.0
+SparkyAnderson_0,Sparky Anderson,1,2,10.0,20.0
+SparkyAnderson_0,Sparky Anderson,1,3,15.0,25.0
+SparkyAnderson_0,Sparky Anderson,1,4,20.0,30.0
+SparkyAnderson_0,Sparky Anderson,1,5,25.0,35.0
+SparkyAnderson_0,Sparky Anderson,1,6,30.0,40.0
+SparkyAnderson_0,Sparky Anderson,1,7,35.0,45.0
+SparkyAnderson_0,Sparky Anderson,1,8,40.0,50.0
+SparkyAnderson_0,Sparky Anderson,1,9,45.0,54.0039375
+RayDolby_0,Ray Dolby,1,0,0.0,10.0
+RayDolby_0,Ray Dolby,1,1,5.0,15.0
+RayDolby_0,Ray Dolby,1,2,10.0,20.0
+RayDolby_0,Ray Dolby,1,3,15.0,25.0
+RayDolby_0,Ray Dolby,1,4,20.0,30.0
+RayDolby_0,Ray Dolby,1,5,25.0,35.0
+RayDolby_0,Ray Dolby,1,6,30.0,40.0
+RayDolby_0,Ray Dolby,1,7,35.0,45.0
+RayDolby_0,Ray Dolby,1,8,40.0,50.0
+RayDolby_0,Ray Dolby,1,9,45.0,55.0
+RayDolby_0,Ray Dolby,1,10,50.0,60.0
+RayDolby_0,Ray Dolby,1,11,55.0,64.008375
+RayDolby_10,Ray Dolby,1,0,0.0,10.0
+RayDolby_10,Ray Dolby,1,1,5.0,15.0
+RayDolby_10,Ray Dolby,1,2,10.0,20.0
+RayDolby_10,Ray Dolby,1,3,15.0,25.0
+RayDolby_10,Ray Dolby,1,4,20.0,30.0
+RayDolby_10,Ray Dolby,1,5,25.0,35.0
+RayDolby_10,Ray Dolby,1,6,30.0,40.0
+RayDolby_10,Ray Dolby,1,7,35.0,45.0
+RayDolby_10,Ray Dolby,1,8,40.0,50.0
+RayDolby_10,Ray Dolby,1,9,45.0,55.0
+RayDolby_10,Ray Dolby,1,10,50.0,60.0
+RayDolby_10,Ray Dolby,1,11,55.0,65.0
+RayDolby_10,Ray Dolby,1,12,60.0,70.0
+RayDolby_10,Ray Dolby,1,13,65.0,75.0
+RayDolby_10,Ray Dolby,1,14,70.0,80.0
+RayDolby_10,Ray Dolby,1,15,75.0,85.0
+RayDolby_10,Ray Dolby,1,16,80.0,90.0
+RayDolby_10,Ray Dolby,1,17,85.0,90.008375
+RonaldReagan_5,Ronald Reagan,1,0,0.0,10.0
+RonaldReagan_5,Ronald Reagan,1,1,5.0,15.0
+RonaldReagan_5,Ronald Reagan,1,2,10.0,20.0
+RonaldReagan_5,Ronald Reagan,1,3,15.0,25.0
+RonaldReagan_5,Ronald Reagan,1,4,20.0,30.0
+RonaldReagan_5,Ronald Reagan,1,5,25.0,35.0
+RonaldReagan_5,Ronald Reagan,1,6,30.0,40.0
+RonaldReagan_5,Ronald Reagan,1,7,35.0,45.0
+RonaldReagan_5,Ronald Reagan,1,8,40.0,50.0
+RonaldReagan_5,Ronald Reagan,1,9,45.0,55.0
+RonaldReagan_5,Ronald Reagan,1,10,50.0,60.0
+RonaldReagan_5,Ronald Reagan,1,11,55.0,65.0
+RonaldReagan_5,Ronald Reagan,1,12,60.0,70.0
+RonaldReagan_5,Ronald Reagan,1,13,65.0,75.0
+RonaldReagan_5,Ronald Reagan,1,14,70.0,80.0
+RonaldReagan_5,Ronald Reagan,1,15,75.0,85.0
+RonaldReagan_5,Ronald Reagan,1,16,80.0,90.0
+RonaldReagan_5,Ronald Reagan,1,17,85.0,90.0161875
+RonaldReagan_10,Ronald Reagan,1,0,0.0,10.0
+RonaldReagan_10,Ronald Reagan,1,1,5.0,15.0
+RonaldReagan_10,Ronald Reagan,1,2,10.0,20.0
+RonaldReagan_10,Ronald Reagan,1,3,15.0,25.0
+RonaldReagan_10,Ronald Reagan,1,4,20.0,30.0
+RonaldReagan_10,Ronald Reagan,1,5,25.0,35.0
+RonaldReagan_10,Ronald Reagan,1,6,30.0,40.0
+RonaldReagan_10,Ronald Reagan,1,7,35.0,45.0
+RonaldReagan_10,Ronald Reagan,1,8,40.0,50.0
+RonaldReagan_10,Ronald Reagan,1,9,45.0,55.0
+RonaldReagan_10,Ronald Reagan,1,10,50.0,60.0
+RonaldReagan_10,Ronald Reagan,1,11,55.0,65.0
+RonaldReagan_10,Ronald Reagan,1,12,60.0,70.0
+RonaldReagan_10,Ronald Reagan,1,13,65.0,75.0
+RonaldReagan_10,Ronald Reagan,1,14,70.0,80.0
+RonaldReagan_10,Ronald Reagan,1,15,75.0,85.0
+RonaldReagan_10,Ronald Reagan,1,16,80.0,90.0
+RonaldReagan_10,Ronald Reagan,1,17,85.0,90.00875
+DonLane_0,Don Lane,1,0,0.0,10.0
+DonLane_0,Don Lane,1,1,5.0,15.0
+DonLane_0,Don Lane,1,2,10.0,20.0
+DonLane_0,Don Lane,1,3,15.0,25.0
+DonLane_0,Don Lane,1,4,20.0,30.0
+DonLane_0,Don Lane,1,5,25.0,35.0
+DonLane_0,Don Lane,1,6,30.0,35.0158125
+ianmccaskill_15,Ian McCaskill,1,0,0.0,10.0
+ianmccaskill_15,Ian McCaskill,1,1,5.0,15.0
+ianmccaskill_15,Ian McCaskill,1,2,10.0,20.0
+ianmccaskill_15,Ian McCaskill,1,3,15.0,25.0
+ianmccaskill_15,Ian McCaskill,1,4,20.0,30.0
+ianmccaskill_15,Ian McCaskill,1,5,25.0,32.0
+AbeBurrows_5,Abe Burrows,1,0,0.0,10.0
+AbeBurrows_5,Abe Burrows,1,1,5.0,15.0
+AbeBurrows_5,Abe Burrows,1,2,10.0,20.0
+AbeBurrows_5,Abe Burrows,1,3,15.0,25.0
+AbeBurrows_5,Abe Burrows,1,4,20.0,30.0
+AbeBurrows_5,Abe Burrows,1,5,25.0,35.0
+AbeBurrows_5,Abe Burrows,1,6,30.0,40.0
+AbeBurrows_5,Abe Burrows,1,7,35.0,45.0
+AbeBurrows_5,Abe Burrows,1,8,40.0,50.0
+AbeBurrows_5,Abe Burrows,1,9,45.0,55.0
+AbeBurrows_5,Abe Burrows,1,10,50.0,60.0
+AbeBurrows_5,Abe Burrows,1,11,55.0,65.0
+AbeBurrows_5,Abe Burrows,1,12,60.0,70.0
+AbeBurrows_5,Abe Burrows,1,13,65.0,71.0196875
+PeterMax_10,Peter Max,1,0,0.0,10.0
+PeterMax_10,Peter Max,1,1,5.0,15.0
+PeterMax_10,Peter Max,1,2,10.0,20.0
+PeterMax_10,Peter Max,1,3,15.0,25.0
+PeterMax_10,Peter Max,1,4,20.0,30.0
+PeterMax_10,Peter Max,1,5,25.0,35.0
+PeterMax_10,Peter Max,1,6,30.0,35.015875
+PeterMax_15,Peter Max,1,0,0.0,10.0
+PeterMax_15,Peter Max,1,1,5.0,15.0
+PeterMax_15,Peter Max,1,2,10.0,20.0
+PeterMax_15,Peter Max,1,3,15.0,20.015625
+RobertWagner_3,Robert Wagner,0,0,0.0,10.0
+RobertWagner_3,Robert Wagner,0,1,5.0,15.0
+RobertWagner_3,Robert Wagner,0,2,10.0,20.0
+RobertWagner_3,Robert Wagner,0,3,15.0,25.0
+RobertWagner_3,Robert Wagner,0,4,20.0,30.0
+RobertWagner_3,Robert Wagner,0,5,25.0,35.0
+RobertWagner_3,Robert Wagner,0,6,30.0,37.0
+RobertWagner_2,Robert Wagner,0,0,0.0,10.0
+Mel brooks_3,Mel brooks,0,0,0.0,10.0
+Mel brooks_3,Mel brooks,0,1,5.0,15.0
+Mel brooks_3,Mel brooks,0,2,10.0,20.0
+Mel brooks_3,Mel brooks,0,3,15.0,25.0
+Mel brooks_2,Mel brooks,0,0,0.0,10.0
+Mel brooks_2,Mel brooks,0,1,5.0,15.0
+Mel brooks_2,Mel brooks,0,2,10.0,20.0
+Mel brooks_2,Mel brooks,0,3,15.0,25.0
+Mel brooks_2,Mel brooks,0,4,20.0,30.0
+Mel brooks_2,Mel brooks,0,5,25.0,35.0
+Mel brooks_2,Mel brooks,0,6,30.0,40.0
+Mel brooks_2,Mel brooks,0,7,35.0,45.0
+Mel brooks_2,Mel brooks,0,8,40.0,50.0
+Mel brooks_2,Mel brooks,0,9,45.0,55.0
+Mel brooks_2,Mel brooks,0,10,50.0,60.0
+Mel brooks_2,Mel brooks,0,11,55.0,65.0
+Mel brooks_2,Mel brooks,0,12,60.0,70.0
+Mel brooks_2,Mel brooks,0,13,65.0,75.0
+Mel brooks_2,Mel brooks,0,14,70.0,80.0
+Mel brooks_2,Mel brooks,0,15,75.0,85.0
+Mel brooks_2,Mel brooks,0,16,80.0,90.0
+Mel brooks_1,Mel brooks,0,0,0.0,10.0
+Mel brooks_1,Mel brooks,0,1,5.0,15.0
+Mel brooks_1,Mel brooks,0,2,10.0,20.0
+Mel brooks_1,Mel brooks,0,3,15.0,25.0
+Mel brooks_1,Mel brooks,0,4,20.0,30.0
+Mel brooks_1,Mel brooks,0,5,25.0,35.0
+TerryRiley_3,Terry Riley,0,0,0.0,10.0
+TerryRiley_3,Terry Riley,0,1,5.0,15.0
+TerryRiley_3,Terry Riley,0,2,10.0,20.0
+TerryRiley_3,Terry Riley,0,3,15.0,25.0
+TerryRiley_3,Terry Riley,0,4,20.0,30.0
+TerryRiley_3,Terry Riley,0,5,25.0,35.0
+TerryRiley_3,Terry Riley,0,6,30.0,40.0
+TerryRiley_3,Terry Riley,0,7,35.0,45.0
+TerryRiley_3,Terry Riley,0,8,40.0,50.0
+TerryRiley_3,Terry Riley,0,9,45.0,55.0
+TerryRiley_3,Terry Riley,0,10,50.0,60.0
+TerryRiley_3,Terry Riley,0,11,55.0,65.0
+TerryRiley_3,Terry Riley,0,12,60.0,70.0
+TerryRiley_3,Terry Riley,0,13,65.0,75.0
+TerryRiley_3,Terry Riley,0,14,70.0,80.0
+TerryRiley_3,Terry Riley,0,15,75.0,83.0
+TerryRiley_2,Terry Riley,0,0,0.0,10.0
+TerryRiley_2,Terry Riley,0,1,5.0,15.0
+TerryRiley_2,Terry Riley,0,2,10.0,20.0
+TerryRiley_2,Terry Riley,0,3,15.0,25.0
+TerryRiley_2,Terry Riley,0,4,20.0,30.0
+TerryRiley_2,Terry Riley,0,5,25.0,35.0
+TerryRiley_2,Terry Riley,0,6,30.0,40.0
+TerryRiley_2,Terry Riley,0,7,35.0,45.0
+TerryRiley_2,Terry Riley,0,8,40.0,50.0
+TerryRiley_2,Terry Riley,0,9,45.0,55.0
+TerryRiley_2,Terry Riley,0,10,50.0,60.0
+TerryRiley_2,Terry Riley,0,11,55.0,65.0
+TerryRiley_2,Terry Riley,0,12,60.0,70.0
+TerryRiley_2,Terry Riley,0,13,65.0,75.0
+TerryRiley_2,Terry Riley,0,14,70.0,80.0
+TerryRiley_2,Terry Riley,0,15,75.0,85.0
+TerryRiley_2,Terry Riley,0,16,80.0,90.0
+YokoOno_2,Yoko Ono,0,0,0.0,10.0
+YokoOno_2,Yoko Ono,0,1,5.0,15.0
+YokoOno_2,Yoko Ono,0,2,10.0,20.0
+YokoOno_2,Yoko Ono,0,3,15.0,23.0
+YokoOno_1,Yoko Ono,0,0,0.0,10.0
+YokoOno_1,Yoko Ono,0,1,5.0,15.0
+YokoOno_1,Yoko Ono,0,2,10.0,20.0
+YokoOno_1,Yoko Ono,0,3,15.0,25.0
+YokoOno_1,Yoko Ono,0,4,20.0,30.0
+YokoOno_1,Yoko Ono,0,5,25.0,30.9
+YokoOno_3,Yoko Ono,0,0,0.0,10.0
+YokoOno_3,Yoko Ono,0,1,5.0,15.0
+YokoOno_3,Yoko Ono,0,2,10.0,20.0
+YokoOno_3,Yoko Ono,0,3,15.0,25.0
+YokoOno_3,Yoko Ono,0,4,20.0,29.0
+Kirk Douglas_1,Kirk Douglas,0,0,0.0,10.0
+Kirk Douglas_1,Kirk Douglas,0,1,5.0,15.0
+Kirk Douglas_1,Kirk Douglas,0,2,10.0,20.0
+Kirk Douglas_1,Kirk Douglas,0,3,15.0,25.0
+Kirk Douglas_1,Kirk Douglas,0,4,20.0,30.0
+Kirk Douglas_1,Kirk Douglas,0,5,25.0,35.0
+Kirk Douglas_1,Kirk Douglas,0,6,30.0,40.0
+Kirk Douglas_1,Kirk Douglas,0,7,35.0,45.0
+Kirk Douglas_1,Kirk Douglas,0,8,40.0,50.0
+Kirk Douglas_1,Kirk Douglas,0,9,45.0,55.0
+Kirk Douglas_1,Kirk Douglas,0,10,50.0,60.0
+Kirk Douglas_1,Kirk Douglas,0,11,55.0,61.0
+Kirk Douglas_2,Kirk Douglas,0,0,0.0,10.0
+Kirk Douglas_2,Kirk Douglas,0,1,5.0,15.0
+Kirk Douglas_2,Kirk Douglas,0,2,10.0,20.0
+Kirk Douglas_2,Kirk Douglas,0,3,15.0,25.0
+Kirk Douglas_2,Kirk Douglas,0,4,20.0,30.0
+Kirk Douglas_2,Kirk Douglas,0,5,25.0,35.0
+Kirk Douglas_2,Kirk Douglas,0,6,30.0,40.0
+Kirk Douglas_2,Kirk Douglas,0,7,35.0,45.0
+Kirk Douglas_2,Kirk Douglas,0,8,40.0,50.0
+Kirk Douglas_2,Kirk Douglas,0,9,45.0,55.0
+Kirk Douglas_2,Kirk Douglas,0,10,50.0,60.0
+Kirk Douglas_2,Kirk Douglas,0,11,55.0,65.0
+Kirk Douglas_2,Kirk Douglas,0,12,60.0,70.0
+Kirk Douglas_2,Kirk Douglas,0,13,65.0,71.0
+Kirk Douglas_3,Kirk Douglas,0,0,0.0,10.0
+Kirk Douglas_3,Kirk Douglas,0,1,5.0,15.0
+Kirk Douglas_3,Kirk Douglas,0,2,10.0,20.0
+Kirk Douglas_3,Kirk Douglas,0,3,15.0,25.0
+Kirk Douglas_3,Kirk Douglas,0,4,20.0,30.0
+Warren Buffett_1,Warren Buffett,0,0,0.0,10.0
+Warren Buffett_1,Warren Buffett,0,1,5.0,15.0
+Warren Buffett_1,Warren Buffett,0,2,10.0,20.0
+Warren Buffett_1,Warren Buffett,0,3,15.0,25.0
+Warren Buffett_1,Warren Buffett,0,4,20.0,30.0
+WarrenBuffett_3,Warren Buffett,0,0,0.0,10.0
+WarrenBuffett_3,Warren Buffett,0,1,5.0,15.0
+WarrenBuffett_3,Warren Buffett,0,2,10.0,20.0
+WarrenBuffett_3,Warren Buffett,0,3,15.0,25.0
+WarrenBuffett_3,Warren Buffett,0,4,20.0,30.0
+WarrenBuffett_3,Warren Buffett,0,5,25.0,35.0
+WarrenBuffett_3,Warren Buffett,0,6,30.0,40.0
+WarrenBuffett_3,Warren Buffett,0,7,35.0,45.0
+WarrenBuffett_3,Warren Buffett,0,8,40.0,50.0
+WarrenBuffett_3,Warren Buffett,0,9,45.0,55.0
+WarrenBuffett_3,Warren Buffett,0,10,50.0,60.0
+WarrenBuffett_3,Warren Buffett,0,11,55.0,65.0
+WarrenBuffett_3,Warren Buffett,0,12,60.0,70.0
+WarrenBuffett_3,Warren Buffett,0,13,65.0,75.0
+WarrenBuffett_3,Warren Buffett,0,14,70.0,80.0
+WarrenBuffett_3,Warren Buffett,0,15,75.0,85.0
+WarrenBuffett_3,Warren Buffett,0,16,80.0,90.0
+Warren Buffett_2,Warren Buffett,0,0,0.0,10.0
+Warren Buffett_2,Warren Buffett,0,1,5.0,15.0
+Warren Buffett_2,Warren Buffett,0,2,10.0,20.0
+Warren Buffett_2,Warren Buffett,0,3,15.0,25.0
+Warren Buffett_2,Warren Buffett,0,4,20.0,30.0
+Warren Buffett_2,Warren Buffett,0,5,25.0,35.0
+Warren Buffett_2,Warren Buffett,0,6,30.0,40.0
+Warren Buffett_2,Warren Buffett,0,7,35.0,45.0
+Warren Buffett_2,Warren Buffett,0,8,40.0,50.0
+Warren Buffett_2,Warren Buffett,0,9,45.0,55.0
+Warren Buffett_2,Warren Buffett,0,10,50.0,56.0
+Judi Dench_3,Judi Dench,0,0,0.0,10.0
+Judi Dench_3,Judi Dench,0,1,5.0,15.0
+Judi Dench_3,Judi Dench,0,2,10.0,20.0
+Judi Dench_3,Judi Dench,0,3,15.0,25.0
+Judi Dench_3,Judi Dench,0,4,20.0,30.0
+Judi Dench_3,Judi Dench,0,5,25.0,35.0
+Judi Dench_3,Judi Dench,0,6,30.0,40.0
+Judi Dench_3,Judi Dench,0,7,35.0,45.0
+Judi Dench_3,Judi Dench,0,8,40.0,50.0
+Judi Dench_3,Judi Dench,0,9,45.0,55.0
+Judi Dench_3,Judi Dench,0,10,50.0,60.0
+Judi Dench_3,Judi Dench,0,11,55.0,65.0
+Judi Dench_3,Judi Dench,0,12,60.0,70.0
+Judi Dench_3,Judi Dench,0,13,65.0,75.0
+Judi Dench_3,Judi Dench,0,14,70.0,80.0
+Judi Dench_3,Judi Dench,0,15,75.0,85.0
+Judi Dench_3,Judi Dench,0,16,80.0,90.0
+Judi Dench_2,Judi Dench,0,0,0.0,10.0
+Judi Dench_2,Judi Dench,0,1,5.0,15.0
+Judi Dench_2,Judi Dench,0,2,10.0,20.0
+Judi Dench_2,Judi Dench,0,3,15.0,25.0
+Judi Dench_2,Judi Dench,0,4,20.0,30.0
+Judi Dench_2,Judi Dench,0,5,25.0,35.0
+Judi Dench_2,Judi Dench,0,6,30.0,40.0
+Judi Dench_2,Judi Dench,0,7,35.0,45.0
+Judi Dench_2,Judi Dench,0,8,40.0,50.0
+Judi Dench_2,Judi Dench,0,9,45.0,55.0
+Judi Dench_2,Judi Dench,0,10,50.0,60.0
+Judi Dench_2,Judi Dench,0,11,55.0,65.0
+Judi Dench_2,Judi Dench,0,12,60.0,70.0
+Judi Dench_2,Judi Dench,0,13,65.0,75.0
+Judi Dench_2,Judi Dench,0,14,70.0,80.0
+Judi Dench_2,Judi Dench,0,15,75.0,85.0
+Judi Dench_2,Judi Dench,0,16,80.0,90.0
+HarryBelafonte_2,Harry Belafonte,0,0,0.0,10.0
+HarryBelafonte_2,Harry Belafonte,0,1,5.0,15.0
+HarryBelafonte_2,Harry Belafonte,0,2,10.0,20.0
+HarryBelafonte_2,Harry Belafonte,0,3,15.0,25.0
+HarryBelafonte_2,Harry Belafonte,0,4,20.0,30.0
+HarryBelafonte_2,Harry Belafonte,0,5,25.0,35.0
+HarryBelafonte_2,Harry Belafonte,0,6,30.0,40.0
+HarryBelafonte_2,Harry Belafonte,0,7,35.0,45.0
+HarryBelafonte_2,Harry Belafonte,0,8,40.0,50.0
+HarryBelafonte_2,Harry Belafonte,0,9,45.0,55.0
+HarryBelafonte_2,Harry Belafonte,0,10,50.0,60.0
+HarryBelafonte_2,Harry Belafonte,0,11,55.0,65.0
+HarryBelafonte_2,Harry Belafonte,0,12,60.0,68.0
+HarryBelafonte_3,Harry Belafonte,0,0,0.0,10.0
+HarryBelafonte_3,Harry Belafonte,0,1,5.0,15.0
+HarryBelafonte_3,Harry Belafonte,0,2,10.0,20.0
+HarryBelafonte_3,Harry Belafonte,0,3,15.0,25.0
+HarryBelafonte_3,Harry Belafonte,0,4,20.0,30.0
+HarryBelafonte_3,Harry Belafonte,0,5,25.0,35.0
+HarryBelafonte_3,Harry Belafonte,0,6,30.0,40.0
+HarryBelafonte_3,Harry Belafonte,0,7,35.0,45.0
+HarryBelafonte_3,Harry Belafonte,0,8,40.0,50.0
+HarryBelafonte_3,Harry Belafonte,0,9,45.0,55.0
+HarryBelafonte_3,Harry Belafonte,0,10,50.0,60.0
+HarryBelafonte_3,Harry Belafonte,0,11,55.0,65.0
+HarryBelafonte_1,Harry Belafonte,0,0,0.0,10.0
+HarryBelafonte_1,Harry Belafonte,0,1,5.0,15.0
+HarryBelafonte_1,Harry Belafonte,0,2,10.0,20.0
+HarryBelafonte_1,Harry Belafonte,0,3,15.0,25.0
+HarryBelafonte_1,Harry Belafonte,0,4,20.0,30.0
+HarryBelafonte_1,Harry Belafonte,0,5,25.0,35.0
+HarryBelafonte_1,Harry Belafonte,0,6,30.0,40.0
+HarryBelafonte_1,Harry Belafonte,0,7,35.0,45.0
+HarryBelafonte_1,Harry Belafonte,0,8,40.0,50.0
+HarryBelafonte_1,Harry Belafonte,0,9,45.0,55.0
+HarryBelafonte_1,Harry Belafonte,0,10,50.0,60.0
+HarryBelafonte_1,Harry Belafonte,0,11,55.0,65.0
+HarryBelafonte_1,Harry Belafonte,0,12,60.0,70.0
+HarryBelafonte_1,Harry Belafonte,0,13,65.0,75.0
+HarryBelafonte_1,Harry Belafonte,0,14,70.0,80.0
+HarryBelafonte_1,Harry Belafonte,0,15,75.0,85.0
+HarryBelafonte_1,Harry Belafonte,0,16,80.0,90.0
+JerryLewis3,Jerry Lewis,0,0,0.0,10.0
+JerryLewis3,Jerry Lewis,0,1,5.0,15.0
+JerryLewis2,Jerry Lewis,0,0,0.0,10.0
+JerryLewis2,Jerry Lewis,0,1,5.0,15.0
+JerryLewis2,Jerry Lewis,0,2,10.0,20.0
+JerryLewis2,Jerry Lewis,0,3,15.0,25.0
+JerryLewis2,Jerry Lewis,0,4,20.0,30.0
+JerryLewis2,Jerry Lewis,0,5,25.0,35.0
+JerryLewis2,Jerry Lewis,0,6,30.0,40.0
+JerryLewis2,Jerry Lewis,0,7,35.0,45.0
+JerryLewis2,Jerry Lewis,0,8,40.0,50.0
+JerryLewis2,Jerry Lewis,0,9,45.0,55.0
+JerryLewis2,Jerry Lewis,0,10,50.0,60.0
+JerryLewis2,Jerry Lewis,0,11,55.0,65.0
+JerryLewis2,Jerry Lewis,0,12,60.0,70.0
+JerryLewis2,Jerry Lewis,0,13,65.0,75.0
+JerryLewis2,Jerry Lewis,0,14,70.0,80.0
+JerryLewis2,Jerry Lewis,0,15,75.0,85.0
+JerryLewis2,Jerry Lewis,0,16,80.0,90.0
+JerryLewis1,Jerry Lewis,0,0,0.0,10.0
+JerryLewis1,Jerry Lewis,0,1,5.0,15.0
+JerryLewis1,Jerry Lewis,0,2,10.0,20.0
+JerryLewis1,Jerry Lewis,0,3,15.0,25.0
+JerryLewis1,Jerry Lewis,0,4,20.0,30.0
+JerryLewis1,Jerry Lewis,0,5,25.0,35.0
+JerryLewis1,Jerry Lewis,0,6,30.0,40.0
+JerryLewis1,Jerry Lewis,0,7,35.0,45.0
+JerryLewis1,Jerry Lewis,0,8,40.0,50.0
+JerryLewis1,Jerry Lewis,0,9,45.0,55.0
+JerryLewis1,Jerry Lewis,0,10,50.0,60.0
+JerryLewis1,Jerry Lewis,0,11,55.0,65.0
+JerryLewis1,Jerry Lewis,0,12,60.0,70.0
+JerryLewis1,Jerry Lewis,0,13,65.0,75.0
+JerryLewis1,Jerry Lewis,0,14,70.0,79.0
+DominicChianese_3,Dominic Chianese,0,0,0.0,10.0
+DominicChianese_3,Dominic Chianese,0,1,5.0,15.0
+DominicChianese_3,Dominic Chianese,0,2,10.0,20.0
+DominicChianese_3,Dominic Chianese,0,3,15.0,25.0
+DominicChianese_3,Dominic Chianese,0,4,20.0,30.0
+DominicChianese_3,Dominic Chianese,0,5,25.0,35.0
+DominicChianese_3,Dominic Chianese,0,6,30.0,40.0
+DominicChianese_3,Dominic Chianese,0,7,35.0,42.0
+christopher plummer_3,Christopher Plummer,0,0,0.0,10.0
+christopher plummer_3,Christopher Plummer,0,1,5.0,15.0
+christopher plummer_3,Christopher Plummer,0,2,10.0,20.0
+christopher plummer_3,Christopher Plummer,0,3,15.0,25.0
+christopher plummer_3,Christopher Plummer,0,4,20.0,30.0
+christopher plummer_3,Christopher Plummer,0,5,25.0,35.0
+christopher plummer_3,Christopher Plummer,0,6,30.0,40.0
+christopher plummer_3,Christopher Plummer,0,7,35.0,45.0
+christopher plummer_3,Christopher Plummer,0,8,40.0,50.0
+christopher plummer_3,Christopher Plummer,0,9,45.0,55.0
+christopher plummer_1,Christopher Plummer,0,0,0.0,10.0
+christopher plummer_1,Christopher Plummer,0,1,5.0,15.0
+christopher plummer_1,Christopher Plummer,0,2,10.0,20.0
+christopher plummer_1,Christopher Plummer,0,3,15.0,25.0
+christopher plummer_1,Christopher Plummer,0,4,20.0,30.0
+christopher plummer_1,Christopher Plummer,0,5,25.0,35.0
+christopher plummer_1,Christopher Plummer,0,6,30.0,40.0
+christopher plummer_1,Christopher Plummer,0,7,35.0,45.0
+christopher plummer_1,Christopher Plummer,0,8,40.0,49.0
+christopher plummer_2,Christopher Plummer,0,0,0.0,10.0
+christopher plummer_2,Christopher Plummer,0,1,5.0,15.0
+christopher plummer_2,Christopher Plummer,0,2,10.0,20.0
+christopher plummer_2,Christopher Plummer,0,3,15.0,25.0
+christopher plummer_2,Christopher Plummer,0,4,20.0,30.0
+christopher plummer_2,Christopher Plummer,0,5,25.0,35.0
+christopher plummer_2,Christopher Plummer,0,6,30.0,40.0
+christopher plummer_2,Christopher Plummer,0,7,35.0,45.0
+christopher plummer_2,Christopher Plummer,0,8,40.0,46.0
+MichaelDukakis_3,Michael Dukakis,0,0,0.0,10.0
+MichaelDukakis_3,Michael Dukakis,0,1,5.0,15.0
+MichaelDukakis_3,Michael Dukakis,0,2,10.0,20.0
+MichaelDukakis_3,Michael Dukakis,0,3,15.0,25.0
+MichaelDukakis_3,Michael Dukakis,0,4,20.0,30.0
+MichaelDukakis_3,Michael Dukakis,0,5,25.0,35.0
+MichaelDukakis_3,Michael Dukakis,0,6,30.0,40.0
+MichaelDukakis_3,Michael Dukakis,0,7,35.0,45.0
+MichaelDukakis_3,Michael Dukakis,0,8,40.0,50.0
+MichaelDukakis_3,Michael Dukakis,0,9,45.0,55.0
+MichaelDukakis_3,Michael Dukakis,0,10,50.0,60.0
+MichaelDukakis_3,Michael Dukakis,0,11,55.0,65.0
+MichaelDukakis_3,Michael Dukakis,0,12,60.0,70.0
+MichaelDukakis_3,Michael Dukakis,0,13,65.0,75.0
+MichaelDukakis_3,Michael Dukakis,0,14,70.0,80.0
+MichaelDukakis_3,Michael Dukakis,0,15,75.0,85.0
+MichaelDukakis_3,Michael Dukakis,0,16,80.0,89.0
+MichaelDukakis_1,Michael Dukakis,0,0,0.0,10.0
+MichaelDukakis_1,Michael Dukakis,0,1,5.0,15.0
+MichaelDukakis_1,Michael Dukakis,0,2,10.0,20.0
+MichaelDukakis_1,Michael Dukakis,0,3,15.0,25.0
+MichaelDukakis_1,Michael Dukakis,0,4,20.0,30.0
+MichaelDukakis_1,Michael Dukakis,0,5,25.0,35.0
+MichaelDukakis_1,Michael Dukakis,0,6,30.0,40.0
+MichaelDukakis_1,Michael Dukakis,0,7,35.0,45.0
+MichaelDukakis_1,Michael Dukakis,0,8,40.0,46.0
+RupertMurdoch_1,Rupert Murdoch,0,0,0.0,10.0
+RupertMurdoch_1,Rupert Murdoch,0,1,5.0,15.0
+RupertMurdoch_1,Rupert Murdoch,0,2,10.0,20.0
+RupertMurdoch_1,Rupert Murdoch,0,3,15.0,25.0
+RupertMurdoch_1,Rupert Murdoch,0,4,20.0,30.0
+RupertMurdoch_1,Rupert Murdoch,0,5,25.0,35.0
+RupertMurdoch_1,Rupert Murdoch,0,6,30.0,40.0
+RupertMurdoch_1,Rupert Murdoch,0,7,35.0,45.0
+RupertMurdoch_1,Rupert Murdoch,0,8,40.0,50.0
+RupertMurdoch_1,Rupert Murdoch,0,9,45.0,55.0
+RupertMurdoch_1,Rupert Murdoch,0,10,50.0,60.0
+RupertMurdoch_1,Rupert Murdoch,0,11,55.0,65.0
+RupertMurdoch_1,Rupert Murdoch,0,12,60.0,70.0
+RupertMurdoch_1,Rupert Murdoch,0,13,65.0,75.0
+RupertMurdoch_1,Rupert Murdoch,0,14,70.0,78.0
+RupertMurdoch_3,Rupert Murdoch,0,0,0.0,10.0
+RupertMurdoch_3,Rupert Murdoch,0,1,5.0,15.0
+RupertMurdoch_3,Rupert Murdoch,0,2,10.0,20.0
+RupertMurdoch_3,Rupert Murdoch,0,3,15.0,25.0
+RupertMurdoch_3,Rupert Murdoch,0,4,20.0,30.0
+RupertMurdoch_3,Rupert Murdoch,0,5,25.0,35.0
+RupertMurdoch_3,Rupert Murdoch,0,6,30.0,40.0
+RupertMurdoch_3,Rupert Murdoch,0,7,35.0,45.0
+RupertMurdoch_3,Rupert Murdoch,0,8,40.0,50.0
+RupertMurdoch_3,Rupert Murdoch,0,9,45.0,55.0
+RupertMurdoch_3,Rupert Murdoch,0,10,50.0,60.0
+RupertMurdoch_3,Rupert Murdoch,0,11,55.0,65.0
+RupertMurdoch_3,Rupert Murdoch,0,12,60.0,70.0
+RupertMurdoch_3,Rupert Murdoch,0,13,65.0,75.0
+RupertMurdoch_3,Rupert Murdoch,0,14,70.0,80.0
+RupertMurdoch_3,Rupert Murdoch,0,15,75.0,85.0
+RupertMurdoch_3,Rupert Murdoch,0,16,80.0,90.0
+RupertMurdoch_2,Rupert Murdoch,0,0,0.0,10.0
+RupertMurdoch_2,Rupert Murdoch,0,1,5.0,15.0
+RupertMurdoch_2,Rupert Murdoch,0,2,10.0,20.0
+RupertMurdoch_2,Rupert Murdoch,0,3,15.0,25.0
+RupertMurdoch_2,Rupert Murdoch,0,4,20.0,28.0
+Jimmy carter_3,Jimmy Carter,0,0,0.0,10.0
+Jimmy carter_3,Jimmy Carter,0,1,5.0,15.0
+Jimmy carter_3,Jimmy Carter,0,2,10.0,20.0
+Jimmy carter_3,Jimmy Carter,0,3,15.0,25.0
+Jimmy carter_3,Jimmy Carter,0,4,20.0,30.0
+Jimmy carter_3,Jimmy Carter,0,5,25.0,35.0
+Jimmy carter_3,Jimmy Carter,0,6,30.0,40.0
+Jimmy carter_3,Jimmy Carter,0,7,35.0,45.0
+Jimmy carter_3,Jimmy Carter,0,8,40.0,50.0
+Jimmy carter_3,Jimmy Carter,0,9,45.0,55.0
+Jimmy carter_3,Jimmy Carter,0,10,50.0,60.0
+Jimmy carter_3,Jimmy Carter,0,11,55.0,65.0
+Jimmy carter_3,Jimmy Carter,0,12,60.0,70.0
+Jimmy carter_2,Jimmy Carter,0,0,0.0,10.0
+Jimmy carter_2,Jimmy Carter,0,1,5.0,15.0
+Jimmy carter_2,Jimmy Carter,0,2,10.0,20.0
+Jimmy carter_2,Jimmy Carter,0,3,15.0,25.0
+Jimmy carter_2,Jimmy Carter,0,4,20.0,30.0
+Jimmy carter_2,Jimmy Carter,0,5,25.0,35.0
+Jimmy carter_2,Jimmy Carter,0,6,30.0,36.0
+MaxvonSydow_1,Max von Sydow,0,0,0.0,10.0
+MaxvonSydow_1,Max von Sydow,0,1,5.0,15.0
+MaxvonSydow_1,Max von Sydow,0,2,10.0,20.0
+MaxvonSydow_1,Max von Sydow,0,3,15.0,25.0
+MaxvonSydow_1,Max von Sydow,0,4,20.0,30.0
+MaxvonSydow_1,Max von Sydow,0,5,25.0,35.0
+MaxvonSydow_1,Max von Sydow,0,6,30.0,40.0
+MaxvonSydow_1,Max von Sydow,0,7,35.0,42.0
+MaxvonSydow_3,Max von Sydow,0,0,0.0,10.0
+MaxvonSydow_3,Max von Sydow,0,1,5.0,15.0
+MaxvonSydow_3,Max von Sydow,0,2,10.0,20.0
+MaxvonSydow_3,Max von Sydow,0,3,15.0,25.0
+MaxvonSydow_3,Max von Sydow,0,4,20.0,30.0
+MaxvonSydow_3,Max von Sydow,0,5,25.0,35.0
+MaxvonSydow_3,Max von Sydow,0,6,30.0,40.0
+MaxvonSydow_3,Max von Sydow,0,7,35.0,45.0
+MaxvonSydow_3,Max von Sydow,0,8,40.0,50.0
+MaxvonSydow_3,Max von Sydow,0,9,45.0,55.0
+MaxvonSydow_3,Max von Sydow,0,10,50.0,60.0
+MaxvonSydow_3,Max von Sydow,0,11,55.0,65.0
+MaxvonSydow_3,Max von Sydow,0,12,60.0,70.0
+MaxvonSydow_3,Max von Sydow,0,13,65.0,75.0
+MaxvonSydow_3,Max von Sydow,0,14,70.0,80.0
+MaxvonSydow_3,Max von Sydow,0,15,75.0,85.0
+MaxvonSydow_3,Max von Sydow,0,16,80.0,90.0
+james earl jones_2,James Earl Jones,0,0,0.0,10.0
+james earl jones_2,James Earl Jones,0,1,5.0,15.0
+james earl jones_2,James Earl Jones,0,2,10.0,18.0
+james earl jones_1,James Earl Jones,0,0,0.0,10.0
+james earl jones_1,James Earl Jones,0,1,5.0,15.0
+james earl jones_1,James Earl Jones,0,2,10.0,20.0
+james earl jones_1,James Earl Jones,0,3,15.0,25.0
+james earl jones_1,James Earl Jones,0,4,20.0,30.0
+james earl jones_1,James Earl Jones,0,5,25.0,35.0
+james earl jones_1,James Earl Jones,0,6,30.0,40.0
+james earl jones_1,James Earl Jones,0,7,35.0,45.0
+james earl jones_1,James Earl Jones,0,8,40.0,50.0
+james earl jones_1,James Earl Jones,0,9,45.0,55.0
+james earl jones_1,James Earl Jones,0,10,50.0,60.0
+james earl jones_1,James Earl Jones,0,11,55.0,65.0
+james earl jones_1,James Earl Jones,0,12,60.0,70.0
+james earl jones_1,James Earl Jones,0,13,65.0,75.0
+james earl jones_1,James Earl Jones,0,14,70.0,80.0
+james earl jones_1,James Earl Jones,0,15,75.0,85.0
+james earl jones_1,James Earl Jones,0,16,80.0,90.0
+WilliamShatner_3,William Shatner,0,0,0.0,10.0
+WilliamShatner_3,William Shatner,0,1,5.0,15.0
+WilliamShatner_3,William Shatner,0,2,10.0,20.0
+WilliamShatner_3,William Shatner,0,3,15.0,25.0
+WilliamShatner_3,William Shatner,0,4,20.0,30.0
+WilliamShatner_3,William Shatner,0,5,25.0,35.0
+WilliamShatner_3,William Shatner,0,6,30.0,40.0
+WilliamShatner_3,William Shatner,0,7,35.0,45.0
+WilliamShatner_3,William Shatner,0,8,40.0,50.0
+WilliamShatner_3,William Shatner,0,9,45.0,55.0
+WilliamShatner_3,William Shatner,0,10,50.0,60.0
+WilliamShatner_3,William Shatner,0,11,55.0,65.0
+WilliamShatner_3,William Shatner,0,12,60.0,70.0
+WilliamShatner_3,William Shatner,0,13,65.0,75.0
+WilliamShatner_3,William Shatner,0,14,70.0,80.0
+WilliamShatner_3,William Shatner,0,15,75.0,85.0
+WilliamShatner_3,William Shatner,0,16,80.0,90.0
+WilliamShatner_1,William Shatner,0,0,0.0,10.0
+WilliamShatner_1,William Shatner,0,1,5.0,15.0
+WilliamShatner_1,William Shatner,0,2,10.0,20.0
+WilliamShatner_1,William Shatner,0,3,15.0,25.0
+WilliamShatner_1,William Shatner,0,4,20.0,30.0
+WilliamShatner_1,William Shatner,0,5,25.0,35.0
+WilliamShatner_1,William Shatner,0,6,30.0,40.0
+WilliamShatner_1,William Shatner,0,7,35.0,45.0
+WilliamShatner_1,William Shatner,0,8,40.0,50.0
+WilliamShatner_1,William Shatner,0,9,45.0,55.0
+WilliamShatner_1,William Shatner,0,10,50.0,60.0
+WilliamShatner_1,William Shatner,0,11,55.0,65.0
+WilliamShatner_1,William Shatner,0,12,60.0,68.0
+WilliamShatner_2,William Shatner,0,0,0.0,10.0
+WilliamShatner_2,William Shatner,0,1,5.0,15.0
+WilliamShatner_2,William Shatner,0,2,10.0,20.0
+WilliamShatner_2,William Shatner,0,3,15.0,25.0
+WilliamShatner_2,William Shatner,0,4,20.0,30.0
+WilliamShatner_2,William Shatner,0,5,25.0,35.0
+WilliamShatner_2,William Shatner,0,6,30.0,38.0
+RichardDonner_2,Richard Donner,0,0,0.0,10.0
+RichardDonner_2,Richard Donner,0,1,5.0,15.0
+RichardDonner_2,Richard Donner,0,2,10.0,20.0
+RichardDonner_2,Richard Donner,0,3,15.0,25.0
+RichardDonner_2,Richard Donner,0,4,20.0,30.0
+RichardDonner_2,Richard Donner,0,5,25.0,35.0
+RichardDonner_2,Richard Donner,0,6,30.0,40.0
+RichardDonner_2,Richard Donner,0,7,35.0,45.0
+RichardDonner_2,Richard Donner,0,8,40.0,50.0
+RichardDonner_2,Richard Donner,0,9,45.0,55.0
+RichardDonner_2,Richard Donner,0,10,50.0,60.0
+RichardDonner_2,Richard Donner,0,11,55.0,65.0
+RichardDonner_2,Richard Donner,0,12,60.0,70.0
+RichardDonner_2,Richard Donner,0,13,65.0,75.0
+RichardDonner_2,Richard Donner,0,14,70.0,80.0
+RichardDonner_2,Richard Donner,0,15,75.0,84.0
+RichardDonner_3,Richard Donner,0,0,0.0,10.0
+RichardDonner_3,Richard Donner,0,1,5.0,15.0
+RichardDonner_3,Richard Donner,0,2,10.0,20.0
+RichardDonner_3,Richard Donner,0,3,15.0,25.0
+RichardDonner_3,Richard Donner,0,4,20.0,30.0
+RichardDonner_3,Richard Donner,0,5,25.0,35.0
+RichardDonner_3,Richard Donner,0,6,30.0,40.0
+RichardDonner_3,Richard Donner,0,7,35.0,45.0
+RichardDonner_3,Richard Donner,0,8,40.0,50.0
+RichardDonner_3,Richard Donner,0,9,45.0,55.0
+RichardDonner_3,Richard Donner,0,10,50.0,60.0
+RichardDonner_3,Richard Donner,0,11,55.0,65.0
+RichardDonner_3,Richard Donner,0,12,60.0,70.0
+RichardDonner_3,Richard Donner,0,13,65.0,75.0
+RichardDonner_3,Richard Donner,0,14,70.0,80.0
+RichardDonner_3,Richard Donner,0,15,75.0,85.0
+RichardDonner_3,Richard Donner,0,16,80.0,90.0
+Angela Lansbury_1,Angela Lansbury,0,0,0.0,10.0
+Angela Lansbury_1,Angela Lansbury,0,1,5.0,15.0
+Angela Lansbury_1,Angela Lansbury,0,2,10.0,20.0
+Angela Lansbury_1,Angela Lansbury,0,3,15.0,25.0
+Angela Lansbury_1,Angela Lansbury,0,4,20.0,30.0
+Angela Lansbury_1,Angela Lansbury,0,5,25.0,35.0
+Angela Lansbury_1,Angela Lansbury,0,6,30.0,40.0
+Angela Lansbury_1,Angela Lansbury,0,7,35.0,45.0
+Angela Lansbury_1,Angela Lansbury,0,8,40.0,50.0
+Angela Lansbury_1,Angela Lansbury,0,9,45.0,55.0
+Angela Lansbury_1,Angela Lansbury,0,10,50.0,60.0
+Angela Lansbury_3,Angela Lansbury,0,0,0.0,10.0
+Angela Lansbury_3,Angela Lansbury,0,1,5.0,15.0
+Angela Lansbury_3,Angela Lansbury,0,2,10.0,20.0
+Angela Lansbury_3,Angela Lansbury,0,3,15.0,25.0
+Angela Lansbury_3,Angela Lansbury,0,4,20.0,30.0
+Angela Lansbury_3,Angela Lansbury,0,5,25.0,35.0
+Angela Lansbury_3,Angela Lansbury,0,6,30.0,40.0
+Angela Lansbury_3,Angela Lansbury,0,7,35.0,45.0
+Angela Lansbury_3,Angela Lansbury,0,8,40.0,48.0
+Angela Lansbury_2,Angela Lansbury,0,0,0.0,10.0
+Angela Lansbury_2,Angela Lansbury,0,1,5.0,15.0
+Angela Lansbury_2,Angela Lansbury,0,2,10.0,20.0
+Angela Lansbury_2,Angela Lansbury,0,3,15.0,25.0
+Angela Lansbury_2,Angela Lansbury,0,4,20.0,30.0
+Angela Lansbury_2,Angela Lansbury,0,5,25.0,35.0
+Angela Lansbury_2,Angela Lansbury,0,6,30.0,40.0
+Angela Lansbury_2,Angela Lansbury,0,7,35.0,45.0
+Angela Lansbury_2,Angela Lansbury,0,8,40.0,50.0
+Angela Lansbury_2,Angela Lansbury,0,9,45.0,55.0
+Angela Lansbury_2,Angela Lansbury,0,10,50.0,60.0
+Angela Lansbury_2,Angela Lansbury,0,11,55.0,65.0
+Angela Lansbury_2,Angela Lansbury,0,12,60.0,70.0
+Angela Lansbury_2,Angela Lansbury,0,13,65.0,75.0
+Angela Lansbury_2,Angela Lansbury,0,14,70.0,80.0
+Angela Lansbury_2,Angela Lansbury,0,15,75.0,85.0
+Angela Lansbury_2,Angela Lansbury,0,16,80.0,90.0
+Angela Lansbury_2,Angela Lansbury,0,17,85.0,90.1
+DavidMcCallum_1,David McCallum,0,0,0.0,10.0
+DavidMcCallum_1,David McCallum,0,1,5.0,15.0
+DavidMcCallum_1,David McCallum,0,2,10.0,17.0
+DavidMcCallum_3,David McCallum,0,0,0.0,10.0
+DavidMcCallum_3,David McCallum,0,1,5.0,15.0
+DavidMcCallum_3,David McCallum,0,2,10.0,20.0
+DavidMcCallum_3,David McCallum,0,3,15.0,25.0
+DavidMcCallum_3,David McCallum,0,4,20.0,30.0
+DavidMcCallum_3,David McCallum,0,5,25.0,32.0
+MartinLandau_2,Martin Landau,0,0,0.0,10.0
+MartinLandau_2,Martin Landau,0,1,5.0,15.0
+MartinLandau_2,Martin Landau,0,2,10.0,20.0
+MartinLandau_2,Martin Landau,0,3,15.0,25.0
+MartinLandau_2,Martin Landau,0,4,20.0,30.0
+MartinLandau_2,Martin Landau,0,5,25.0,35.0
+MartinLandau_2,Martin Landau,0,6,30.0,40.0
+MartinLandau_2,Martin Landau,0,7,35.0,45.0
+MartinLandau_2,Martin Landau,0,8,40.0,50.0
+MartinLandau_2,Martin Landau,0,9,45.0,55.0
+MartinLandau_2,Martin Landau,0,10,50.0,60.0
+MartinLandau_2,Martin Landau,0,11,55.0,65.0
+MartinLandau_2,Martin Landau,0,12,60.0,70.0
+MartinLandau_2,Martin Landau,0,13,65.0,75.0
+MartinLandau_2,Martin Landau,0,14,70.0,80.0
+MartinLandau_2,Martin Landau,0,15,75.0,85.0
+MartinLandau_2,Martin Landau,0,16,80.0,90.0
+MartinLandau_1,Martin Landau,0,0,0.0,10.0
+MartinLandau_1,Martin Landau,0,1,5.0,15.0
+MartinLandau_1,Martin Landau,0,2,10.0,20.0
+MartinLandau_1,Martin Landau,0,3,15.0,25.0
+MartinLandau_1,Martin Landau,0,4,20.0,30.0
+MartinLandau_1,Martin Landau,0,5,25.0,35.0
+MartinLandau_1,Martin Landau,0,6,30.0,40.0
+MartinLandau_1,Martin Landau,0,7,35.0,45.0
+MartinLandau_1,Martin Landau,0,8,40.0,50.0
+MartinLandau_1,Martin Landau,0,9,45.0,55.0
+MartinLandau_1,Martin Landau,0,10,50.0,60.0
+MartinLandau_1,Martin Landau,0,11,55.0,65.0
+MartinLandau_1,Martin Landau,0,12,60.0,70.0
+MartinLandau_1,Martin Landau,0,13,65.0,75.0
+MartinLandau_1,Martin Landau,0,14,70.0,80.0
+MartinLandau_1,Martin Landau,0,15,75.0,85.0
+MartinLandau_1,Martin Landau,0,16,80.0,90.0
+MartinLandau_3,Martin Landau,0,0,0.0,10.0
+MartinLandau_3,Martin Landau,0,1,5.0,15.0
+MartinLandau_3,Martin Landau,0,2,10.0,20.0
+MartinLandau_3,Martin Landau,0,3,15.0,25.0
+MartinLandau_3,Martin Landau,0,4,20.0,30.0
+MartinLandau_3,Martin Landau,0,5,25.0,35.0
+MartinLandau_3,Martin Landau,0,6,30.0,40.0
+MartinLandau_3,Martin Landau,0,7,35.0,45.0
+MartinLandau_3,Martin Landau,0,8,40.0,50.0
+MartinLandau_3,Martin Landau,0,9,45.0,55.0
+MartinLandau_3,Martin Landau,0,10,50.0,60.0
+MartinLandau_3,Martin Landau,0,11,55.0,65.0
+MartinLandau_3,Martin Landau,0,12,60.0,70.0
+MartinLandau_3,Martin Landau,0,13,65.0,75.0
+MartinLandau_3,Martin Landau,0,14,70.0,80.0
+MartinLandau_3,Martin Landau,0,15,75.0,85.0
+MartinLandau_3,Martin Landau,0,16,80.0,90.0
+SophiaLoren_2,Sophia Loren,0,0,0.0,10.0
+SophiaLoren_2,Sophia Loren,0,1,5.0,15.0
+SophiaLoren_2,Sophia Loren,0,2,10.0,20.0
+SophiaLoren_2,Sophia Loren,0,3,15.0,25.0
+SophiaLoren_2,Sophia Loren,0,4,20.0,30.0
+SophiaLoren_2,Sophia Loren,0,5,25.0,35.0
+SophiaLoren_2,Sophia Loren,0,6,30.0,40.0
+SophiaLoren_2,Sophia Loren,0,7,35.0,45.0
+SophiaLoren_2,Sophia Loren,0,8,40.0,50.0
+SophiaLoren_2,Sophia Loren,0,9,45.0,55.0
+SophiaLoren_2,Sophia Loren,0,10,50.0,60.0
+SophiaLoren_2,Sophia Loren,0,11,55.0,65.0
+SophiaLoren_2,Sophia Loren,0,12,60.0,70.0
+SophiaLoren_2,Sophia Loren,0,13,65.0,75.0
+SophiaLoren_2,Sophia Loren,0,14,70.0,80.0
+SophiaLoren_2,Sophia Loren,0,15,75.0,85.0
+SophiaLoren_2,Sophia Loren,0,16,80.0,90.0
+SophiaLoren_1,Sophia Loren,0,0,0.0,10.0
+SophiaLoren_1,Sophia Loren,0,1,5.0,15.0
+SophiaLoren_1,Sophia Loren,0,2,10.0,20.0
+SophiaLoren_1,Sophia Loren,0,3,15.0,25.0
+SophiaLoren_1,Sophia Loren,0,4,20.0,30.0
+SophiaLoren_1,Sophia Loren,0,5,25.0,35.0
+SophiaLoren_1,Sophia Loren,0,6,30.0,40.0
+SophiaLoren_1,Sophia Loren,0,7,35.0,45.0
+SophiaLoren_1,Sophia Loren,0,8,40.0,50.0
+SophiaLoren_1,Sophia Loren,0,9,45.0,55.0
+SophiaLoren_1,Sophia Loren,0,10,50.0,60.0
+SophiaLoren_1,Sophia Loren,0,11,55.0,63.0
+JaneFonda_3,Jane Fonda,0,0,0.0,10.0
+JaneFonda_3,Jane Fonda,0,1,5.0,15.0
+JaneFonda_3,Jane Fonda,0,2,10.0,20.0
+JaneFonda_3,Jane Fonda,0,3,15.0,25.0
+JaneFonda_3,Jane Fonda,0,4,20.0,30.0
+JaneFonda_3,Jane Fonda,0,5,25.0,35.0
+JaneFonda_3,Jane Fonda,0,6,30.0,40.0
+JaneFonda_3,Jane Fonda,0,7,35.0,45.0
+JaneFonda_3,Jane Fonda,0,8,40.0,48.0
+Jane Fonda_1,Jane Fonda,0,0,0.0,10.0
+Jane Fonda_1,Jane Fonda,0,1,5.0,15.0
+Jane Fonda_1,Jane Fonda,0,2,10.0,20.0
+Jane Fonda_1,Jane Fonda,0,3,15.0,25.0
+Jane Fonda_1,Jane Fonda,0,4,20.0,30.0
+Jane Fonda_1,Jane Fonda,0,5,25.0,35.0
+Jane Fonda_1,Jane Fonda,0,6,30.0,40.0
+Jane Fonda_1,Jane Fonda,0,7,35.0,45.0
+Jane Fonda_1,Jane Fonda,0,8,40.0,50.0
+Jane Fonda_1,Jane Fonda,0,9,45.0,55.0
+Jane Fonda_1,Jane Fonda,0,10,50.0,60.0
+Jane Fonda_1,Jane Fonda,0,11,55.0,62.0
+HankAaron_1,Hank Aaron,0,0,0.0,10.0
+HankAaron_1,Hank Aaron,0,1,5.0,15.0
+HankAaron_1,Hank Aaron,0,2,10.0,20.0
+HankAaron_1,Hank Aaron,0,3,15.0,25.0
+HankAaron_1,Hank Aaron,0,4,20.0,30.0
+HankAaron_1,Hank Aaron,0,5,25.0,35.0
+HankAaron_1,Hank Aaron,0,6,30.0,36.0
+HankAaron_3,Hank Aaron,0,0,0.0,10.0
+HankAaron_3,Hank Aaron,0,1,5.0,15.0
+HankAaron_3,Hank Aaron,0,2,10.0,20.0
+HankAaron_3,Hank Aaron,0,3,15.0,25.0
+HankAaron_3,Hank Aaron,0,4,20.0,30.0
+HankAaron_3,Hank Aaron,0,5,25.0,33.0
+HankAaron_2,Hank Aaron,0,0,0.0,10.0
+HankAaron_2,Hank Aaron,0,1,5.0,15.0
+HankAaron_2,Hank Aaron,0,2,10.0,20.0
+HankAaron_2,Hank Aaron,0,3,15.0,25.0
+HankAaron_2,Hank Aaron,0,4,20.0,26.0
+Clint Eastwood_1,Clint Eastwood,0,0,0.0,9.0
+Clint Eastwood_3,Clint Eastwood,0,0,0.0,10.0
+Clint Eastwood_3,Clint Eastwood,0,1,5.0,15.0
+Clint Eastwood_3,Clint Eastwood,0,2,10.0,20.0
+Clint Eastwood_3,Clint Eastwood,0,3,15.0,24.0
+Clint Eastwood_2,Clint Eastwood,0,0,0.0,10.0
+Clint Eastwood_2,Clint Eastwood,0,1,5.0,15.0
+Clint Eastwood_2,Clint Eastwood,0,2,10.0,20.0
+Clint Eastwood_2,Clint Eastwood,0,3,15.0,25.0
+Clint Eastwood_2,Clint Eastwood,0,4,20.0,30.0
+Clint Eastwood_2,Clint Eastwood,0,5,25.0,35.0
+Clint Eastwood_2,Clint Eastwood,0,6,30.0,40.0
+Clint Eastwood_2,Clint Eastwood,0,7,35.0,41.0
+MilosForman_3,Milos Forman,0,0,0.0,10.0
+MilosForman_3,Milos Forman,0,1,5.0,15.0
+MilosForman_3,Milos Forman,0,2,10.0,20.0
+MilosForman_3,Milos Forman,0,3,15.0,25.0
+MilosForman_3,Milos Forman,0,4,20.0,30.0
+MilosForman_3,Milos Forman,0,5,25.0,35.0
+MilosForman_3,Milos Forman,0,6,30.0,40.0
+MilosForman_3,Milos Forman,0,7,35.0,45.0
+MilosForman_3,Milos Forman,0,8,40.0,50.0
+MilosForman_3,Milos Forman,0,9,45.0,55.0
+MilosForman_3,Milos Forman,0,10,50.0,60.0
+MilosForman_3,Milos Forman,0,11,55.0,65.0
+MilosForman_3,Milos Forman,0,12,60.0,70.0
+MilosForman_3,Milos Forman,0,13,65.0,75.0
+MilosForman_3,Milos Forman,0,14,70.0,80.0
+MilosForman_3,Milos Forman,0,15,75.0,85.0
+MilosForman_3,Milos Forman,0,16,80.0,90.0
+MilosForman_1,Milos Forman,0,0,0.0,10.0
+MilosForman_1,Milos Forman,0,1,5.0,15.0
+MilosForman_1,Milos Forman,0,2,10.0,20.0
+MilosForman_1,Milos Forman,0,3,15.0,25.0
+MilosForman_1,Milos Forman,0,4,20.0,30.0
+MilosForman_1,Milos Forman,0,5,25.0,35.0
+MilosForman_1,Milos Forman,0,6,30.0,38.0
+MilosForman_2,Milos Forman,0,0,0.0,10.0
+MilosForman_2,Milos Forman,0,1,5.0,15.0
+MilosForman_2,Milos Forman,0,2,10.0,20.0
+MilosForman_2,Milos Forman,0,3,15.0,25.0
+MilosForman_2,Milos Forman,0,4,20.0,30.0
+MilosForman_2,Milos Forman,0,5,25.0,35.0
+MilosForman_2,Milos Forman,0,6,30.0,40.0
+MilosForman_2,Milos Forman,0,7,35.0,45.0
+MilosForman_2,Milos Forman,0,8,40.0,50.0
+MilosForman_2,Milos Forman,0,9,45.0,55.0
+MilosForman_2,Milos Forman,0,10,50.0,60.0
+MilosForman_2,Milos Forman,0,11,55.0,65.0
+MilosForman_2,Milos Forman,0,12,60.0,70.0
+MilosForman_2,Milos Forman,0,13,65.0,75.0
+MilosForman_2,Milos Forman,0,14,70.0,80.0
+MilosForman_2,Milos Forman,0,15,75.0,82.9
+dick van dyke_1,Dick van Dyke,0,0,0.0,10.0
+dick van dyke_1,Dick van Dyke,0,1,5.0,15.0
+dick van dyke_1,Dick van Dyke,0,2,10.0,20.0
+dick van dyke_1,Dick van Dyke,0,3,15.0,25.0
+dick van dyke_1,Dick van Dyke,0,4,20.0,30.0
+dick van dyke_1,Dick van Dyke,0,5,25.0,35.0
+dick van dyke_1,Dick van Dyke,0,6,30.0,40.0
+dick van dyke_1,Dick van Dyke,0,7,35.0,45.0
+dick van dyke_1,Dick van Dyke,0,8,40.0,50.0
+dick van dyke_1,Dick van Dyke,0,9,45.0,55.0
+dick van dyke_1,Dick van Dyke,0,10,50.0,58.0
+dick van dyke_3,Dick van Dyke,0,0,0.0,10.0
+dick van dyke_3,Dick van Dyke,0,1,5.0,15.0
+dick van dyke_3,Dick van Dyke,0,2,10.0,20.0
+dick van dyke_3,Dick van Dyke,0,3,15.0,25.0
+dick van dyke_3,Dick van Dyke,0,4,20.0,30.0
+dick van dyke_3,Dick van Dyke,0,5,25.0,35.0
+dick van dyke_3,Dick van Dyke,0,6,30.0,40.0
+dick van dyke_3,Dick van Dyke,0,7,35.0,45.0
+dick van dyke_3,Dick van Dyke,0,8,40.0,50.0
+JohnnyMathis_3,Johnny Mathis,0,0,0.0,10.0
+JohnnyMathis_3,Johnny Mathis,0,1,5.0,15.0
+JohnnyMathis_3,Johnny Mathis,0,2,10.0,20.0
+JohnnyMathis_3,Johnny Mathis,0,3,15.0,25.0
+JohnnyMathis_3,Johnny Mathis,0,4,20.0,30.0
+JohnnyMathis_3,Johnny Mathis,0,5,25.0,35.0
+JohnnyMathis_3,Johnny Mathis,0,6,30.0,36.0
+Johnny Mathis_2,Johnny Mathis,0,0,0.0,10.0
+Johnny Mathis_2,Johnny Mathis,0,1,5.0,15.0
+Johnny Mathis_2,Johnny Mathis,0,2,10.0,20.0
+Johnny Mathis_2,Johnny Mathis,0,3,15.0,25.0
+Johnny Mathis_2,Johnny Mathis,0,4,20.0,27.0
+Michael Caine_3,Michael Caine,0,0,0.0,10.0
+Michael Caine_3,Michael Caine,0,1,5.0,15.0
+Michael Caine_3,Michael Caine,0,2,10.0,20.0
+Michael Caine_3,Michael Caine,0,3,15.0,25.0
+Michael Caine_3,Michael Caine,0,4,20.0,30.0
+Michael Caine_3,Michael Caine,0,5,25.0,35.0
+Michael Caine_3,Michael Caine,0,6,30.0,40.0
+Michael Caine_3,Michael Caine,0,7,35.0,45.0
+Michael Caine_3,Michael Caine,0,8,40.0,49.0
+Michael Caine_1,Michael Caine,0,0,0.0,10.0
+Michael Caine_1,Michael Caine,0,1,5.0,11.0
+Michael Caine_2,Michael Caine,0,0,0.0,10.0
+Michael Caine_2,Michael Caine,0,1,5.0,15.0
+Michael Caine_2,Michael Caine,0,2,10.0,20.0
+Michael Caine_2,Michael Caine,0,3,15.0,23.0
+SteveReich_2,Steve Reich,0,0,0.0,10.0
+SteveReich_2,Steve Reich,0,1,5.0,15.0
+SteveReich_2,Steve Reich,0,2,10.0,20.0
+SteveReich_2,Steve Reich,0,3,15.0,25.0
+SteveReich_2,Steve Reich,0,4,20.0,30.0
+SteveReich_2,Steve Reich,0,5,25.0,35.0
+SteveReich_2,Steve Reich,0,6,30.0,38.9
+SteveReich_3,Steve Reich,0,0,0.0,10.0
+SteveReich_3,Steve Reich,0,1,5.0,15.0
+SteveReich_3,Steve Reich,0,2,10.0,20.0
+SteveReich_3,Steve Reich,0,3,15.0,25.0
+SteveReich_3,Steve Reich,0,4,20.0,30.0
+SteveReich_3,Steve Reich,0,5,25.0,35.0
+SteveReich_3,Steve Reich,0,6,30.0,40.0
+SteveReich_3,Steve Reich,0,7,35.0,45.0
+SteveReich_3,Steve Reich,0,8,40.0,50.0
+SteveReich_3,Steve Reich,0,9,45.0,55.0
+SteveReich_3,Steve Reich,0,10,50.0,60.0
+SteveReich_3,Steve Reich,0,11,55.0,65.0
+SteveReich_3,Steve Reich,0,12,60.0,70.0
+SteveReich_3,Steve Reich,0,13,65.0,75.0
+SteveReich_3,Steve Reich,0,14,70.0,80.0
+SteveReich_3,Steve Reich,0,15,75.0,85.0
+SteveReich_3,Steve Reich,0,16,80.0,90.0
+Burt Bacharach_3,Burt Bacharach,0,0,0.0,10.0
+Burt Bacharach_3,Burt Bacharach,0,1,5.0,15.0
+Burt Bacharach_3,Burt Bacharach,0,2,10.0,20.0
+Burt Bacharach_3,Burt Bacharach,0,3,15.0,25.0
+Burt Bacharach_3,Burt Bacharach,0,4,20.0,30.0
+Burt Bacharach_3,Burt Bacharach,0,5,25.0,35.0
+Burt Bacharach_3,Burt Bacharach,0,6,30.0,40.0
+Burt Bacharach_3,Burt Bacharach,0,7,35.0,45.0
+Burt Bacharach_3,Burt Bacharach,0,8,40.0,50.0
+Burt Bacharach_3,Burt Bacharach,0,9,45.0,55.0
+Burt Bacharach_3,Burt Bacharach,0,10,50.0,60.0
+Burt Bacharach_3,Burt Bacharach,0,11,55.0,63.0
+Burt Bacharach_2,Burt Bacharach,0,0,0.0,10.0
+Burt Bacharach_2,Burt Bacharach,0,1,5.0,15.0
+Burt Bacharach_2,Burt Bacharach,0,2,10.0,20.0
+Burt Bacharach_2,Burt Bacharach,0,3,15.0,25.0
+Burt Bacharach_2,Burt Bacharach,0,4,20.0,30.0
+Burt Bacharach_2,Burt Bacharach,0,5,25.0,35.0
+Burt Bacharach_2,Burt Bacharach,0,6,30.0,38.0
+Burt Bacharach_1,Burt Bacharach,0,0,0.0,10.0
+Burt Bacharach_1,Burt Bacharach,0,1,5.0,15.0
+Burt Bacharach_1,Burt Bacharach,0,2,10.0,20.0
+Burt Bacharach_1,Burt Bacharach,0,3,15.0,25.0
+Burt Bacharach_1,Burt Bacharach,0,4,20.0,30.0
+Burt Bacharach_1,Burt Bacharach,0,5,25.0,35.0
+Burt Bacharach_1,Burt Bacharach,0,6,30.0,40.0
+Burt Bacharach_1,Burt Bacharach,0,7,35.0,45.0
+Burt Bacharach_1,Burt Bacharach,0,8,40.0,50.0
+Burt Bacharach_1,Burt Bacharach,0,9,45.0,55.0
+Burt Bacharach_1,Burt Bacharach,0,10,50.0,60.0
+Burt Bacharach_1,Burt Bacharach,0,11,55.0,65.0
+Burt Bacharach_1,Burt Bacharach,0,12,60.0,67.0
+JohnWilliams_2,John Williams,0,0,0.0,10.0
+JohnWilliams_2,John Williams,0,1,5.0,15.0
+JohnWilliams_2,John Williams,0,2,10.0,20.0
+JohnWilliams_2,John Williams,0,3,15.0,25.0
+JohnWilliams_2,John Williams,0,4,20.0,30.0
+JohnWilliams_3,John Williams,0,0,0.0,10.0
+JohnWilliams_3,John Williams,0,1,5.0,15.0
+JohnWilliams_3,John Williams,0,2,10.0,20.0
+JohnWilliams_3,John Williams,0,3,15.0,25.0
+JohnWilliams_3,John Williams,0,4,20.0,30.0
+JohnWilliams_3,John Williams,0,5,25.0,35.0
+JohnWilliams_3,John Williams,0,6,30.0,40.0
+JohnWilliams_3,John Williams,0,7,35.0,41.0
+JohnWilliams_1,John Williams,0,0,0.0,10.0
+JohnWilliams_1,John Williams,0,1,5.0,15.0
+JohnWilliams_1,John Williams,0,2,10.0,16.0
+JoanCollins_1,Joan Collins,0,0,0.0,10.0
+JoanCollins_1,Joan Collins,0,1,5.0,15.0
+JoanCollins_1,Joan Collins,0,2,10.0,20.0
+JoanCollins_1,Joan Collins,0,3,15.0,25.0
+JoanCollins_1,Joan Collins,0,4,20.0,30.0
+JoanCollins_1,Joan Collins,0,5,25.0,35.0
+JoanCollins_1,Joan Collins,0,6,30.0,40.0
+JoanCollins_1,Joan Collins,0,7,35.0,45.0
+JoanCollins_1,Joan Collins,0,8,40.0,50.0
+JoanCollins_1,Joan Collins,0,9,45.0,55.0
+JoanCollins_1,Joan Collins,0,10,50.0,60.0
+JoanCollins_1,Joan Collins,0,11,55.0,65.0
+JoanCollins_1,Joan Collins,0,12,60.0,70.0
+JoanCollins_1,Joan Collins,0,13,65.0,75.0
+JoanCollins_1,Joan Collins,0,14,70.0,80.0
+JoanCollins_1,Joan Collins,0,15,75.0,85.0
+JoanCollins_1,Joan Collins,0,16,80.0,88.0
+JoanCollins_2,Joan Collins,0,0,0.0,10.0
+JoanCollins_2,Joan Collins,0,1,5.0,15.0
+JoanCollins_2,Joan Collins,0,2,10.0,20.0
+JoanCollins_2,Joan Collins,0,3,15.0,25.0
+JoanCollins_2,Joan Collins,0,4,20.0,30.0
+JoanCollins_2,Joan Collins,0,5,25.0,35.0
+JoanCollins_2,Joan Collins,0,6,30.0,40.0
+JoanCollins_2,Joan Collins,0,7,35.0,45.0
+JoanCollins_2,Joan Collins,0,8,40.0,50.0
+JoanCollins_2,Joan Collins,0,9,45.0,53.0
+JoanCollins_3,Joan Collins,0,0,0.0,10.0
+JoanCollins_3,Joan Collins,0,1,5.0,15.0
+JoanCollins_3,Joan Collins,0,2,10.0,20.0
+JoanCollins_3,Joan Collins,0,3,15.0,25.0
+JoanCollins_3,Joan Collins,0,4,20.0,30.0
+JoanCollins_3,Joan Collins,0,5,25.0,35.0
+JoanCollins_3,Joan Collins,0,6,30.0,36.0
+BobDole_2,Bob Dole,0,0,0.0,10.0
+BobDole_2,Bob Dole,0,1,5.0,15.0
+BobDole_2,Bob Dole,0,2,10.0,20.0
+BobDole_2,Bob Dole,0,3,15.0,25.0
+BobDole_2,Bob Dole,0,4,20.0,30.0
+BobDole_2,Bob Dole,0,5,25.0,35.0
+BobDole_2,Bob Dole,0,6,30.0,40.0
+BobDole_2,Bob Dole,0,7,35.0,45.0
+BobDole_2,Bob Dole,0,8,40.0,50.0
+BobDole_2,Bob Dole,0,9,45.0,53.0
+BobDole_3,Bob Dole,0,0,0.0,10.0
+BobDole_3,Bob Dole,0,1,5.0,14.0
+BobDole_1,Bob Dole,0,0,0.0,10.0
+BobDole_1,Bob Dole,0,1,5.0,15.0
+BobDole_1,Bob Dole,0,2,10.0,20.0
+BobDole_1,Bob Dole,0,3,15.0,25.0
+BobDole_1,Bob Dole,0,4,20.0,29.0
+PeterLupus_2,Peter Lupus,0,0,0.0,10.0
+PeterLupus_2,Peter Lupus,0,1,5.0,15.0
+PeterLupus_2,Peter Lupus,0,2,10.0,19.0
+GeneHackman_2,Gene Hackman,0,0,0.0,10.0
+GeneHackman_2,Gene Hackman,0,1,5.0,15.0
+GeneHackman_2,Gene Hackman,0,2,10.0,20.0
+GeneHackman_2,Gene Hackman,0,3,15.0,25.0
+GeneHackman_2,Gene Hackman,0,4,20.0,30.0
+GeneHackman_2,Gene Hackman,0,5,25.0,35.0
+GeneHackman_2,Gene Hackman,0,6,30.0,40.0
+GeneHackman_1,Gene Hackman,0,0,0.0,10.0
+GeneHackman_1,Gene Hackman,0,1,5.0,15.0
+GeneHackman_1,Gene Hackman,0,2,10.0,20.0
+GeneHackman_1,Gene Hackman,0,3,15.0,25.0
+GeneHackman_1,Gene Hackman,0,4,20.0,30.0
+GeneHackman_1,Gene Hackman,0,5,25.0,35.0
+GeneHackman_1,Gene Hackman,0,6,30.0,40.0
+GeneHackman_1,Gene Hackman,0,7,35.0,45.0
+GeneHackman_1,Gene Hackman,0,8,40.0,46.0
+GeneHackman_3,Gene Hackman,0,0,0.0,10.0
+GeneHackman_3,Gene Hackman,0,1,5.0,15.0
+GeneHackman_3,Gene Hackman,0,2,10.0,20.0
+GeneHackman_3,Gene Hackman,0,3,15.0,25.0
+GeneHackman_3,Gene Hackman,0,4,20.0,30.0
+GeneHackman_3,Gene Hackman,0,5,25.0,35.0
+GeneHackman_3,Gene Hackman,0,6,30.0,40.0
+GeneHackman_3,Gene Hackman,0,7,35.0,41.0
+RobertDuvall_3,Robert Duvall,0,0,0.0,10.0
+RobertDuvall_3,Robert Duvall,0,1,5.0,15.0
+RobertDuvall_3,Robert Duvall,0,2,10.0,20.0
+RobertDuvall_3,Robert Duvall,0,3,15.0,25.0
+RobertDuvall_3,Robert Duvall,0,4,20.0,28.0
+RobertDuvall_1,Robert Duvall,0,0,0.0,10.0
+RobertDuvall_1,Robert Duvall,0,1,5.0,15.0
+RobertDuvall_1,Robert Duvall,0,2,10.0,20.0
+RobertDuvall_1,Robert Duvall,0,3,15.0,25.0
+RobertDuvall_1,Robert Duvall,0,4,20.0,30.0
+RobertDuvall_1,Robert Duvall,0,5,25.0,35.0
+RobertDuvall_1,Robert Duvall,0,6,30.0,40.0
+RobertDuvall_1,Robert Duvall,0,7,35.0,45.0
+RobertDuvall_1,Robert Duvall,0,8,40.0,50.0
+RobertDuvall_1,Robert Duvall,0,9,45.0,55.0
+RobertDuvall_1,Robert Duvall,0,10,50.0,60.0
+RobertDuvall_1,Robert Duvall,0,11,55.0,65.0
+RobertDuvall_1,Robert Duvall,0,12,60.0,70.0
+RobertDuvall_1,Robert Duvall,0,13,65.0,75.0
+RobertDuvall_1,Robert Duvall,0,14,70.0,80.0
+RobertDuvall_1,Robert Duvall,0,15,75.0,85.0
+RobertDuvall_1,Robert Duvall,0,16,80.0,90.0
+RobertDuvall_2,Robert Duvall,0,0,0.0,10.0
+RobertDuvall_2,Robert Duvall,0,1,5.0,15.0
+RobertDuvall_2,Robert Duvall,0,2,10.0,20.0
+RobertDuvall_2,Robert Duvall,0,3,15.0,25.0
+RobertDuvall_2,Robert Duvall,0,4,20.0,30.0
+RobertDuvall_2,Robert Duvall,0,5,25.0,35.0
+RobertDuvall_2,Robert Duvall,0,6,30.0,40.0
+RobertDuvall_2,Robert Duvall,0,7,35.0,45.0
+RobertDuvall_2,Robert Duvall,0,8,40.0,50.0
+RobertDuvall_2,Robert Duvall,0,9,45.0,55.0
+RobertDuvall_2,Robert Duvall,0,10,50.0,60.0
+RobertDuvall_2,Robert Duvall,0,11,55.0,65.0
+RobertDuvall_2,Robert Duvall,0,12,60.0,70.0
+RobertDuvall_2,Robert Duvall,0,13,65.0,75.0
+RobertDuvall_2,Robert Duvall,0,14,70.0,79.0
+RogerMoore_3,Roger Moore,0,0,0.0,10.0
+RogerMoore_3,Roger Moore,0,1,5.0,15.0
+RogerMoore_3,Roger Moore,0,2,10.0,20.0
+RogerMoore_3,Roger Moore,0,3,15.0,25.0
+RogerMoore_3,Roger Moore,0,4,20.0,30.0
+RogerMoore_3,Roger Moore,0,5,25.0,35.0
+RogerMoore_3,Roger Moore,0,6,30.0,40.0
+RogerMoore_3,Roger Moore,0,7,35.0,45.0
+RogerMoore_3,Roger Moore,0,8,40.0,50.0
+RogerMoore_3,Roger Moore,0,9,45.0,55.0
+RogerMoore_1,Roger Moore,0,0,0.0,10.0
+RogerMoore_1,Roger Moore,0,1,5.0,15.0
+RogerMoore_1,Roger Moore,0,2,10.0,20.0
+RogerMoore_1,Roger Moore,0,3,15.0,25.0
+RogerMoore_1,Roger Moore,0,4,20.0,30.0
+RogerMoore_1,Roger Moore,0,5,25.0,35.0
+RogerMoore_1,Roger Moore,0,6,30.0,39.0
+RogerMoore_2,Roger Moore,0,0,0.0,10.0
+RogerMoore_2,Roger Moore,0,1,5.0,15.0
+RogerMoore_2,Roger Moore,0,2,10.0,20.0
+RogerMoore_2,Roger Moore,0,3,15.0,24.0
+DickVanPatten_3,Dick van Patten,0,0,0.0,10.0
+DickVanPatten_3,Dick van Patten,0,1,5.0,15.0
+DickVanPatten_3,Dick van Patten,0,2,10.0,20.0
+DickVanPatten_3,Dick van Patten,0,3,15.0,25.0
+DickVanPatten_3,Dick van Patten,0,4,20.0,30.0
+DickVanPatten_3,Dick van Patten,0,5,25.0,35.0
+DickVanPatten_3,Dick van Patten,0,6,30.0,40.0
+DickVanPatten_3,Dick van Patten,0,7,35.0,45.0
+DickVanPatten_3,Dick van Patten,0,8,40.0,50.0
+DickVanPatten_3,Dick van Patten,0,9,45.0,55.0
+DickVanPatten_3,Dick van Patten,0,10,50.0,60.0
+DickVanPatten_3,Dick van Patten,0,11,55.0,65.0
+DickVanPatten_3,Dick van Patten,0,12,60.0,70.0
+DickVanPatten_3,Dick van Patten,0,13,65.0,75.0
+DickVanPatten_3,Dick van Patten,0,14,70.0,80.0
+DickVanPatten_3,Dick van Patten,0,15,75.0,85.0
+DickVanPatten_3,Dick van Patten,0,16,80.0,90.0
+DickVanPatten_1,Dick van Patten,0,0,0.0,10.0
+DickVanPatten_1,Dick van Patten,0,1,5.0,15.0
+DickVanPatten_1,Dick van Patten,0,2,10.0,20.0
+DickVanPatten_1,Dick van Patten,0,3,15.0,25.0
+DickVanPatten_1,Dick van Patten,0,4,20.0,30.0
+DickVanPatten_1,Dick van Patten,0,5,25.0,35.0
+DickVanPatten_1,Dick van Patten,0,6,30.0,40.0
+DickVanPatten_1,Dick van Patten,0,7,35.0,45.0
+DickVanPatten_1,Dick van Patten,0,8,40.0,50.0
+DickVanPatten_1,Dick van Patten,0,9,45.0,55.0
+DickVanPatten_1,Dick van Patten,0,10,50.0,60.0
+DickVanPatten_1,Dick van Patten,0,11,55.0,65.0
+DickVanPatten_1,Dick van Patten,0,12,60.0,67.0
+AlanArkin_3,Alan Arkin,0,0,0.0,10.0
+AlanArkin_3,Alan Arkin,0,1,5.0,15.0
+AlanArkin_3,Alan Arkin,0,2,10.0,20.0
+AlanArkin_3,Alan Arkin,0,3,15.0,25.0
+AlanArkin_3,Alan Arkin,0,4,20.0,30.0
+AlanArkin_3,Alan Arkin,0,5,25.0,35.0
+AlanArkin_3,Alan Arkin,0,6,30.0,40.0
+AlanArkin_3,Alan Arkin,0,7,35.0,45.0
+AlanArkin_3,Alan Arkin,0,8,40.0,50.0
+AlanArkin_3,Alan Arkin,0,9,45.0,55.0
+AlanArkin_3,Alan Arkin,0,10,50.0,60.0
+AlanArkin_3,Alan Arkin,0,11,55.0,63.0
+AlanArkin_1,Alan Arkin,0,0,0.0,10.0
+AlanArkin_1,Alan Arkin,0,1,5.0,13.0
+bobbarker_2,Bob Barker,0,0,0.0,10.0
+bobbarker_2,Bob Barker,0,1,5.0,15.0
+bobbarker_2,Bob Barker,0,2,10.0,20.0
+bobbarker_2,Bob Barker,0,3,15.0,25.0
+bobbarker_2,Bob Barker,0,4,20.0,30.0
+bobbarker_2,Bob Barker,0,5,25.0,35.0
+bobbarker_2,Bob Barker,0,6,30.0,39.0
+bobbarker_3,Bob Barker,0,0,0.0,10.0
+bobbarker_3,Bob Barker,0,1,5.0,15.0
+bobbarker_3,Bob Barker,0,2,10.0,20.0
+bobbarker_3,Bob Barker,0,3,15.0,25.0
+bobbarker_3,Bob Barker,0,4,20.0,30.0
+bobbarker_3,Bob Barker,0,5,25.0,35.0
+bobbarker_3,Bob Barker,0,6,30.0,40.0
+bobbarker_3,Bob Barker,0,7,35.0,45.0
+bobbarker_3,Bob Barker,0,8,40.0,48.0
+David Attenboroug_3,David Attenboroug,0,0,0.0,10.0
+David Attenboroug_3,David Attenboroug,0,1,5.0,15.0
+David Attenboroug_3,David Attenboroug,0,2,10.0,20.0
+David Attenboroug_3,David Attenboroug,0,3,15.0,25.0
+David Attenboroug_3,David Attenboroug,0,4,20.0,30.0
+David Attenboroug_3,David Attenboroug,0,5,25.0,35.0
+David Attenboroug_3,David Attenboroug,0,6,30.0,40.0
+David Attenboroug_3,David Attenboroug,0,7,35.0,45.0
+BuddyGuy_2,Buddy Guy,0,0,0.0,10.0
+BuddyGuy_2,Buddy Guy,0,1,5.0,15.0
+BuddyGuy_2,Buddy Guy,0,2,10.0,20.0
+BuddyGuy_2,Buddy Guy,0,3,15.0,25.0
+BuddyGuy_2,Buddy Guy,0,4,20.0,30.0
+BuddyGuy_2,Buddy Guy,0,5,25.0,35.0
+BuddyGuy_2,Buddy Guy,0,6,30.0,40.0
+BuddyGuy_2,Buddy Guy,0,7,35.0,41.0
+BuddyGuy_3,Buddy Guy,0,0,0.0,10.0
+BuddyGuy_3,Buddy Guy,0,1,5.0,15.0
+BuddyGuy_3,Buddy Guy,0,2,10.0,20.0
+BuddyGuy_3,Buddy Guy,0,3,15.0,25.0
+BuddyGuy_3,Buddy Guy,0,4,20.0,30.0
+BuddyGuy_3,Buddy Guy,0,5,25.0,35.0
+BuddyGuy_3,Buddy Guy,0,6,30.0,40.0
+BuddyGuy_3,Buddy Guy,0,7,35.0,45.0
+BuddyGuy_3,Buddy Guy,0,8,40.0,50.0
+BuddyGuy_3,Buddy Guy,0,9,45.0,55.0
+BuddyGuy_3,Buddy Guy,0,10,50.0,60.0
+BuddyGuy_3,Buddy Guy,0,11,55.0,65.0
+BuddyGuy_3,Buddy Guy,0,12,60.0,69.0
+sidney poiter_2,Sidney Poiter,0,0,0.0,10.0
+sidney poiter_2,Sidney Poiter,0,1,5.0,15.0
+sidney poiter_2,Sidney Poiter,0,2,10.0,20.0
+sidney poiter_2,Sidney Poiter,0,3,15.0,25.0
+sidney poiter_2,Sidney Poiter,0,4,20.0,30.0
+sidney poiter_2,Sidney Poiter,0,5,25.0,35.0
+sidney poiter_2,Sidney Poiter,0,6,30.0,40.0
+sidney poiter_2,Sidney Poiter,0,7,35.0,45.0
+sidney poiter_2,Sidney Poiter,0,8,40.0,50.0
+sidney poiter_2,Sidney Poiter,0,9,45.0,55.0
+sidney poiter_2,Sidney Poiter,0,10,50.0,60.0
+sidney poiter_1,Sidney Poiter,0,0,0.0,10.0
+sidney poiter_1,Sidney Poiter,0,1,5.0,15.0
+sidney poiter_1,Sidney Poiter,0,2,10.0,20.0
+sidney poiter_1,Sidney Poiter,0,3,15.0,25.0
+sidney poiter_1,Sidney Poiter,0,4,20.0,30.0
+sidney poiter_1,Sidney Poiter,0,5,25.0,35.0
+sidney poiter_1,Sidney Poiter,0,6,30.0,40.0
+sidney poiter_1,Sidney Poiter,0,7,35.0,45.0
+sidney poiter_1,Sidney Poiter,0,8,40.0,50.0
+sidney poiter_1,Sidney Poiter,0,9,45.0,55.0
+sidney poiter_1,Sidney Poiter,0,10,50.0,60.0
+sidney poiter_1,Sidney Poiter,0,11,55.0,65.0
+sidney poiter_1,Sidney Poiter,0,12,60.0,70.0
+sidney poiter_1,Sidney Poiter,0,13,65.0,71.0
+sidney poiter_3,Sidney Poiter,0,0,0.0,10.0
+sidney poiter_3,Sidney Poiter,0,1,5.0,15.0
+sidney poiter_3,Sidney Poiter,0,2,10.0,20.0
+sidney poiter_3,Sidney Poiter,0,3,15.0,25.0
+sidney poiter_3,Sidney Poiter,0,4,20.0,30.0
+sidney poiter_3,Sidney Poiter,0,5,25.0,35.0
+sidney poiter_3,Sidney Poiter,0,6,30.0,40.0
+sidney poiter_3,Sidney Poiter,0,7,35.0,45.0
+sidney poiter_3,Sidney Poiter,0,8,40.0,50.0
+sidney poiter_3,Sidney Poiter,0,9,45.0,55.0
+sidney poiter_3,Sidney Poiter,0,10,50.0,60.0
+sidney poiter_3,Sidney Poiter,0,11,55.0,65.0
+sidney poiter_3,Sidney Poiter,0,12,60.0,70.0
+sidney poiter_3,Sidney Poiter,0,13,65.0,75.0
+sidney poiter_3,Sidney Poiter,0,14,70.0,80.0
+sidney poiter_3,Sidney Poiter,0,15,75.0,85.0
+sidney poiter_3,Sidney Poiter,0,16,80.0,90.0
+KarlLagerfeld_2,Karl Lagerfeld,0,0,0.0,10.0
+KarlLagerfeld_2,Karl Lagerfeld,0,1,5.0,15.0
+KarlLagerfeld_2,Karl Lagerfeld,0,2,10.0,20.0
+KarlLagerfeld_2,Karl Lagerfeld,0,3,15.0,25.0
+KarlLagerfeld_2,Karl Lagerfeld,0,4,20.0,30.0
+KarlLagerfeld_2,Karl Lagerfeld,0,5,25.0,35.0
+KarlLagerfeld_2,Karl Lagerfeld,0,6,30.0,40.0
+KarlLagerfeld_2,Karl Lagerfeld,0,7,35.0,45.0
+KarlLagerfeld_2,Karl Lagerfeld,0,8,40.0,50.0
+KarlLagerfeld_2,Karl Lagerfeld,0,9,45.0,55.0
+KarlLagerfeld_2,Karl Lagerfeld,0,10,50.0,60.0
+KarlLagerfeld_2,Karl Lagerfeld,0,11,55.0,65.0
+KarlLagerfeld_2,Karl Lagerfeld,0,12,60.0,70.0
+KarlLagerfeld_2,Karl Lagerfeld,0,13,65.0,75.0
+KarlLagerfeld_2,Karl Lagerfeld,0,14,70.0,80.0
+KarlLagerfeld_2,Karl Lagerfeld,0,15,75.0,85.0
+KarlLagerfeld_3,Karl Lagerfeld,0,0,0.0,10.0
+KarlLagerfeld_3,Karl Lagerfeld,0,1,5.0,15.0
+KarlLagerfeld_3,Karl Lagerfeld,0,2,10.0,20.0
+KarlLagerfeld_3,Karl Lagerfeld,0,3,15.0,25.0
+KarlLagerfeld_3,Karl Lagerfeld,0,4,20.0,30.0
+KarlLagerfeld_3,Karl Lagerfeld,0,5,25.0,35.0
+KarlLagerfeld_3,Karl Lagerfeld,0,6,30.0,40.0
+KarlLagerfeld_3,Karl Lagerfeld,0,7,35.0,45.0
+KarlLagerfeld_3,Karl Lagerfeld,0,8,40.0,50.0
+NanaMouskouri_1,Nana Mouskouri,0,0,0.0,10.0
+NanaMouskouri_1,Nana Mouskouri,0,1,5.0,15.0
+NanaMouskouri_1,Nana Mouskouri,0,2,10.0,20.0
+NanaMouskouri_1,Nana Mouskouri,0,3,15.0,25.0
+NanaMouskouri_1,Nana Mouskouri,0,4,20.0,30.0
+NanaMouskouri_1,Nana Mouskouri,0,5,25.0,35.0
+NanaMouskouri_1,Nana Mouskouri,0,6,30.0,40.0
+NanaMouskouri_1,Nana Mouskouri,0,7,35.0,45.0
+NanaMouskouri_1,Nana Mouskouri,0,8,40.0,48.0
+NanaMouskouri_3,Nana Mouskouri,0,0,0.0,10.0
+NanaMouskouri_3,Nana Mouskouri,0,1,5.0,15.0
+NanaMouskouri_3,Nana Mouskouri,0,2,10.0,20.0
+NanaMouskouri_3,Nana Mouskouri,0,3,15.0,25.0
+NanaMouskouri_3,Nana Mouskouri,0,4,20.0,30.0
+NanaMouskouri_3,Nana Mouskouri,0,5,25.0,35.0
+NanaMouskouri_3,Nana Mouskouri,0,6,30.0,40.0
+NanaMouskouri_3,Nana Mouskouri,0,7,35.0,45.0
+NanaMouskouri_3,Nana Mouskouri,0,8,40.0,50.0
+NanaMouskouri_3,Nana Mouskouri,0,9,45.0,55.0
+NanaMouskouri_3,Nana Mouskouri,0,10,50.0,60.0
+NanaMouskouri_3,Nana Mouskouri,0,11,55.0,65.0
+NanaMouskouri_3,Nana Mouskouri,0,12,60.0,70.0
+NanaMouskouri_3,Nana Mouskouri,0,13,65.0,75.0
+NanaMouskouri_3,Nana Mouskouri,0,14,70.0,77.0
+Betty White_2,Betty White,0,0,0.0,10.0
+Betty White_2,Betty White,0,1,5.0,15.0
+Betty White_2,Betty White,0,2,10.0,20.0
+Betty White_2,Betty White,0,3,15.0,25.0
+Betty White_2,Betty White,0,4,20.0,27.0
+Betty White_1,Betty White,0,0,0.0,10.0
+Betty White_1,Betty White,0,1,5.0,15.0
+Betty White_1,Betty White,0,2,10.0,20.0
+Betty White_1,Betty White,0,3,15.0,25.0
+Betty White_1,Betty White,0,4,20.0,30.0
+Betty White_1,Betty White,0,5,25.0,35.0
+Betty White_1,Betty White,0,6,30.0,39.0
+Betty White_3,Betty White,0,0,0.0,10.0
+Betty White_3,Betty White,0,1,5.0,15.0
+Betty White_3,Betty White,0,2,10.0,20.0
+Betty White_3,Betty White,0,3,15.0,25.0
+Betty White_3,Betty White,0,4,20.0,30.0
+Betty White_3,Betty White,0,5,25.0,35.0
+Betty White_3,Betty White,0,6,30.0,40.0
+Betty White_3,Betty White,0,7,35.0,45.0
+Betty White_3,Betty White,0,8,40.0,50.0
+Betty White_3,Betty White,0,9,45.0,55.0
+Betty White_3,Betty White,0,10,50.0,60.0
+Betty White_3,Betty White,0,11,55.0,65.0
+Betty White_3,Betty White,0,12,60.0,70.0
+Betty White_3,Betty White,0,13,65.0,75.0
+Betty White_3,Betty White,0,14,70.0,77.0
+WalterMondale_3,Walter Mondale,0,0,0.0,10.0
+WalterMondale_3,Walter Mondale,0,1,5.0,15.0
+WalterMondale_3,Walter Mondale,0,2,10.0,20.0
+WalterMondale_3,Walter Mondale,0,3,15.0,25.0
+WalterMondale_3,Walter Mondale,0,4,20.0,30.0
+WalterMondale_3,Walter Mondale,0,5,25.0,35.0
+WalterMondale_3,Walter Mondale,0,6,30.0,40.0
+WalterMondale_3,Walter Mondale,0,7,35.0,45.0
+WalterMondale_3,Walter Mondale,0,8,40.0,48.0
+RosalynnCarter_1,Rosalynn Carter,0,0,0.0,10.0
+RosalynnCarter_1,Rosalynn Carter,0,1,5.0,15.0
+RosalynnCarter_1,Rosalynn Carter,0,2,10.0,20.0
+RosalynnCarter_1,Rosalynn Carter,0,3,15.0,25.0
+RosalynnCarter_1,Rosalynn Carter,0,4,20.0,30.0
+RosalynnCarter_1,Rosalynn Carter,0,5,25.0,31.0
+RosalynnCarter_3,Rosalynn Carter,0,0,0.0,9.0
+RosalynnCarter_2,Rosalynn Carter,0,0,0.0,10.0
+RosalynnCarter_2,Rosalynn Carter,0,1,5.0,15.0
+RosalynnCarter_2,Rosalynn Carter,0,2,10.0,20.0
+RosalynnCarter_2,Rosalynn Carter,0,3,15.0,25.0
+RosalynnCarter_2,Rosalynn Carter,0,4,20.0,30.0
+RosalynnCarter_2,Rosalynn Carter,0,5,25.0,35.0
+RosalynnCarter_2,Rosalynn Carter,0,6,30.0,40.0
+RosalynnCarter_2,Rosalynn Carter,0,7,35.0,45.0
+RosalynnCarter_2,Rosalynn Carter,0,8,40.0,50.0
+RosalynnCarter_2,Rosalynn Carter,0,9,45.0,55.0
+RosalynnCarter_2,Rosalynn Carter,0,10,50.0,60.0
+RosalynnCarter_2,Rosalynn Carter,0,11,55.0,65.0
+RosalynnCarter_2,Rosalynn Carter,0,12,60.0,66.0
+BobNewhart_2,Bob Newhart,0,0,0.0,10.0
+BobNewhart_2,Bob Newhart,0,1,5.0,15.0
+BobNewhart_2,Bob Newhart,0,2,10.0,20.0
+BobNewhart_2,Bob Newhart,0,3,15.0,25.0
+BobNewhart_2,Bob Newhart,0,4,20.0,30.0
+BobNewhart_2,Bob Newhart,0,5,25.0,35.0
+BobNewhart_2,Bob Newhart,0,6,30.0,40.0
+BobNewhart_2,Bob Newhart,0,7,35.0,45.0
+BobNewhart_2,Bob Newhart,0,8,40.0,50.0
+BobNewhart_2,Bob Newhart,0,9,45.0,55.0
+BobNewhart_2,Bob Newhart,0,10,50.0,60.0
+BobNewhart_2,Bob Newhart,0,11,55.0,65.0
+BobNewhart_2,Bob Newhart,0,12,60.0,69.0
+BobNewhart_3,Bob Newhart,0,0,0.0,10.0
+BobNewhart_3,Bob Newhart,0,1,5.0,15.0
+BobNewhart_3,Bob Newhart,0,2,10.0,20.0
+BobNewhart_3,Bob Newhart,0,3,15.0,25.0
+BobNewhart_3,Bob Newhart,0,4,20.0,30.0
+BobNewhart_3,Bob Newhart,0,5,25.0,35.0
+BobNewhart_3,Bob Newhart,0,6,30.0,40.0
+BobNewhart_3,Bob Newhart,0,7,35.0,45.0
+BobNewhart_3,Bob Newhart,0,8,40.0,50.0
+BobNewhart_3,Bob Newhart,0,9,45.0,55.0
+BobNewhart_3,Bob Newhart,0,10,50.0,60.0
+BobNewhart_3,Bob Newhart,0,11,55.0,65.0
+BobNewhart_3,Bob Newhart,0,12,60.0,70.0
+BobNewhart_3,Bob Newhart,0,13,65.0,75.0
+BobNewhart_3,Bob Newhart,0,14,70.0,80.0
+BobNewhart_3,Bob Newhart,0,15,75.0,85.0
+BobNewhart_3,Bob Newhart,0,16,80.0,90.0
+JimmyCalderwood_5,Jimmy Calderwood,1,0,0.0,10.0
+JimmyCalderwood_5,Jimmy Calderwood,1,1,5.0,14.0145625
+vivnicholson_5,Viv Nicholson,1,0,0.0,10.0
+vivnicholson_5,Viv Nicholson,1,1,5.0,15.0
+vivnicholson_5,Viv Nicholson,1,2,10.0,20.0
+vivnicholson_5,Viv Nicholson,1,3,15.0,25.0
+vivnicholson_5,Viv Nicholson,1,4,20.0,30.0
+vivnicholson_5,Viv Nicholson,1,5,25.0,35.0
+vivnicholson_5,Viv Nicholson,1,6,30.0,40.0
+vivnicholson_5,Viv Nicholson,1,7,35.0,45.0
+vivnicholson_5,Viv Nicholson,1,8,40.0,50.0
+vivnicholson_5,Viv Nicholson,1,9,45.0,55.0
+vivnicholson_5,Viv Nicholson,1,10,50.0,60.0
+vivnicholson_5,Viv Nicholson,1,11,55.0,65.0
+vivnicholson_5,Viv Nicholson,1,12,60.0,70.0
+vivnicholson_5,Viv Nicholson,1,13,65.0,75.0
+vivnicholson_5,Viv Nicholson,1,14,70.0,80.0
+vivnicholson_5,Viv Nicholson,1,15,75.0,85.0
+vivnicholson_5,Viv Nicholson,1,16,80.0,90.0
+IanHolm_2,Ian Holm,1,0,0.0,10.0
+IanHolm_2,Ian Holm,1,1,5.0,15.0
+IanHolm_2,Ian Holm,1,2,10.0,20.0
+IanHolm_2,Ian Holm,1,3,15.0,25.0
+IanHolm_2,Ian Holm,1,4,20.0,30.0
+IanHolm_2,Ian Holm,1,5,25.0,35.0
+IanHolm_2,Ian Holm,1,6,30.0,40.0
+IanHolm_2,Ian Holm,1,7,35.0,45.0
+IanHolm_2,Ian Holm,1,8,40.0,50.0
+IanHolm_2,Ian Holm,1,9,45.0,55.0
+IanHolm_2,Ian Holm,1,10,50.0,60.0
+IanHolm_2,Ian Holm,1,11,55.0,65.0
+IanHolm_2,Ian Holm,1,12,60.0,70.0
+IanHolm_2,Ian Holm,1,13,65.0,75.0
+IanHolm_2,Ian Holm,1,14,70.0,80.0
+IanHolm_2,Ian Holm,1,15,75.0,85.0
+IanHolm_2,Ian Holm,1,16,80.0,90.0
+CharmianCarr_15,Charmian Carr,1,0,0.0,10.0
+CharmianCarr_15,Charmian Carr,1,1,5.0,15.0
+CharmianCarr_15,Charmian Carr,1,2,10.0,20.0
+CharmianCarr_15,Charmian Carr,1,3,15.0,25.0
+CharmianCarr_15,Charmian Carr,1,4,20.0,30.0
+CharmianCarr_15,Charmian Carr,1,5,25.0,35.0
+CharmianCarr_15,Charmian Carr,1,6,30.0,40.0
+CharmianCarr_15,Charmian Carr,1,7,35.0,45.0
+CharmianCarr_15,Charmian Carr,1,8,40.0,50.0
+CharmianCarr_15,Charmian Carr,1,9,45.0,55.0
+CharmianCarr_15,Charmian Carr,1,10,50.0,60.0
+CharmianCarr_15,Charmian Carr,1,11,55.0,65.0
+CharmianCarr_15,Charmian Carr,1,12,60.0,70.0
+CharmianCarr_15,Charmian Carr,1,13,65.0,75.0
+CharmianCarr_15,Charmian Carr,1,14,70.0,80.0
+CharmianCarr_15,Charmian Carr,1,15,75.0,85.0
+CharmianCarr_15,Charmian Carr,1,16,80.0,90.0
+CharmianCarr_15,Charmian Carr,1,17,85.0,95.0
+CharmianCarr_15,Charmian Carr,1,18,90.0,100.0
+CharmianCarr_15,Charmian Carr,1,19,95.0,105.0
+CharmianCarr_15,Charmian Carr,1,20,100.0,110.0
+CharmianCarr_15,Charmian Carr,1,21,105.0,110.0013125
+CharmianCarr_5,Charmian Carr,1,0,0.0,10.0
+CharmianCarr_5,Charmian Carr,1,1,5.0,15.0
+CharmianCarr_5,Charmian Carr,1,2,10.0,20.0
+CharmianCarr_5,Charmian Carr,1,3,15.0,25.0
+CharmianCarr_5,Charmian Carr,1,4,20.0,30.0
+CharmianCarr_5,Charmian Carr,1,5,25.0,35.0
+CharmianCarr_5,Charmian Carr,1,6,30.0,40.0
+CharmianCarr_5,Charmian Carr,1,7,35.0,45.0
+CharmianCarr_5,Charmian Carr,1,8,40.0,46.0029375
+annettemichelson_15,Annette Michelson,1,0,0.0,10.0
+annettemichelson_15,Annette Michelson,1,1,5.0,15.0
+annettemichelson_15,Annette Michelson,1,2,10.0,20.0
+annettemichelson_15,Annette Michelson,1,3,15.0,25.0
+annettemichelson_15,Annette Michelson,1,4,20.0,30.0
+annettemichelson_15,Annette Michelson,1,5,25.0,35.0
+annettemichelson_15,Annette Michelson,1,6,30.0,40.0
+annettemichelson_15,Annette Michelson,1,7,35.0,45.0
+annettemichelson_15,Annette Michelson,1,8,40.0,50.0
+annettemichelson_15,Annette Michelson,1,9,45.0,55.0
+annettemichelson_15,Annette Michelson,1,10,50.0,60.0
+annettemichelson_15,Annette Michelson,1,11,55.0,65.0
+annettemichelson_15,Annette Michelson,1,12,60.0,70.0
+annettemichelson_15,Annette Michelson,1,13,65.0,75.0
+annettemichelson_15,Annette Michelson,1,14,70.0,80.0
+annettemichelson_15,Annette Michelson,1,15,75.0,85.0
+annettemichelson_15,Annette Michelson,1,16,80.0,90.0
+BillBuckner_5,Bill Buckner,1,0,0.0,10.0
+BillBuckner_5,Bill Buckner,1,1,5.0,15.0
+BillBuckner_5,Bill Buckner,1,2,10.0,20.0
+BillBuckner_5,Bill Buckner,1,3,15.0,25.0
+BillBuckner_5,Bill Buckner,1,4,20.0,29.0178125
+BillBuckner_10,Bill Buckner,1,0,0.0,10.0
+BillBuckner_10,Bill Buckner,1,1,5.0,15.0
+BillBuckner_10,Bill Buckner,1,2,10.0,20.0
+BillBuckner_10,Bill Buckner,1,3,15.0,25.0
+BillBuckner_10,Bill Buckner,1,4,20.0,30.0
+BillBuckner_10,Bill Buckner,1,5,25.0,35.0
+BillBuckner_10,Bill Buckner,1,6,30.0,38.0013125
+BillBuckner_15,Bill Buckner,1,0,0.0,10.0
+BillBuckner_15,Bill Buckner,1,1,5.0,15.0
+BillBuckner_15,Bill Buckner,1,2,10.0,20.0
+BillBuckner_15,Bill Buckner,1,3,15.0,25.0
+BillBuckner_15,Bill Buckner,1,4,20.0,30.0
+BillBuckner_15,Bill Buckner,1,5,25.0,35.0
+BillBuckner_15,Bill Buckner,1,6,30.0,40.0
+BillBuckner_15,Bill Buckner,1,7,35.0,41.0065
+bbking_10,B B King,1,0,0.0,10.0
+bbking_10,B B King,1,1,5.0,15.0
+bbking_10,B B King,1,2,10.0,20.0
+bbking_10,B B King,1,3,15.0,25.0
+bbking_10,B B King,1,4,20.0,30.0
+bbking_10,B B King,1,5,25.0,35.0
+bbking_10,B B King,1,6,30.0,40.0
+bbking_10,B B King,1,7,35.0,45.0
+bbking_10,B B King,1,8,40.0,50.0
+bbking_10,B B King,1,9,45.0,55.0
+bbking_10,B B King,1,10,50.0,60.0
+bbking_10,B B King,1,11,55.0,65.0
+bbking_10,B B King,1,12,60.0,70.0
+bbking_10,B B King,1,13,65.0,75.0
+bbking_10,B B King,1,14,70.0,80.0
+bbking_10,B B King,1,15,75.0,85.0
+bbking_10,B B King,1,16,80.0,90.0
+bbking_15,B B King,1,0,0.0,10.0
+bbking_15,B B King,1,1,5.0,15.0
+bbking_15,B B King,1,2,10.0,20.0
+bbking_15,B B King,1,3,15.0,25.0
+bbking_15,B B King,1,4,20.0,30.0
+bbking_15,B B King,1,5,25.0,35.0
+bbking_15,B B King,1,6,30.0,40.0
+bbking_15,B B King,1,7,35.0,45.0
+bbking_15,B B King,1,8,40.0,50.0
+bbking_15,B B King,1,9,45.0,55.0
+bbking_15,B B King,1,10,50.0,60.0
+bbking_15,B B King,1,11,55.0,65.0
+bbking_15,B B King,1,12,60.0,70.0
+bbking_15,B B King,1,13,65.0,75.0
+bbking_15,B B King,1,14,70.0,78.0
+bbking_0,B B King,1,0,0.0,9.0
+JonathanMiller_5,Jonathan Miller,1,0,0.0,10.0
+JonathanMiller_5,Jonathan Miller,1,1,5.0,15.0
+JonathanMiller_5,Jonathan Miller,1,2,10.0,20.0
+JonathanMiller_5,Jonathan Miller,1,3,15.0,25.0
+JonathanMiller_5,Jonathan Miller,1,4,20.0,30.0
+JonathanMiller_5,Jonathan Miller,1,5,25.0,35.0
+JonathanMiller_5,Jonathan Miller,1,6,30.0,40.0
+JonathanMiller_5,Jonathan Miller,1,7,35.0,45.0
+JonathanMiller_5,Jonathan Miller,1,8,40.0,50.0
+JonathanMiller_5,Jonathan Miller,1,9,45.0,55.0
+JonathanMiller_5,Jonathan Miller,1,10,50.0,60.0
+JonathanMiller_5,Jonathan Miller,1,11,55.0,65.0
+JonathanMiller_5,Jonathan Miller,1,12,60.0,70.0
+JonathanMiller_5,Jonathan Miller,1,13,65.0,75.0
+JonathanMiller_5,Jonathan Miller,1,14,70.0,80.0
+JonathanMiller_5,Jonathan Miller,1,15,75.0,85.0
+JonathanMiller_5,Jonathan Miller,1,16,80.0,90.0
+JonathanMiller_5,Jonathan Miller,1,17,85.0,90.0005625
+ErnieSigley_15,Ernie Sigley,1,0,0.0,10.0
+ErnieSigley_15,Ernie Sigley,1,1,5.0,15.0
+ErnieSigley_15,Ernie Sigley,1,2,10.0,20.0
+ErnieSigley_15,Ernie Sigley,1,3,15.0,25.0
+ErnieSigley_15,Ernie Sigley,1,4,20.0,30.0
+ErnieSigley_15,Ernie Sigley,1,5,25.0,35.0
+ErnieSigley_15,Ernie Sigley,1,6,30.0,40.0
+ErnieSigley_15,Ernie Sigley,1,7,35.0,45.0
+ErnieSigley_15,Ernie Sigley,1,8,40.0,49.010375
+JoeConley_0,Joe Conley,1,0,0.0,10.0
+JoeConley_0,Joe Conley,1,1,5.0,15.0
+JoeConley_0,Joe Conley,1,2,10.0,20.0
+JoeConley_0,Joe Conley,1,3,15.0,25.0
+JoeConley_0,Joe Conley,1,4,20.0,30.0
+JoeConley_0,Joe Conley,1,5,25.0,35.0
+JoeConley_0,Joe Conley,1,6,30.0,40.0
+JoeConley_0,Joe Conley,1,7,35.0,45.0
+JoeConley_0,Joe Conley,1,8,40.0,50.0
+JoeConley_0,Joe Conley,1,9,45.0,55.0
+JoeConley_0,Joe Conley,1,10,50.0,60.0
+JoeConley_0,Joe Conley,1,11,55.0,65.0
+JoeConley_0,Joe Conley,1,12,60.0,70.0
+JoeConley_0,Joe Conley,1,13,65.0,75.0
+JoeConley_0,Joe Conley,1,14,70.0,80.0
+JoeConley_0,Joe Conley,1,15,75.0,80.002125
+LeroneBennettJr_10,Lerone Bennett Jr,1,0,0.0,10.0
+LeroneBennettJr_10,Lerone Bennett Jr,1,1,5.0,15.0
+LeroneBennettJr_10,Lerone Bennett Jr,1,2,10.0,20.0
+LeroneBennettJr_10,Lerone Bennett Jr,1,3,15.0,25.0
+LeroneBennettJr_10,Lerone Bennett Jr,1,4,20.0,30.0
+LeroneBennettJr_10,Lerone Bennett Jr,1,5,25.0,35.0
+LeroneBennettJr_10,Lerone Bennett Jr,1,6,30.0,40.0
+LeroneBennettJr_10,Lerone Bennett Jr,1,7,35.0,45.0
+LeroneBennettJr_10,Lerone Bennett Jr,1,8,40.0,50.0
+LeroneBennettJr_10,Lerone Bennett Jr,1,9,45.0,55.0
+LeroneBennettJr_10,Lerone Bennett Jr,1,10,50.0,60.0
+LeroneBennettJr_10,Lerone Bennett Jr,1,11,55.0,65.0
+LeroneBennettJr_10,Lerone Bennett Jr,1,12,60.0,70.0
+LeroneBennettJr_10,Lerone Bennett Jr,1,13,65.0,75.0
+LeroneBennettJr_10,Lerone Bennett Jr,1,14,70.0,80.0
+LeroneBennettJr_10,Lerone Bennett Jr,1,15,75.0,85.0
+LeroneBennettJr_10,Lerone Bennett Jr,1,16,80.0,90.0
+LeroneBennettJr_10,Lerone Bennett Jr,1,17,85.0,92.0099375
+JimmyFratianno_0,Jimmy Fratianno,1,0,0.0,10.0
+JimmyFratianno_0,Jimmy Fratianno,1,1,5.0,15.0
+JimmyFratianno_0,Jimmy Fratianno,1,2,10.0,20.0
+JimmyFratianno_0,Jimmy Fratianno,1,3,15.0,25.0
+JimmyFratianno_0,Jimmy Fratianno,1,4,20.0,30.0
+JimmyFratianno_0,Jimmy Fratianno,1,5,25.0,35.0
+JimmyFratianno_0,Jimmy Fratianno,1,6,30.0,40.0
+JimmyFratianno_0,Jimmy Fratianno,1,7,35.0,45.0
+JimmyFratianno_0,Jimmy Fratianno,1,8,40.0,50.0
+JimmyFratianno_0,Jimmy Fratianno,1,9,45.0,55.0
+JimmyFratianno_0,Jimmy Fratianno,1,10,50.0,60.0
+JimmyFratianno_0,Jimmy Fratianno,1,11,55.0,65.0
+JimmyFratianno_0,Jimmy Fratianno,1,12,60.0,70.0
+JimmyFratianno_0,Jimmy Fratianno,1,13,65.0,75.0
+JimmyFratianno_0,Jimmy Fratianno,1,14,70.0,80.0
+JimmyFratianno_0,Jimmy Fratianno,1,15,75.0,85.0
+JimmyFratianno_0,Jimmy Fratianno,1,16,80.0,90.0
+JimmyFratianno_0,Jimmy Fratianno,1,17,85.0,95.0
+JimmyFratianno_0,Jimmy Fratianno,1,18,90.0,100.0
+JimmyFratianno_0,Jimmy Fratianno,1,19,95.0,100.0176875
+CaseyKasem_5,Casey Kasem,1,0,0.0,10.0
+CaseyKasem_5,Casey Kasem,1,1,5.0,11.005375
+CaseyKasem_15,Casey Kasem,1,0,0.0,10.0
+CaseyKasem_15,Casey Kasem,1,1,5.0,15.0
+CaseyKasem_15,Casey Kasem,1,2,10.0,20.0
+CaseyKasem_15,Casey Kasem,1,3,15.0,25.0
+CaseyKasem_15,Casey Kasem,1,4,20.0,30.0
+CaseyKasem_15,Casey Kasem,1,5,25.0,35.0
+CaseyKasem_15,Casey Kasem,1,6,30.0,40.0
+CaseyKasem_15,Casey Kasem,1,7,35.0,45.0
+CaseyKasem_15,Casey Kasem,1,8,40.0,50.0
+CaseyKasem_15,Casey Kasem,1,9,45.0,50.0093125
+EstelleGetty_15,Estelle Getty,1,0,0.0,9.0204375
+BillWyman_1,Bill Wyman,0,0,0.0,10.0
+BillWyman_1,Bill Wyman,0,1,5.0,15.0
+BillWyman_1,Bill Wyman,0,2,10.0,20.0
+BillWyman_1,Bill Wyman,0,3,15.0,25.0
+BillWyman_1,Bill Wyman,0,4,20.0,26.0
+BillWyman_3,Bill Wyman,0,0,0.0,10.0
+BillWyman_3,Bill Wyman,0,1,5.0,15.0
+BillWyman_3,Bill Wyman,0,2,10.0,20.0
+BillWyman_3,Bill Wyman,0,3,15.0,25.0
+BillWyman_3,Bill Wyman,0,4,20.0,30.0
+BillWyman_3,Bill Wyman,0,5,25.0,35.0
+BillWyman_3,Bill Wyman,0,6,30.0,40.0
+BillWyman_3,Bill Wyman,0,7,35.0,45.0
+BillWyman_3,Bill Wyman,0,8,40.0,50.0
+BillWyman_3,Bill Wyman,0,9,45.0,54.0
+BillWyman_2,Bill Wyman,0,0,0.0,10.0
+BillWyman_2,Bill Wyman,0,1,5.0,15.0
+BillWyman_2,Bill Wyman,0,2,10.0,20.0
+BillWyman_2,Bill Wyman,0,3,15.0,23.0
+Stan Lee_3,Stan Lee,0,0,0.0,10.0
+Stan Lee_3,Stan Lee,0,1,5.0,15.0
+Stan Lee_3,Stan Lee,0,2,10.0,20.0
+Stan Lee_3,Stan Lee,0,3,15.0,25.0
+Stan Lee_3,Stan Lee,0,4,20.0,30.0
+Stan Lee_3,Stan Lee,0,5,25.0,35.0
+Stan Lee_3,Stan Lee,0,6,30.0,40.0
+Stan Lee_3,Stan Lee,0,7,35.0,45.0
+Stan Lee_3,Stan Lee,0,8,40.0,50.0
+Stan Lee_3,Stan Lee,0,9,45.0,55.0
+Stan Lee_3,Stan Lee,0,10,50.0,60.0
+Stan Lee_3,Stan Lee,0,11,55.0,65.0
+Stan Lee_3,Stan Lee,0,12,60.0,70.0
+Stan Lee_3,Stan Lee,0,13,65.0,75.0
+Stan Lee_3,Stan Lee,0,14,70.0,80.0
+Stan Lee_3,Stan Lee,0,15,75.0,85.0
+Stan Lee_3,Stan Lee,0,16,80.0,90.0
+Stan Lee_2,Stan Lee,0,0,0.0,10.0
+Stan Lee_2,Stan Lee,0,1,5.0,15.0
+Stan Lee_2,Stan Lee,0,2,10.0,20.0
+Stan Lee_2,Stan Lee,0,3,15.0,25.0
+Stan Lee_2,Stan Lee,0,4,20.0,30.0
+Stan Lee_2,Stan Lee,0,5,25.0,35.0
+Stan Lee_2,Stan Lee,0,6,30.0,40.0
+Stan Lee_2,Stan Lee,0,7,35.0,45.0
+Stan Lee_2,Stan Lee,0,8,40.0,50.0
+Stan Lee_2,Stan Lee,0,9,45.0,55.0
+Stan Lee_2,Stan Lee,0,10,50.0,60.0
+Stan Lee_2,Stan Lee,0,11,55.0,65.0
+Stan Lee_2,Stan Lee,0,12,60.0,70.0
+Stan Lee_2,Stan Lee,0,13,65.0,75.0
+Stan Lee_2,Stan Lee,0,14,70.0,80.0
+Stan Lee_2,Stan Lee,0,15,75.0,85.0
+Stan Lee_2,Stan Lee,0,16,80.0,86.0
+Stan Lee_1,Stan Lee,0,0,0.0,10.0
+Stan Lee_1,Stan Lee,0,1,5.0,15.0
+Stan Lee_1,Stan Lee,0,2,10.0,20.0
+Stan Lee_1,Stan Lee,0,3,15.0,25.0
+Stan Lee_1,Stan Lee,0,4,20.0,30.0
+Stan Lee_1,Stan Lee,0,5,25.0,35.0
+Stan Lee_1,Stan Lee,0,6,30.0,40.0
+Stan Lee_1,Stan Lee,0,7,35.0,45.0
+Stan Lee_1,Stan Lee,0,8,40.0,50.0
+Stan Lee_1,Stan Lee,0,9,45.0,55.0
+Stan Lee_1,Stan Lee,0,10,50.0,60.0
+Stan Lee_1,Stan Lee,0,11,55.0,65.0
+Stan Lee_1,Stan Lee,0,12,60.0,70.0
+Stan Lee_1,Stan Lee,0,13,65.0,75.0
+Stan Lee_1,Stan Lee,0,14,70.0,80.0
+Stan Lee_1,Stan Lee,0,15,75.0,85.0
+Stan Lee_1,Stan Lee,0,16,80.0,90.0
+Prince Philip_2,Prince Philip,0,0,0.0,10.0
+Prince Philip_2,Prince Philip,0,1,5.0,15.0
+Prince Philip_2,Prince Philip,0,2,10.0,20.0
+Prince Philip_2,Prince Philip,0,3,15.0,25.0
+Prince Philip_2,Prince Philip,0,4,20.0,30.0
+Prince Philip_2,Prince Philip,0,5,25.0,35.0
+Prince Philip_2,Prince Philip,0,6,30.0,40.0
+Prince Philip_2,Prince Philip,0,7,35.0,45.0
+Prince Philip_2,Prince Philip,0,8,40.0,50.0
+Prince Philip_2,Prince Philip,0,9,45.0,55.0
+Prince Philip_2,Prince Philip,0,10,50.0,60.0
+Prince Philip_2,Prince Philip,0,11,55.0,65.0
+Prince Philip_2,Prince Philip,0,12,60.0,70.0
+Prince Philip_3,Prince Philip,0,0,0.0,10.0
+Prince Philip_3,Prince Philip,0,1,5.0,15.0
+Prince Philip_3,Prince Philip,0,2,10.0,20.0
+Prince Philip_3,Prince Philip,0,3,15.0,25.0
+Prince Philip_3,Prince Philip,0,4,20.0,30.0
+Prince Philip_3,Prince Philip,0,5,25.0,35.0
+Prince Philip_3,Prince Philip,0,6,30.0,40.0
+Prince Philip_3,Prince Philip,0,7,35.0,45.0
+Prince Philip_3,Prince Philip,0,8,40.0,50.0
+Prince Philip_3,Prince Philip,0,9,45.0,55.0
+Prince Philip_3,Prince Philip,0,10,50.0,60.0
+Prince Philip_3,Prince Philip,0,11,55.0,65.0
+Prince Philip_3,Prince Philip,0,12,60.0,70.0
+Prince Philip_3,Prince Philip,0,13,65.0,75.0
+Prince Philip_3,Prince Philip,0,14,70.0,80.0
+Prince Philip_3,Prince Philip,0,15,75.0,85.0
+Prince Philip_3,Prince Philip,0,16,80.0,90.0
+Prince Philip_1,Prince Philip,0,0,0.0,10.0
+Prince Philip_1,Prince Philip,0,1,5.0,15.0
+Prince Philip_1,Prince Philip,0,2,10.0,20.0
+Prince Philip_1,Prince Philip,0,3,15.0,25.0
+Prince Philip_1,Prince Philip,0,4,20.0,30.0
+Prince Philip_1,Prince Philip,0,5,25.0,35.0
+Prince Philip_1,Prince Philip,0,6,30.0,40.0
+Prince Philip_1,Prince Philip,0,7,35.0,42.0
+GeorgeHWBush_3,George H W Bush,0,0,0.0,10.0
+GeorgeHWBush_3,George H W Bush,0,1,5.0,15.0
+GeorgeHWBush_3,George H W Bush,0,2,10.0,20.0
+GeorgeHWBush_3,George H W Bush,0,3,15.0,25.0
+GeorgeHWBush_3,George H W Bush,0,4,20.0,30.0
+GeorgeHWBush_3,George H W Bush,0,5,25.0,35.0
+GeorgeHWBush_3,George H W Bush,0,6,30.0,40.0
+GeorgeHWBush_3,George H W Bush,0,7,35.0,45.0
+GeorgeHWBush_3,George H W Bush,0,8,40.0,50.0
+GeorgeHWBush_3,George H W Bush,0,9,45.0,55.0
+GeorgeHWBush_3,George H W Bush,0,10,50.0,60.0
+GeorgeHWBush_3,George H W Bush,0,11,55.0,61.0
+GeorgeHWBush_2,George H W Bush,0,0,0.0,10.0
+GeorgeHWBush_2,George H W Bush,0,1,5.0,15.0
+GeorgeHWBush_2,George H W Bush,0,2,10.0,20.0
+GeorgeHWBush_2,George H W Bush,0,3,15.0,25.0
+GeorgeHWBush_2,George H W Bush,0,4,20.0,28.0
+Morgen Freeman_1,Morgen Freeman,0,0,0.0,10.0
+Morgen Freeman_1,Morgen Freeman,0,1,5.0,15.0
+Morgen Freeman_1,Morgen Freeman,0,2,10.0,20.0
+Morgen Freeman_1,Morgen Freeman,0,3,15.0,25.0
+Morgen Freeman_1,Morgen Freeman,0,4,20.0,30.0
+Morgen Freeman_1,Morgen Freeman,0,5,25.0,35.0
+Morgen Freeman_1,Morgen Freeman,0,6,30.0,40.0
+Morgen Freeman_1,Morgen Freeman,0,7,35.0,45.0
+Morgen Freeman_1,Morgen Freeman,0,8,40.0,50.0
+Morgen Freeman_1,Morgen Freeman,0,9,45.0,55.0
+Morgen Freeman_1,Morgen Freeman,0,10,50.0,60.0
+Morgen Freeman_1,Morgen Freeman,0,11,55.0,65.0
+Morgen Freeman_3,Morgen Freeman,0,0,0.0,10.0
+Morgen Freeman_3,Morgen Freeman,0,1,5.0,15.0
+Morgen Freeman_3,Morgen Freeman,0,2,10.0,20.0
+Morgen Freeman_3,Morgen Freeman,0,3,15.0,25.0
+Morgen Freeman_3,Morgen Freeman,0,4,20.0,30.0
+Morgen Freeman_3,Morgen Freeman,0,5,25.0,35.0
+Morgen Freeman_3,Morgen Freeman,0,6,30.0,38.0
+Morgen Freeman_2,Morgen Freeman,0,0,0.0,10.0
+Morgen Freeman_2,Morgen Freeman,0,1,5.0,15.0
+Morgen Freeman_2,Morgen Freeman,0,2,10.0,20.0
+Morgen Freeman_2,Morgen Freeman,0,3,15.0,25.0
+Morgen Freeman_2,Morgen Freeman,0,4,20.0,30.0
+Morgen Freeman_2,Morgen Freeman,0,5,25.0,35.0
+Morgen Freeman_2,Morgen Freeman,0,6,30.0,40.0
+Morgen Freeman_2,Morgen Freeman,0,7,35.0,45.0
+Morgen Freeman_2,Morgen Freeman,0,8,40.0,50.0
+Morgen Freeman_2,Morgen Freeman,0,9,45.0,55.0
+Morgen Freeman_2,Morgen Freeman,0,10,50.0,60.0
+Morgen Freeman_2,Morgen Freeman,0,11,55.0,65.0
+Morgen Freeman_2,Morgen Freeman,0,12,60.0,70.0
+Morgen Freeman_2,Morgen Freeman,0,13,65.0,75.0
+Morgen Freeman_2,Morgen Freeman,0,14,70.0,80.0
+Morgen Freeman_2,Morgen Freeman,0,15,75.0,85.0
+DonaldSutherland_3,Donald Sutherland,0,0,0.0,10.0
+DonaldSutherland_3,Donald Sutherland,0,1,5.0,15.0
+DonaldSutherland_3,Donald Sutherland,0,2,10.0,20.0
+DonaldSutherland_3,Donald Sutherland,0,3,15.0,25.0
+DonaldSutherland_3,Donald Sutherland,0,4,20.0,30.0
+DonaldSutherland_3,Donald Sutherland,0,5,25.0,35.0
+DonaldSutherland_3,Donald Sutherland,0,6,30.0,40.0
+DonaldSutherland_3,Donald Sutherland,0,7,35.0,45.0
+DonaldSutherland_3,Donald Sutherland,0,8,40.0,50.0
+DonaldSutherland_3,Donald Sutherland,0,9,45.0,55.0
+DonaldSutherland_3,Donald Sutherland,0,10,50.0,60.0
+DonaldSutherland_3,Donald Sutherland,0,11,55.0,65.0
+DonaldSutherland_3,Donald Sutherland,0,12,60.0,70.0
+DonaldSutherland_3,Donald Sutherland,0,13,65.0,75.0
+DonaldSutherland_3,Donald Sutherland,0,14,70.0,80.0
+DonaldSutherland_3,Donald Sutherland,0,15,75.0,85.0
+DonaldSutherland_3,Donald Sutherland,0,16,80.0,90.0
+DonaldSutherland_2,Donald Sutherland,0,0,0.0,10.0
+DonaldSutherland_2,Donald Sutherland,0,1,5.0,15.0
+DonaldSutherland_2,Donald Sutherland,0,2,10.0,20.0
+DonaldSutherland_2,Donald Sutherland,0,3,15.0,25.0
+DonaldSutherland_2,Donald Sutherland,0,4,20.0,30.0
+DonaldSutherland_2,Donald Sutherland,0,5,25.0,35.0
+DonaldSutherland_2,Donald Sutherland,0,6,30.0,40.0
+DonaldSutherland_2,Donald Sutherland,0,7,35.0,45.0
+DonaldSutherland_2,Donald Sutherland,0,8,40.0,50.0
+DonaldSutherland_2,Donald Sutherland,0,9,45.0,55.0
+DonaldSutherland_2,Donald Sutherland,0,10,50.0,60.0
+DonaldSutherland_2,Donald Sutherland,0,11,55.0,65.0
+DonaldSutherland_2,Donald Sutherland,0,12,60.0,70.0
+DonaldSutherland_2,Donald Sutherland,0,13,65.0,75.0
+DonaldSutherland_2,Donald Sutherland,0,14,70.0,80.0
+DonaldSutherland_2,Donald Sutherland,0,15,75.0,85.0
+DonaldSutherland_2,Donald Sutherland,0,16,80.0,90.0
+DonaldSutherland_1,Donald Sutherland,0,0,0.0,10.0
+DonaldSutherland_1,Donald Sutherland,0,1,5.0,15.0
+DonaldSutherland_1,Donald Sutherland,0,2,10.0,20.0
+DonaldSutherland_1,Donald Sutherland,0,3,15.0,25.0
+DonaldSutherland_1,Donald Sutherland,0,4,20.0,30.0
+DonaldSutherland_1,Donald Sutherland,0,5,25.0,35.0
+DonaldSutherland_1,Donald Sutherland,0,6,30.0,40.0
+DonaldSutherland_1,Donald Sutherland,0,7,35.0,45.0
+DonaldSutherland_1,Donald Sutherland,0,8,40.0,50.0
+DonaldSutherland_1,Donald Sutherland,0,9,45.0,52.0
+JeanneMoreau_3,Jeanne Moreau,0,0,0.0,10.0
+JeanneMoreau_3,Jeanne Moreau,0,1,5.0,15.0
+JeanneMoreau_3,Jeanne Moreau,0,2,10.0,20.0
+JeanneMoreau_3,Jeanne Moreau,0,3,15.0,25.0
+JeanneMoreau_3,Jeanne Moreau,0,4,20.0,30.0
+JeanneMoreau_3,Jeanne Moreau,0,5,25.0,35.0
+JeanneMoreau_3,Jeanne Moreau,0,6,30.0,40.0
+JeanneMoreau_3,Jeanne Moreau,0,7,35.0,45.0
+JeanneMoreau_3,Jeanne Moreau,0,8,40.0,50.0
+JeanneMoreau_3,Jeanne Moreau,0,9,45.0,55.0
+JeanneMoreau_3,Jeanne Moreau,0,10,50.0,60.0
+JeanneMoreau_3,Jeanne Moreau,0,11,55.0,65.0
+JeanneMoreau_3,Jeanne Moreau,0,12,60.0,70.0
+JeanneMoreau_3,Jeanne Moreau,0,13,65.0,75.0
+JeanneMoreau_3,Jeanne Moreau,0,14,70.0,80.0
+JeanneMoreau_3,Jeanne Moreau,0,15,75.0,85.0
+JeanneMoreau_3,Jeanne Moreau,0,16,80.0,90.0
+JeanneMoreau_1,Jeanne Moreau,0,0,0.0,10.0
+JeanneMoreau_1,Jeanne Moreau,0,1,5.0,15.0
+JeanneMoreau_1,Jeanne Moreau,0,2,10.0,20.0
+JeanneMoreau_1,Jeanne Moreau,0,3,15.0,25.0
+JeanneMoreau_1,Jeanne Moreau,0,4,20.0,28.0
+DickCavett_1,Dick Cavett,0,0,0.0,10.0
+DickCavett_1,Dick Cavett,0,1,5.0,15.0
+DickCavett_1,Dick Cavett,0,2,10.0,20.0
+DickCavett_1,Dick Cavett,0,3,15.0,25.0
+DickCavett_1,Dick Cavett,0,4,20.0,30.0
+DickCavett_1,Dick Cavett,0,5,25.0,32.0
+DickCavett_3,Dick Cavett,0,0,0.0,10.0
+DickCavett_3,Dick Cavett,0,1,5.0,15.0
+DickCavett_3,Dick Cavett,0,2,10.0,20.0
+DickCavett_3,Dick Cavett,0,3,15.0,25.0
+DickCavett_3,Dick Cavett,0,4,20.0,30.0
+DickCavett_3,Dick Cavett,0,5,25.0,35.0
+DickCavett_3,Dick Cavett,0,6,30.0,36.0
+Queen Elisabeth_3,Queen Elisabeth,0,0,0.0,10.0
+Queen Elisabeth_3,Queen Elisabeth,0,1,5.0,15.0
+Queen Elisabeth_3,Queen Elisabeth,0,2,10.0,18.0
+AnthonyHopkins_1,Anthony Hopkins,0,0,0.0,10.0
+AnthonyHopkins_1,Anthony Hopkins,0,1,5.0,15.0
+AnthonyHopkins_1,Anthony Hopkins,0,2,10.0,20.0
+AnthonyHopkins_1,Anthony Hopkins,0,3,15.0,25.0
+AnthonyHopkins_1,Anthony Hopkins,0,4,20.0,30.0
+AnthonyHopkins_1,Anthony Hopkins,0,5,25.0,35.0
+AnthonyHopkins_1,Anthony Hopkins,0,6,30.0,40.0
+AnthonyHopkins_1,Anthony Hopkins,0,7,35.0,45.0
+AnthonyHopkins_1,Anthony Hopkins,0,8,40.0,50.0
+AnthonyHopkins_1,Anthony Hopkins,0,9,45.0,55.0
+AnthonyHopkins_1,Anthony Hopkins,0,10,50.0,60.0
+AnthonyHopkins_1,Anthony Hopkins,0,11,55.0,65.0
+AnthonyHopkins_1,Anthony Hopkins,0,12,60.0,70.0
+AnthonyHopkins_1,Anthony Hopkins,0,13,65.0,75.0
+AnthonyHopkins_1,Anthony Hopkins,0,14,70.0,80.0
+AnthonyHopkins_1,Anthony Hopkins,0,15,75.0,85.0
+AnthonyHopkins_1,Anthony Hopkins,0,16,80.0,90.0
+AnthonyHopkins_2,Anthony Hopkins,0,0,0.0,10.0
+AnthonyHopkins_2,Anthony Hopkins,0,1,5.0,15.0
+AnthonyHopkins_2,Anthony Hopkins,0,2,10.0,20.0
+AnthonyHopkins_2,Anthony Hopkins,0,3,15.0,25.0
+AnthonyHopkins_2,Anthony Hopkins,0,4,20.0,30.0
+AnthonyHopkins_2,Anthony Hopkins,0,5,25.0,35.0
+AnthonyHopkins_2,Anthony Hopkins,0,6,30.0,40.0
+AnthonyHopkins_2,Anthony Hopkins,0,7,35.0,45.0
+AnthonyHopkins_2,Anthony Hopkins,0,8,40.0,50.0
+AnthonyHopkins_2,Anthony Hopkins,0,9,45.0,55.0
+AnthonyHopkins_2,Anthony Hopkins,0,10,50.0,60.0
+AnthonyHopkins_2,Anthony Hopkins,0,11,55.0,65.0
+AnthonyHopkins_2,Anthony Hopkins,0,12,60.0,70.0
+AnthonyHopkins_2,Anthony Hopkins,0,13,65.0,75.0
+AnthonyHopkins_2,Anthony Hopkins,0,14,70.0,80.0
+AnthonyHopkins_2,Anthony Hopkins,0,15,75.0,85.0
+AnthonyHopkins_2,Anthony Hopkins,0,16,80.0,90.0
+AnthonyHopkins_3,Anthony Hopkins,0,0,0.0,10.0
+AnthonyHopkins_3,Anthony Hopkins,0,1,5.0,15.0
+AnthonyHopkins_3,Anthony Hopkins,0,2,10.0,20.0
+AnthonyHopkins_3,Anthony Hopkins,0,3,15.0,25.0
+AnthonyHopkins_3,Anthony Hopkins,0,4,20.0,30.0
+AnthonyHopkins_3,Anthony Hopkins,0,5,25.0,35.0
+AnthonyHopkins_3,Anthony Hopkins,0,6,30.0,40.0
+AnthonyHopkins_3,Anthony Hopkins,0,7,35.0,45.0
+AnthonyHopkins_3,Anthony Hopkins,0,8,40.0,50.0
+CharlesAznavour_3,Charles Aznavour,0,0,0.0,10.0
+CharlesAznavour_3,Charles Aznavour,0,1,5.0,15.0
+CharlesAznavour_3,Charles Aznavour,0,2,10.0,20.0
+CharlesAznavour_3,Charles Aznavour,0,3,15.0,21.0
+CharlesAznavour_1,Charles Aznavour,0,0,0.0,10.0
+CharlesAznavour_1,Charles Aznavour,0,1,5.0,15.0
+CharlesAznavour_1,Charles Aznavour,0,2,10.0,20.0
+CharlesAznavour_1,Charles Aznavour,0,3,15.0,21.0
+CharlesAznavour_2,Charles Aznavour,0,0,0.0,10.0
+CharlesAznavour_2,Charles Aznavour,0,1,5.0,15.0
+CharlesAznavour_2,Charles Aznavour,0,2,10.0,16.0
