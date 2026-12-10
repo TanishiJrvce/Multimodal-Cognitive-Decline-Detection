@@ -43,7 +43,7 @@ class SegNet(nn.Module):
         self.att_v, self.att_u, self.att_w = nn.Linear(hid, hid), nn.Linear(hid, hid), nn.Linear(hid, 1)
         self.group_head, self.prog_head = nn.Linear(hid, 1), nn.Linear(hid, 1)
 
-    def forward(self, A, T, tmask, smask):
+    def forward(self, A, T, tmask, smask, return_attn=False):
         # A (B,K,L,D) T (B,K,D) tmask (B,K) smask (B,K) bool
         parts = []
         if self.use_a:
@@ -54,7 +54,8 @@ class SegNet(nn.Module):
         s = self.att_w(torch.tanh(self.att_v(h)) * torch.sigmoid(self.att_u(h))).squeeze(-1)
         s = s.masked_fill(~smask, -1e9); w = F.softmax(s, 1)
         z = (w[..., None] * h).sum(1)
-        return self.group_head(z).squeeze(-1), self.prog_head(z).squeeze(-1)
+        out = (self.group_head(z).squeeze(-1), self.prog_head(z).squeeze(-1))
+        return (*out, w) if return_attn else out
 
 
 def build_tensors(d, root):

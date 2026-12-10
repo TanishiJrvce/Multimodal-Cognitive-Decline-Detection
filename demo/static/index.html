@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speech trajectories: live walk-through</title>
+<style>
+:root{--bg:#fbfbfc;--ink:#14171c;--mut:#6a7280;--faint:#a3aab6;--line:#e3e5ea;--tint:#f1f2f5;--blue:#2f5d9e;--ochre:#b9791f;
+--sans:"Avenir Next","Helvetica Neue",Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:15px/1.55 var(--sans);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.layout{display:grid;grid-template-columns:272px minmax(0,1fr);max-width:1180px;margin:0 auto;gap:0 56px;padding:0 32px}
+@media(max-width:860px){.layout{grid-template-columns:1fr;padding:0 18px}.rail{position:static!important;height:auto!important;border-right:none!important;padding-right:0!important}}
+
+.rail{position:sticky;top:0;height:100vh;padding:34px 28px 28px 0;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:22px;overflow:auto}
+.rail h1{margin:0;font-size:18px;font-weight:650;letter-spacing:-.01em;line-height:1.25}
+.rail .lead{margin:6px 0 0;color:var(--mut);font-size:13.5px}
+label{display:block;font-size:12.5px;color:var(--mut);margin-bottom:5px}
+select{width:100%;font:14px var(--sans);color:var(--ink);background:#fff;border:1px solid #cfd3da;border-radius:6px;padding:8px 10px}
+.btns{display:flex;gap:8px;margin-top:10px}
+button{font:14px var(--sans);border-radius:6px;padding:8px 14px;cursor:pointer;border:1px solid #cfd3da;background:#fff;color:var(--ink);transition:background .15s,border-color .15s}
+button:hover{background:var(--tint)}
+button.primary{background:var(--ink);border-color:var(--ink);color:#fff;flex:1}button.primary:hover{background:#2a2f38}button.primary:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,audio:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+audio{width:100%;height:36px}
+#status{font-size:13px;color:var(--mut);min-height:38px;line-height:1.45}
+.trace{list-style:none;margin:0;padding:0;font-size:14px}
+.trace li{display:flex;align-items:center;gap:10px;padding:5px 0;color:var(--faint);transition:color .3s}
+.trace li:before{content:"";width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor;flex:none;transition:background .3s}
+.trace li.active{color:var(--ink);font-weight:600}.trace li.active:before{background:var(--ink)}
+.trace li.done{color:var(--mut)}.trace li.done:before{background:var(--mut);border-color:var(--mut)}
+.disc{margin-top:auto;font-size:12.5px;line-height:1.5;color:var(--mut);border-top:1px solid var(--line);padding-top:14px}
+
+main{padding:34px 0 120px;min-width:0}
+.step{padding:0 0 44px;margin-bottom:44px;border-bottom:1px solid var(--line);opacity:.3;transition:opacity .45s}
+.step:last-child{border-bottom:none;margin-bottom:0}
+.step.active,.step.done{opacity:1}
+.step h2{margin:0 0 4px;font-size:17px;font-weight:650;letter-spacing:-.005em}
+.cap{margin:0 0 18px;color:var(--mut);max-width:66ch;font-size:14px}
+canvas{display:block;width:100%}
+.wave{position:relative}#playhead{position:absolute;top:0;height:84px;width:1px;background:var(--ink);opacity:0}
+.small{font-size:12.5px;color:var(--mut)}
+.keys{display:flex;gap:18px;margin-top:10px;font-size:12.5px;color:var(--mut);flex-wrap:wrap}
+.sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+#transcript{max-width:68ch;max-height:230px;overflow:auto;font-size:15px;line-height:1.75;padding-right:8px}
+.w{opacity:0;transition:opacity .2s;border-radius:3px}.w.in{opacity:1}
+.w.fill{text-decoration:underline dotted var(--ochre);text-underline-offset:4px;text-decoration-thickness:2px}
+.w.now{background:#dfe8f5}
+sup.wm{font-size:10px;color:var(--faint);margin-right:3px}
+
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:44px}@media(max-width:1000px){.cols{grid-template-columns:1fr;gap:26px}}
+.row{display:grid;grid-template-columns:92px 1fr 44px;gap:10px;align-items:center;height:21px;font-size:12.5px;color:var(--mut)}
+.row span:last-child{text-align:right;color:var(--ink)}
+.track{position:relative;height:6px;background:var(--tint);border-radius:3px}
+.track.mid:after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:#c5cad3}
+.fillbar{position:absolute;top:0;bottom:0;border-radius:3px;width:0;transition:width .5s ease}
+.num{font-size:44px;font-weight:300;letter-spacing:-.02em;line-height:1.05}
+.num.sm{font-size:30px}
+.cell{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;flex:1;height:100%;font-size:10px;color:var(--faint);gap:3px}
+.cell i{display:block;width:100%;height:0;background:#8d96a6;border-radius:2px 2px 0 0;transition:height .6s ease}
+.bars{display:flex;align-items:flex-end;gap:3px}
+
+.result .nums{display:flex;gap:44px;flex-wrap:wrap;margin-bottom:6px}
+.result .nums p{margin:2px 0 0;font-size:13px;color:var(--mut)}
+#plot{margin-top:18px}
+.sentence{margin:26px 0 0;max-width:62ch;font-size:15px;min-height:70px}
+.link{background:none;border:none;color:var(--blue);padding:0;text-decoration:underline;text-underline-offset:3px;font-size:15px;cursor:pointer}
+.link:hover{background:none}
+.hit{color:#2d7a4f;font-weight:600}.miss{color:#b3402f;font-weight:600}
+.fine{margin-top:22px;font-size:13px;color:var(--mut);max-width:66ch;line-height:1.55}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="rail">
+  <div><h1>Speech trajectories</h1><p class="lead">Watch two models score a recording, one step at a time.</p></div>
+  <div>
+    <label for="clip">Recording</label>
+    <select id="clip"></select>
+    <div class="btns"><button id="rand">Random</button><button id="go" class="primary">Analyse</button></div>
+  </div>
+  <div><label for="aud">Listen</label><audio id="aud" controls preload="auto"></audio></div>
+  <div id="status">Choose a recording and press Analyse.</div>
+  <ol class="trace" id="trace">
+    <li data-s="1">Recording</li><li data-s="2">Speech model</li><li data-s="3">Transcript</li><li data-s="4">Model A</li><li data-s="5">Model B</li><li data-s="6">Result</li>
+  </ol>
+  <p class="disc">Research prototype, not a diagnostic tool. Each score comes from a model trained without this speaker, and speakers are anonymised.</p>
+</aside>
+
+<main>
+  <section class="step" id="s1">
+    <h2>Recording</h2>
+    <p class="cap">The audio is converted to 16 kHz mono and cut into overlapping windows of up to 10 seconds, moving forward 5 seconds each time. Each window is one segment for the models.</p>
+    <div class="wave"><canvas id="wave" height="124"></canvas><div id="playhead"></div></div>
+    <div class="keys" id="wkeys"></div>
+  </section>
+
+  <section class="step" id="s2">
+    <h2>Speech model</h2>
+    <p class="cap">A pretrained speech network (WavLM, frozen) reads each window through 13 layers. Each cell shows how strongly a layer responds to a window, compared with a typical window. Model A uses layers 4 to 9, marked by the dark bar.</p>
+    <canvas id="heat" height="208"></canvas>
+    <div class="keys"><span><i class="sw" style="background:var(--blue)"></i>weaker</span><span><i class="sw" style="background:#f2f2f0;border:1px solid var(--line)"></i>typical</span><span><i class="sw" style="background:var(--ochre)"></i>stronger</span></div>
+  </section>
+
+  <section class="step" id="s3">
+    <h2>Transcript</h2>
+    <p class="cap">Words come from a stored Whisper transcript that keeps fillers and repetitions; fillers are underlined. Small numbers mark where each window starts. Press play to follow along.</p>
+    <div id="transcript"></div><div class="keys" id="tkeys"></div>
+  </section>
+
+  <section class="step" id="s4">
+    <h2>Model A: linear probe</h2>
+    <p class="cap">The clip's embeddings are averaged and compressed to 20 components. Each component adds a weighted vote, toward <span style="color:var(--ochre);font-weight:600">dementia-associated</span> or <span style="color:var(--blue);font-weight:600">comparison</span> speech.</p>
+    <div class="cols">
+      <div id="pcbars"></div>
+      <div>
+        <div class="small">Running total (log-odds)</div><div class="num sm" id="logit">0.00</div>
+        <div class="small" style="margin-top:16px">Probability of dementia-associated</div><div class="num" id="pprobe">–</div>
+        <div class="small" style="margin-top:18px">Score for each window on its own</div><canvas id="wprobe" height="40"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" id="s5">
+    <h2>Model B: attention network</h2>
+    <p class="cap">A small neural network weighs the windows, mixes the WavLM layers, and adds the transcript. It also gives a relative speech-change score, trained so that later recordings of a person rank higher. When the bars are nearly equal, the network is not singling out any window.</p>
+    <div class="cols">
+      <div>
+        <div class="small" style="margin-bottom:6px">Attention on each window</div><div class="bars" id="attbars" style="height:96px"></div>
+        <div class="small" style="margin:20px 0 6px">Layer mix (starts equal; flat means training barely changed it)</div><div class="bars" id="lbars" style="height:52px"></div>
+      </div>
+      <div>
+        <div class="small">Probability of dementia-associated</div><div class="num" id="patt">–</div>
+        <div class="small" style="margin-top:18px">Speech-change score, compared with training recordings</div><div class="num sm" id="prog">–</div>
+        <div class="track" style="margin-top:10px"><div id="progmk" style="position:absolute;top:-4px;width:2px;height:14px;background:var(--ink);left:0;opacity:0;transition:left 1s ease,opacity .3s"></div></div>
+        <div class="small" style="display:flex;justify-content:space-between;margin-top:5px"><span>lowest</span><span>highest</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="step result" id="s6">
+    <h2>Result</h2>
+    <p class="cap">Where this clip falls among held-out clips whose group is known. Both models were trained without this speaker.</p>
+    <div class="nums">
+      <div><div class="num" id="vA">–</div><p>Model A, probe</p></div>
+      <div><div class="num" id="vB">–</div><p>Model B, attention network</p></div>
+    </div>
+    <canvas id="plot" height="150"></canvas>
+    <div class="keys"><span><i class="sw" style="background:var(--blue)"></i>comparison speakers</span><span><i class="sw" style="background:var(--ochre)"></i>dementia-associated speakers</span><span>Model A score, held out</span></div>
+    <div id="feats" style="margin-top:30px;max-width:520px"></div>
+    <p class="sentence" id="reveal"><button class="link" id="revealbtn" style="display:none">Show the recorded group</button></p>
+    <p class="fine" id="note" style="display:none"></p>
+  </section>
+</main>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),sleep=ms=>new Promise(r=>setTimeout(r,ms)),clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const BLUE=[47,93,158],OCH=[185,121,31],MID=[242,242,240],INK='#14171c';
+const st=t=>$('#status').textContent=t;
+function stage(n,s){const e=$('#s'+n),t=document.querySelector(`#trace li[data-s="${n}"]`);[e,t].forEach(x=>{x.classList.remove('active','done');if(s)x.classList.add(s)})}
+const aud=$('#aud');let S={},token=0;const dpr=window.devicePixelRatio||1;
+function fit(c,h){const w=c.clientWidth;c.width=w*dpr;c.height=h*dpr;c.style.height=h+'px';const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);return[x,w,h]}
+const mixc=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+function div(z){z=clamp(z/2,-1,1);return`rgb(${z<0?mixc(MID,BLUE,-z):mixc(MID,OCH,z)})`}
+const font=(x,sz,col)=>{x.font=sz+'px '+getComputedStyle(document.body).fontFamily;x.fillStyle=col};
+const col=p=>p>.5?'var(--ochre)':'var(--blue)';
+
+async function init(){
+  const clips=await (await fetch('/api/clips')).json();S.clips=clips;
+  $('#clip').innerHTML=clips.map(c=>`<option value="${c.id}">Clip ${c.id.slice(1)}, speaker ${c.speaker.slice(1)}, ${Math.round(c.duration)} s</option>`).join('');
+  $('#rand').onclick=()=>{$('#clip').selectedIndex=Math.floor(Math.random()*clips.length);pick()};
+  $('#clip').onchange=pick;$('#go').onclick=run;pick();
+  if(location.hash==='#auto'){$('#clip').value='C007';pick();setTimeout(run,500)}
+}
+function pick(){aud.src='/api/audio/'+$('#clip').value}
+
+function reset(){
+  for(let n=1;n<=6;n++)stage(n,null);
+  fit($('#wave'),124);fit($('#heat'),208);fit($('#wprobe'),40);fit($('#plot'),150);
+  $('#wkeys').innerHTML='';$('#transcript').innerHTML='';$('#tkeys').innerHTML='';$('#pcbars').innerHTML='';
+  $('#logit').textContent='0.00';$('#pprobe').textContent='–';$('#attbars').innerHTML='';$('#lbars').innerHTML='';
+  $('#patt').textContent='–';$('#prog').textContent='–';$('#progmk').style.opacity=0;$('#vA').textContent='–';$('#vB').textContent='–';
+  $('#feats').innerHTML='';$('#reveal').innerHTML='<button class="link" id="revealbtn" style="display:none">Show the recorded group</button>';$('#note').style.display='none';
+  $('#playhead').style.opacity=0;S={clips:S.clips};
+}
+
+const H={
+ async start(e){st(`Scoring with a model that never saw speaker ${e.speaker.slice(1)}.`);stage(1,'active');await sleep(250)},
+ async audio(e){
+  S.dur=e.duration;S.wins=e.windows;const[x,w,h]=fit($('#wave'),124),WH=84,bars=e.envelope.length,bw=w/bars;
+  st(`Loaded ${e.duration.toFixed(1)} s of audio at ${e.sr/1000} kHz.`);
+  x.fillStyle='#3a4150';
+  for(let i=0;i<bars;i++){const v=Math.max(.8,e.envelope[i]*WH*.47);x.fillRect(i*bw,WH/2-v,Math.max(1,bw-1),v*2);if(i%8==0)await sleep(22)}
+  st(`Cutting into ${e.windows.length} windows.`);
+  x.fillStyle='#e3e5ea';x.fillRect(0,WH+4,w,1);
+  for(let i=0;i<e.windows.length;i++){const[s,en]=e.windows[i],x0=s/S.dur*w,x1=en/S.dur*w,y=WH+12+(i%2)*13;
+    x.fillStyle=i%2?'rgba(47,93,158,.06)':'rgba(185,121,31,.06)';x.fillRect(x0,0,x1-x0,WH);
+    x.fillStyle=i%2?'#2f5d9e':'#b9791f';x.fillRect(x0,y,Math.max(1,x1-x0-2),2);font(x,10,'#6a7280');x.fillText(i+1,x0,y+11);
+    await sleep(clamp(800/e.windows.length,20,110))}
+  $('#wkeys').innerHTML=`<span>${S.dur.toFixed(1)} s long</span><span>${e.windows.length} windows</span><span>Press play in the sidebar to listen</span>`;
+  stage(1,'done');stage(2,'active')},
+ async wavlm_window(e){
+  if(!S.heat)S.heat=fit($('#heat'),208);
+  const[x,w,h]=S.heat,K=S.wins.length,L=13,lm=34,cw=(w-lm)/K,ch=h/L;
+  if(e.w==0){x.clearRect(0,0,w,h);font(x,10,'#a3aab6');for(let l=0;l<L;l++)x.fillText('L'+l,0,l*ch+ch*.72);
+    x.fillStyle=INK;x.fillRect(lm-6,4*ch+1,2,6*ch-2)}
+  for(let l=0;l<L;l++){x.fillStyle=div(e.energy[l]);x.fillRect(lm+e.w*cw,l*ch,Math.max(1,cw-1),ch-1)}
+  st(`WavLM is reading window ${e.w+1} of ${K}.`);await sleep(clamp(1300/K,35,150));
+  if(e.w==K-1){stage(2,'done');stage(3,'active');S.heat=null}},
+ async transcript(e){
+  st('Writing out the words.');const T=$('#transcript');S.words=[];
+  const fill=/^(um+|uh+|er+|erm|hmm+|ah+|like|you know)[,.]?$/i;let wc=0,fc=0,last=-1;
+  const n=e.words.length,delay=clamp(2200/n,6,45);
+  e.words.forEach(q=>{const m=(q.s+q.e)/2;let wi=S.wins.findIndex(([a,b])=>m>=a&&m<b);q.wi=wi<0?S.wins.length-1:wi});
+  for(const q of e.words){
+    if(q.wi!==last){const m=document.createElement('sup');m.className='wm';m.textContent=q.wi+1;T.appendChild(m);last=q.wi}
+    const sp=document.createElement('span'),f=fill.test(q.w);sp.className='w'+(f?' fill':'');if(f)fc++;sp.textContent=q.w+' ';sp.dataset.s=q.s;sp.dataset.e=q.e;T.appendChild(sp);S.words.push(sp);wc++;
+    requestAnimationFrame(()=>sp.classList.add('in'));T.scrollTop=T.scrollHeight;await sleep(delay)}
+  $('#tkeys').innerHTML=`<span>${wc} words</span><span>${fc} fillers</span><span>${e.per_window.filter(c=>c>=3).length} of ${e.per_window.length} windows had enough text to use</span>`;
+  stage(3,'done');stage(4,'active');await sleep(250)},
+ async probe(e){
+  const P=$('#pcbars'),mx=Math.max(...e.contrib.map(Math.abs),.01);let run=0;
+  e.contrib.forEach((c,i)=>P.insertAdjacentHTML('beforeend',`<div class="row"><span>Component ${i+1}</span><div class="track mid"><div class="fillbar" id="pb${i}"></div></div><span id="pv${i}"></span></div>`));
+  await sleep(100);st('Adding up the 20 component votes.');
+  for(let i=0;i<e.contrib.length;i++){const c=e.contrib[i],b=$('#pb'+i),wd=Math.abs(c)/mx*50;
+    b.style.background=c>0?'var(--ochre)':'var(--blue)';b.style.left=c>0?'50%':(50-wd)+'%';b.style.width=wd+'%';
+    $('#pv'+i).textContent=(c>0?'+':'')+c.toFixed(2);run+=c;$('#logit').textContent=run.toFixed(2);await sleep(100)}
+  $('#logit').textContent=e.logit.toFixed(2);await sleep(250);
+  const pp=$('#pprobe');pp.textContent=(e.prob*100).toFixed(1)+'%';pp.style.color=col(e.prob);
+  const[x,w,h]=fit($('#wprobe'),40),K=e.window_scores.length,bw=w/K;
+  e.window_scores.forEach((s,i)=>{x.fillStyle=s>.5?'#b9791f':'#2f5d9e';const bh=Math.abs(s-.5)*2*h*.9+2;x.fillRect(i*bw+1,s>.5?h/2-bh/2:h/2,bw-2,bh/2)});
+  x.fillStyle='#c5cad3';x.fillRect(0,h/2,w,1);
+  stage(4,'done');stage(5,'active');await sleep(250)},
+ async attention(e){
+  st('Model B is weighing windows and layers.');const A=$('#attbars'),mx=Math.max(...e.weights);
+  e.weights.forEach((v,i)=>A.insertAdjacentHTML('beforeend',`<div class="cell"><i id="ab${i}"></i>${i+1}</div>`));
+  await sleep(80);e.weights.forEach((v,i)=>$('#ab'+i).style.height=(v/mx*78)+'%');await sleep(800);
+  const Lb=$('#lbars'),lm=Math.max(...e.layer_weights);
+  e.layer_weights.forEach((v,i)=>Lb.insertAdjacentHTML('beforeend',`<div class="cell"><i id="lb${i}"></i>${i}</div>`));
+  await sleep(60);e.layer_weights.forEach((v,i)=>$('#lb'+i).style.height=(v/lm*70)+'%');await sleep(600);
+  const pa=$('#patt');pa.textContent=(e.prob*100).toFixed(1)+'%';pa.style.color=col(e.prob);
+  const k=Math.round(e.prog_percentile*100),m=k%100,sfx=(m>=11&&m<=13)?'th':({1:'st',2:'nd',3:'rd'}[k%10]||'th');
+  $('#prog').textContent=`${k}${sfx} percentile`;const mk=$('#progmk');mk.style.opacity=1;await sleep(40);mk.style.left=`calc(${e.prog_percentile*100}% - 1px)`;
+  await sleep(1100);stage(5,'done');stage(6,'active')},
+ async features(e){S.feat=e.items},
+ async verdict(e){
+  st('Comparing with held-out clips.');
+  $('#vA').textContent=(e.prob_probe*100).toFixed(0)+'%';$('#vA').style.color=col(e.prob_probe);
+  $('#vB').textContent=(e.prob_att*100).toFixed(0)+'%';$('#vB').style.color=col(e.prob_att);await sleep(500);
+  const[x,w,h]=fit($('#plot'),150),lo=.2,hi=.8,px=v=>clamp((v-lo)/(hi-lo),0,1)*(w-120)+110;
+  const rows=[['comparison',e.scores.comparison,'rgba(47,93,158,.55)',40],['dementia-assoc.',e.scores.dementia,'rgba(185,121,31,.55)',100]];
+  font(x,12,'#6a7280');
+  rows.forEach(([n,v,c,y])=>{x.fillText(n,0,y+4);x.fillStyle='#e3e5ea';x.fillRect(110,y+24,w-120,1);font(x,12,'#6a7280')});
+  for(let i=0;i<55;i++){
+    rows.forEach(([n,v,c,y])=>{const k0=Math.floor(i*v.length/55),k1=Math.floor((i+1)*v.length/55);
+      for(let k=k0;k<k1;k++){const jy=((k*2654435761)%1000)/1000*34-14;x.fillStyle=c;x.beginPath();x.arc(px(v[k]),y+jy,3.2,0,6.283);x.fill()}});
+    if(i%3==0)await sleep(16)}
+  font(x,11,'#6a7280');[.2,.4,.5,.6,.8].forEach(t=>x.fillText(t.toFixed(1),px(t)-8,h-4));
+  const target=px(e.prob_probe),snap=x.getImageData(0,0,Math.round(w*dpr),Math.round(h*dpr));
+  for(let f=0;f<=30;f++){const cx=110+(target-110)*(1-Math.pow(1-f/30,3));x.putImageData(snap,0,0);x.fillStyle=INK;x.fillRect(cx-.5,6,1.5,h-24);if(f==30){font(x,12,INK);x.fillText('this clip',Math.min(cx+6,w-60),16)}await sleep(18)}
+  const F=$('#feats');F.innerHTML='<div class="small" style="margin-bottom:8px">Speech features, as a percentile of all 275 recordings</div>';
+  for(const f of S.feat||[])F.insertAdjacentHTML('beforeend',`<div class="row" style="grid-template-columns:190px 1fr 40px"><span>${f.label}</span><div class="track"><div class="fillbar" id="ft_${f.key}" style="background:#8d96a6;left:0"></div></div><span>${Math.round(f.percentile*100)}%</span></div>`);
+  await sleep(60);(S.feat||[]).forEach(f=>$('#ft_'+f.key).style.width=(f.percentile*100)+'%');
+  const btn=$('#revealbtn');btn.style.display='';await new Promise(r=>{btn.onclick=r;if(location.hash==='#auto')setTimeout(r,600)});
+  const okA=(e.prob_probe>.5)==!!e.truth,okB=(e.prob_att>.5)==!!e.truth,g=e.truth?'dementia-associated':'comparison';
+  $('#reveal').innerHTML=`This speaker is in the <b>${g}</b> group. Model A said ${(e.prob_probe*100).toFixed(0)}%, which is <span class="${okA?'hit':'miss'}">${okA?'correct':'incorrect'}</span> at a 50% cut-off. Model B said ${(e.prob_att*100).toFixed(0)}%, which is <span class="${okB?'hit':'miss'}">${okB?'correct':'incorrect'}</span>.`;
+  const n=$('#note');n.style.display='';n.textContent=`Across held-out folds the probe scores an AUC of ${e.heldout_auc.probe} and the attention network ${e.heldout_auc.attention}, where 0.5 is a coin flip, so many individual recordings are misjudged. "Dementia-associated" describes the speaker's group in the dataset. It does not mean this recording shows impairment.`;
+  stage(6,'done');st('Done. Pick another recording to continue.')}
+};
+
+async function run(){
+  const id=$('#clip').value,my=++token;$('#go').disabled=true;reset();
+  const es=new EventSource('/api/analyze/'+id),q=[];let wake=null;
+  es.onmessage=m=>{q.push(JSON.parse(m.data));wake&&wake()};es.onerror=()=>{es.close();q.push({kind:'__end'});wake&&wake()};
+  try{while(true){
+    if(token!==my){es.close();return}
+    if(!q.length){await new Promise(r=>wake=r);wake=null;continue}
+    const e=q.shift();if(e.kind==='done'||e.kind==='__end'){es.close();break}
+    await H[e.kind](e)}}catch(err){console.error(err);st('Something went wrong: '+err.message)}
+  $('#go').disabled=false;
+}
+aud.addEventListener('timeupdate',()=>{
+  const t=aud.currentTime;if(S.dur){const ph=$('#playhead');ph.style.opacity=1;ph.style.left=(t/S.dur*100)+'%'}
+  (S.words||[]).forEach(sp=>sp.classList.toggle('now',t>=+sp.dataset.s&&t<+sp.dataset.e+.05))});
+aud.addEventListener('ended',()=>{$('#playhead').style.opacity=0});
+init();
+</script>
+</body>
+</html>
