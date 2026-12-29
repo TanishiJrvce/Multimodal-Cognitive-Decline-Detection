@@ -1,18 +1,18 @@
-"""Extract frozen multi-encoder speech foundation representations (V4 accuracy pipeline).
+"""Extract frozen multi-encoder speech foundation & WavLM-SV target-speaker representations (V4).
 
 Extracts recording-aligned (275 recordings, ordered identically to load_candidates)
-frame-level mean, temporal standard deviation, frame-to-frame velocity, and
-word-timestamp-conditioned speech-active vs. pause-frame representations from:
-  1. microsoft/wavlm-base-plus     (13 layers x 768-d; 10s windows, 5s hop)
-  2. microsoft/wavlm-large         (25 layers x 1024-d; 10s windows, 5s hop)
-  3. Systran/faster-whisper-medium.en (top encoder x 1024-d + speech/pause/vel; 30s windows, 15s hop)
-  4. openai/whisper-large-v3-turbo (33 encoder layers x 1280-d + speech/pause/vel; 30s windows, 15s hop)
+representations with zero label access during feature extraction:
+  1. microsoft/wavlm-base-plus-sv     (50 Hz unsupervised target-interviewee cosine similarity curve)
+  2. microsoft/wavlm-base-plus        (13 layers x 768-d frame mean, std, velocity; 10s windows, 5s hop)
+  3. microsoft/wavlm-large            (25 layers x 1024-d frame mean, std, velocity; 10s windows, 5s hop)
+  4. Systran/faster-whisper-medium.en (post-LN top encoder x 1024-d + speech/pause/vel; 30s windows, 15s hop)
+  5. openai/whisper-medium.en         (25 layers x 1024-d + target-speaker multi-moments: mean, std, IQR, q90, drift, speech-pause)
+  6. openai/whisper-large-v3-turbo    (33 layers x 1280-d + target-speaker multi-moments: mean, std, IQR, q90, drift, speech-pause)
 
-All backbones remain 100% frozen (zero label access during extraction).
-Outputs are written to data/processed/v4/*.npz.
+Outputs are written to data/processed/v4/*.npz (gitignored regenerable arrays).
 
 Usage:
-  python scripts/31_extract_foundation_v4.py [--only wavlm_base|wavlm_large|whisper_medium|whisper_large_v3]
+  python scripts/31_extract_foundation_v4.py [--only sv_diar|wavlm_base|wavlm_large|whisper_medium_ct2|whisper_medium_25l|whisper_large_v3]
 """
 import argparse
 import json
@@ -31,11 +31,12 @@ import soundfile as sf
 from mcd.protocol import load_candidates
 
 
-def _speech_mask_50hz(file_id: str, dur_s: float) -> np.ndarray:
+def _speech_mask_50hz(file_id: str, dur_s: float, total_frames: int | None = None) -> np.ndarray:
     words = json.load(
         open(ROOT / "data/processed/seg/transcripts" / f"{file_id}.json", encoding="utf-8")
     ).get("words", [])
-    total_frames = max(4, int(round(dur_s * 50.0)) + 2)
+    if total_frames is None:
+        total_frames = max(4, int(round(dur_s * 50.0)) + 2)
     mask = np.zeros(total_frames, dtype=bool)
     for w in words:
         a = max(0, int(np.floor(float(w["s"]) * 50.0)))
@@ -43,6 +44,68 @@ def _speech_mask_50hz(file_id: str, dur_s: float) -> np.ndarray:
         if b > a:
             mask[a:b] = True
     return mask
+
+
+def extract_sv_diarization(out_path: Path):
+    """Unsupervised per-recording dominant-speaker (interviewee) 50 Hz similarity curves via WavLM-SV."""
+    import torch
+    from transformers import Wav2Vec2FeatureExtractor, WavLMForXVector
+
+    t0 = time.time()
+    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    d, _ = load_candidates(ROOT)
+    fe = Wav2Vec2FeatureExtractor.from_pretrained("microsoft/wavlm-base-plus-sv")
+    sv_model = WavLMForXVector.from_pretrained(
+        "microsoft/wavlm-base-plus-sv", torch_dtype=torch.float16 if dev == "cuda" else torch.float32
+    ).to(dev).eval()
+
+    WIN_S, HOP_S = 2.0, 0.5
+    sim_curves = {}
+    for f in d.file:
+        x, _ = sf.read(ROOT / "data/processed/seg/audio16k" / f"{f}.wav", dtype="float32")
+        dur = len(x) / 16000.0
+        total_50hz = max(4, int(round(dur * 50.0)) + 2)
+        sp_mask = _speech_mask_50hz(f, dur, total_50hz)
+
+        starts = np.arange(0.0, max(0.1, dur - 0.5), HOP_S)
+        segs, active_flags, centers = [], [], []
+        for s in starts:
+            e = min(dur, s + WIN_S)
+            seg = x[int(round(s * 16000)) : int(round(e * 16000))]
+            if len(seg) < int(WIN_S * 16000):
+                seg = np.pad(seg, (0, int(WIN_S * 16000) - len(seg)))
+            segs.append(seg)
+            a_50, b_50 = max(0, int(round(s * 50.0))), min(total_50hz, int(round(e * 50.0)))
+            sp_frac = float(sp_mask[a_50:b_50].mean()) if b_50 > a_50 else 0.0
+            rms = float(np.sqrt(np.mean(seg ** 2)))
+            active_flags.append((sp_frac >= 0.20) and (rms >= 0.015))
+            centers.append((s + e) * 0.5)
+
+        embs = []
+        for b0 in range(0, len(segs), 32):
+            iv = fe(segs[b0 : b0 + 32], sampling_rate=16000, return_tensors="pt", padding=False).input_values
+            iv = iv.to(dev, dtype=torch.float16 if dev == "cuda" else torch.float32)
+            with torch.no_grad():
+                eb = torch.nn.functional.normalize(sv_model(iv).embeddings.float(), p=2, dim=-1)
+            embs.append(eb.cpu().numpy())
+        E = np.vstack(embs)
+        act = np.array(active_flags, dtype=bool)
+        if act.sum() < 3:
+            act[:] = True
+
+        E_act = E[act]
+        S_mat = E_act @ E_act.T
+        med_idx = int(np.argmax(np.maximum(0.0, S_mat - 0.50).sum(axis=1)))
+        c0 = E_act[med_idx]
+        inliers = (E_act @ c0) >= 0.55
+        centroid = E_act[inliers].mean(0) if inliers.sum() >= 2 else c0
+        centroid = centroid / (np.linalg.norm(centroid) + 1e-8)
+
+        sims = E @ centroid
+        sim_curves[f] = np.interp(np.arange(total_50hz) / 50.0, np.array(centers), sims).astype(np.float16)
+
+    np.savez_compressed(out_path, **sim_curves)
+    print(f"Saved {out_path.name} in {time.time()-t0:.1f}s")
 
 
 def extract_wavlm(model_id: str, n_layers: int, dim: int, out_path: Path):
@@ -95,31 +158,42 @@ def extract_wavlm(model_id: str, n_layers: int, dim: int, out_path: Path):
     print(f"Saved {out_path.name} in {time.time()-t0:.1f}s")
 
 
-def extract_whisper_large_v3(out_path: Path):
+def extract_whisper_multimoment(model_id: str, top_slice: slice, sv_path: Path, out_mm_path: Path, out_legacy_path: Path | None = None):
+    """Extract all hidden states + WavLM-SV target-speaker multi-moments (mean, std, IQR, q90, fatigue drift, speech-pause)."""
     import torch
     from transformers import WhisperFeatureExtractor, WhisperModel
 
     t0 = time.time()
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     d, _ = load_candidates(ROOT)
-    fe = WhisperFeatureExtractor.from_pretrained("openai/whisper-large-v3-turbo")
+    sv_sims = np.load(sv_path)
+
+    fe = WhisperFeatureExtractor.from_pretrained(model_id)
     enc = WhisperModel.from_pretrained(
-        "openai/whisper-large-v3-turbo", torch_dtype=torch.float16 if dev == "cuda" else torch.float32
+        model_id, torch_dtype=torch.float16 if dev == "cuda" else torch.float32
     ).encoder.to(dev).eval()
     n_layers = enc.config.encoder_layers + 1
     dim = enc.config.d_model
 
-    wl_m = np.zeros((len(d), n_layers, dim), dtype=np.float32)
-    wl_s = np.zeros((len(d), n_layers, dim), dtype=np.float32)
-    wl_sp = np.zeros((len(d), dim), dtype=np.float32)
-    wl_pa = np.zeros((len(d), dim), dtype=np.float32)
-    wl_vel = np.zeros((len(d), dim), dtype=np.float32)
+    rec_mean = np.zeros((len(d), n_layers, dim), dtype=np.float16)
+    rec_std = np.zeros((len(d), n_layers, dim), dtype=np.float16)
+    tgt_mean = np.zeros((len(d), dim), dtype=np.float16)
+    tgt_std = np.zeros((len(d), dim), dtype=np.float16)
+    tgt_iqr = np.zeros((len(d), dim), dtype=np.float16)
+    tgt_q90 = np.zeros((len(d), dim), dtype=np.float16)
+    drift = np.zeros((len(d), dim), dtype=np.float16)
+    sp_pa = np.zeros((len(d), dim), dtype=np.float16)
+    vel = np.zeros((len(d), dim), dtype=np.float16)
 
     WIN, HOP = 30.0, 15.0
     for i, f in enumerate(d.file):
         x, _ = sf.read(ROOT / "data/processed/seg/audio16k" / f"{f}.wav", dtype="float32")
         dur = len(x) / 16000.0
-        sp_mask = _speech_mask_50hz(f, dur)
+        sim_curve = sv_sims[f].astype(np.float32)
+        sp_mask = _speech_mask_50hz(f, dur, len(sim_curve))
+        sp_sims = sim_curve[sp_mask] if sp_mask.sum() >= 10 else sim_curve
+        thr_sv = min(0.925, float(np.median(sp_sims)) - 0.035)
+
         starts = [0.0]
         while starts[-1] + WIN < dur:
             starts.append(starts[-1] + HOP)
@@ -129,9 +203,8 @@ def extract_whisper_large_v3(out_path: Path):
         w_sum = np.zeros((n_layers, dim), dtype=np.float32)
         s_sum = np.zeros((n_layers, dim), dtype=np.float32)
         tot_w = 0.0
-        sp_sum = np.zeros(dim, dtype=np.float32); n_sp = 0
-        pa_sum = np.zeros(dim, dtype=np.float32); n_pa = 0
-        vel_sum = np.zeros(dim, dtype=np.float32); n_vel = 0
+        vel_sum = np.zeros(dim, dtype=np.float32); tot_v = 0
+        top_trajs, top_times, top_sp, top_tgt = [], [], [], []
 
         for s in starts:
             seg = x[int(round(s * 16000)) : int(round(min(dur, s + WIN) * 16000))]
@@ -144,39 +217,77 @@ def extract_whisper_large_v3(out_path: Path):
                 hs = enc(mel, output_hidden_states=True).hidden_states
                 m_l = torch.stack([h[0, :nf, :].float().mean(0) for h in hs]).cpu().numpy()
                 s_l = torch.stack([h[0, :nf, :].float().std(0) for h in hs]).cpu().numpy()
-                top_band = torch.stack([h[0, :nf, :].float() for h in hs[20:]]).mean(0).cpu().numpy()
+                tb = torch.stack([h[0, :nf, :].float() for h in hs[top_slice]]).mean(0).cpu().numpy()
             w_sum += m_l * nf
             s_sum += s_l * nf
             tot_w += nf
+            vel_sum += np.abs(tb[1:] - tb[:-1]).sum(0); tot_v += (nf - 1)
 
             f0 = int(round(s * 50.0))
             sm = sp_mask[f0 : f0 + nf]
+            sv_sub = sim_curve[f0 : f0 + nf]
             if len(sm) < nf:
                 sm = np.pad(sm, (0, nf - len(sm)))
-            if sm.any():
-                sp_sum += top_band[sm].sum(0); n_sp += int(sm.sum())
-            if (~sm).any():
-                pa_sum += top_band[~sm].sum(0); n_pa += int((~sm).sum())
-            vel_sum += np.abs(top_band[1:] - top_band[:-1]).sum(0); n_vel += (nf - 1)
+            if len(sv_sub) < nf:
+                sv_sub = np.pad(sv_sub, (0, nf - len(sv_sub)), mode="edge")
 
-        wl_m[i] = w_sum / tot_w
-        wl_s[i] = s_sum / tot_w
-        wl_sp[i] = (sp_sum / n_sp) if n_sp > 0 else wl_m[i, 20:].mean(0)
-        wl_pa[i] = (pa_sum / n_pa) if n_pa > 0 else wl_sp[i]
-        wl_vel[i] = vel_sum / max(1, n_vel)
+            top_trajs.append(tb)
+            top_times.append(s + np.arange(nf) / 50.0)
+            top_sp.append(sm)
+            top_tgt.append(sv_sub >= thr_sv)
+
+        rec_mean[i] = (w_sum / tot_w).astype(np.float16)
+        rec_std[i] = (s_sum / tot_w).astype(np.float16)
+        vel[i] = (vel_sum / max(1, tot_v)).astype(np.float16)
+
+        all_tb = np.vstack(top_trajs)
+        all_t = np.concatenate(top_times)
+        all_sp = np.concatenate(top_sp)
+        all_tgt = np.concatenate(top_tgt)
+
+        keep_tgt = all_tgt & all_sp
+        if keep_tgt.sum() < 10:
+            keep_tgt = all_tgt if all_tgt.sum() >= 10 else np.ones(len(all_tb), dtype=bool)
+        T_mat, T_time = all_tb[keep_tgt], all_t[keep_tgt]
+
+        tgt_mean[i] = T_mat.mean(0).astype(np.float16)
+        tgt_std[i] = T_mat.std(0).astype(np.float16)
+        q10, q90 = np.quantile(T_mat, [0.10, 0.90], axis=0)
+        tgt_iqr[i] = (q90 - q10).astype(np.float16)
+        tgt_q90[i] = q90.astype(np.float16)
+
+        mid_t = 0.5 * (T_time.min() + T_time.max())
+        early_m = T_mat[T_time <= mid_t].mean(0) if (T_time <= mid_t).any() else T_mat.mean(0)
+        late_m = T_mat[T_time > mid_t].mean(0) if (T_time > mid_t).any() else T_mat.mean(0)
+        drift[i] = (late_m - early_m).astype(np.float16)
+
+        pa_frames = all_tb[~all_sp] if (~all_sp).sum() >= 5 else T_mat
+        sp_pa[i] = (T_mat.mean(0) - pa_frames.mean(0)).astype(np.float16)
 
     np.savez_compressed(
-        out_path,
-        mean=wl_m.astype(np.float16),
-        std=wl_s.astype(np.float16),
-        sp_mean=wl_sp.astype(np.float16),
-        pa_mean=wl_pa.astype(np.float16),
-        vel=wl_vel.astype(np.float16),
+        out_mm_path,
+        mean=rec_mean,
+        std=rec_std,
+        tgt_mean=tgt_mean,
+        tgt_std=tgt_std,
+        tgt_iqr=tgt_iqr,
+        tgt_q90=tgt_q90,
+        drift=drift,
+        sp_pa=sp_pa,
     )
-    print(f"Saved {out_path.name} in {time.time()-t0:.1f}s")
+    if out_legacy_path is not None:
+        np.savez_compressed(
+            out_legacy_path,
+            mean=rec_mean,
+            std=rec_std,
+            sp_mean=tgt_mean,
+            pa_mean=(tgt_mean.astype(np.float32) - sp_pa.astype(np.float32)).astype(np.float16),
+            vel=vel,
+        )
+    print(f"Saved {out_mm_path.name} in {time.time()-t0:.1f}s")
 
 
-def extract_whisper_medium_worker(out_rec: Path, out_sp: Path):
+def extract_whisper_medium_ct2_worker(out_rec: Path, out_sp: Path):
     """Run in an isolated process without importing PyTorch to prevent Windows OpenMP/CUDA DLL collision."""
     torch_lib = Path(sys.prefix) / "Lib/site-packages/torch/lib"
     if torch_lib.exists() and hasattr(os, "add_dll_directory"):
@@ -271,27 +382,45 @@ def extract_whisper_medium_worker(out_rec: Path, out_sp: Path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--only", choices=["wavlm_base", "wavlm_large", "whisper_medium", "whisper_large_v3"])
+    ap.add_argument(
+        "--only",
+        choices=["sv_diar", "wavlm_base", "wavlm_large", "whisper_medium_ct2", "whisper_medium_25l", "whisper_large_v3"],
+    )
     ap.add_argument("--ct2-worker", action="store_true", help=argparse.SUPPRESS)
     args = ap.parse_args()
 
     out_dir = ROOT / "data/processed/v4"
     out_dir.mkdir(parents=True, exist_ok=True)
+    sv_path = out_dir / "sv_target_sim_50hz.npz"
 
     if args.ct2_worker:
-        extract_whisper_medium_worker(
+        extract_whisper_medium_ct2_worker(
             out_dir / "whisper_medium_rec_stats.npz",
             out_dir / "whisper_medium_speech_pause.npz",
         )
         os._exit(0)
 
+    if args.only in (None, "sv_diar"):
+        extract_sv_diarization(sv_path)
     if args.only in (None, "wavlm_base"):
         extract_wavlm("microsoft/wavlm-base-plus", 13, 768, out_dir / "wavlm_frame_stats.npz")
     if args.only in (None, "wavlm_large"):
         extract_wavlm("microsoft/wavlm-large", 25, 1024, out_dir / "wavlm_large_rec_stats.npz")
+    if args.only in (None, "whisper_medium_25l"):
+        if not sv_path.exists():
+            extract_sv_diarization(sv_path)
+        extract_whisper_multimoment("openai/whisper-medium.en", slice(18, 25), sv_path, out_dir / "whisper_medium_25L_mm.npz")
     if args.only in (None, "whisper_large_v3"):
-        extract_whisper_large_v3(out_dir / "whisper_large_v3_rec_stats.npz")
-    if args.only in (None, "whisper_medium"):
+        if not sv_path.exists():
+            extract_sv_diarization(sv_path)
+        extract_whisper_multimoment(
+            "openai/whisper-large-v3-turbo",
+            slice(27, 33),
+            sv_path,
+            out_dir / "whisper_large_v3_mm.npz",
+            out_legacy_path=out_dir / "whisper_large_v3_rec_stats.npz",
+        )
+    if args.only in (None, "whisper_medium_ct2"):
         subprocess.run([sys.executable, str(Path(__file__).resolve()), "--ct2-worker"], check=True)
 
 

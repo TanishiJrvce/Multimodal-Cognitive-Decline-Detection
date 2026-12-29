@@ -1,16 +1,23 @@
 {
-  "pipeline": "V4_MultiEncoder_Speech_Foundation",
+  "pipeline": "V4_BlockSpherical_MultiEncoder_Speech_Foundation",
   "n_recordings": 275,
   "n_speakers": 141,
   "outer_cv": "5x5 StratifiedGroupKFold grouped strictly by speaker",
-  "decision_threshold": 0.5,
-  "threshold_tuning": "None (direct Bayes-consistent LogisticRegression posterior >= 0.50)",
-  "ensemble_weights": {
+  "decision_boundary": "prob >= 0.50 (logit >= 0.0 for log-odds Bayesian speaker pooling); zero test-fold tuning",
+  "ensemble_4found_weights": {
     "WV3_L30_32": 0.35,
     "WM_sp_pause": 0.3,
     "Joint_WV3_WM": 0.15,
     "WB_All13_pca": 0.12,
     "WL_L12_22": 0.08
+  },
+  "ensemble_blocksph_weights": {
+    "WV3_BlockSph": 0.25,
+    "WV3_MultiLayerSph": 0.22,
+    "WM_BlockSph": 0.2,
+    "Joint_Whisper_Sph": 0.15,
+    "WB_All13_pca": 0.1,
+    "WavLM_Dual_Sph": 0.08
   },
   "nuisance_modes": {
     "audio_only": [
@@ -44,12 +51,15 @@
     "suffix"
   ],
   "feature_sha256": {
+    "sv_target_sim_50hz.npz": "80e711d1946e436c899bdf03df90178886e152e1515cfce4e471abf5f2ef08f4",
     "wavlm_frame_stats.npz": "689b315a0ff39c2b2265e4cdfd56d8829241debd2a2d68b0838051e2f43fb1ec",
     "wavlm_large_rec_stats.npz": "fce37e49ef6731f861fb1c4a70cca3b62b43568746a94cd14c503897b6aa85dc",
+    "whisper_large_v3_mm.npz": "9ac4c7e962993ef241f8c8da95e379e072323d22d0475d96e91c0367774391e8",
     "whisper_large_v3_rec_stats.npz": "2fa657d141fc3627dbcceb445e531ef7e5313d133d0ca79eefdf7141bcc13e6d",
+    "whisper_medium_25L_mm.npz": "b28594c459595a3df5fd47aa49d48b1007a5a57dc6502efa6324407b10548c90",
     "whisper_medium_rec_stats.npz": "0aa58603131925c3c761e9c80fe4c727fb4cdff052a8f15bf9496e600e9da6dc",
     "whisper_medium_speech_pause.npz": "4f4dc17e888574ee90a1fe80cbc162f0694bf6ffde9cd4beb3aefe5eeeb044b9",
     "whisper_small_rec_stats.npz": "4f6be7b2977ec08304c595b76431f599aa93e99d7b94418c773d173f315751d1"
   },
-  "runtime_seconds": 25.76
+  "runtime_seconds": 53.31
 }

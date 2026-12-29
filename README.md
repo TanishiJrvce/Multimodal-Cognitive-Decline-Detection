@@ -88,21 +88,24 @@ pip install -e .
 pip install -r requirements.txt
 ```
 
-### V4 Multi-Encoder Speech Foundation Pipeline & Year-Bucket Evaluation (`data/results/v4/`)
+### V4 Block-Spherical & Multi-Encoder Speech Foundation Pipeline (`data/results/v4/`)
 
-Combining complementary frozen speech foundation encoders (`Whisper-Large-v3-Turbo` upper decoder-interface layers `L30–32`, `Whisper-Medium.en` with word-timestamp speech-minus-pause contrast and frame velocity, `WavLM-Base-Plus` All-13 PCA, and `WavLM-Large` deep prosodic layers `L12–22`) with speaker-equiweighted logistic heads (`1 / n_clips(speaker)`, standard `p >= 0.50` threshold, zero test-fold tuning) and train-only Ridge nuisance orthogonalisation under the identical `5 × 5` speaker-disjoint CV (`ENS_4Foundation`) yields:
+Combining hierarchical upper-layer representations from `Whisper-Large-v3-Turbo` (`5M` hours), `Whisper-Medium.en` (`680k` hours, 25 layers + post-LN states), `WavLM-Base-Plus`, and `WavLM-Large` with unsupervised `WavLM-SV` target-interviewee diarisation, word-timestamp speech-minus-pause contrast, inter-decile range (`IQR`), block-wise spherical (`L2`) cosine heads (`C = 30`), train-only Ridge nuisance orthogonalisation, and Bayesian log-odds (`logit >= 0.0`) speaker pooling under strict `5 × 5` speaker-disjoint CV (zero test-fold threshold tuning) yields:
 
-- **Pure audio nuisance removal (`audio_only`):** **`75.4% ± 6.8%` per-fold speaker accuracy** (`78.0%` 5-seed OOF speaker accuracy, `78.3%` balanced accuracy, **`0.843` speaker AUC**) and **`70.1% ± 6.5%` per-fold recording accuracy** (`73.8%` 5-seed OOF recording accuracy, `0.769` recording AUC).
-- **Quality + sex/ethnicity nuisance removal (`qual_demog`):** **`77.6% ± 7.5%` per-fold speaker accuracy** (`78.7%` 5-seed OOF speaker accuracy, `79.1%` balanced accuracy, **`0.852` speaker AUC**; `79.4%` OOF speaker accuracy for `WV3_L30_32` solo) and **`71.0% ± 5.9%` per-fold recording accuracy** (`71.6%` OOF recording accuracy, `0.777` recording AUC).
-- **Stratified accuracy by time-before-symptom-onset bucket (`ENS_4Foundation` 5-seed OOF vs. comparison controls, `data/results/v4/year_bucket_accuracy_v4.csv`):**
-  - **Post-onset (`0 y`, `23` dementia speakers):** **`79.8%` speaker accuracy** (`79.3%` pure-audio balanced accuracy), **`76.3%` pure-audio recording accuracy** (`74.6%` `qual_demog`)
-  - **`0–5 y` pre-onset (`5 y`, `37` dementia speakers):** **`77.6%` speaker accuracy**, **`0.828`–`0.835` speaker AUC**, **`75.1%` pure-audio recording accuracy**
-  - **Clinical proximity (`<= 5 y` pre-onset + post-onset, `52` dementia speakers):** **`77.9%` pure-audio speaker accuracy** (`77.0%` `qual_demog`), **`75.6%` pure-audio recording accuracy**
-  - **`5–10 y` pre-onset (`10 y`, `30` dementia speakers):** **`80.2%` `qual_demog` speaker accuracy** (`79.1%` pure-audio), **`0.842`–`0.861` speaker AUC**, **`75.0%` pure-audio recording accuracy**
-  - **`10–15 y` pre-onset (`15 y`, `25` dementia speakers):** **`76.7%` speaker accuracy**, **`0.767`–`0.772` speaker AUC**, **`73.9%` pure-audio recording accuracy**
+- **`WV3_MultiLayerSph` (`Whisper-Large-v3` Hierarchical Block-Spherical Head + `WavLM-SV` Target-Speech-Minus-Pause Contrast):**
+  - **Pure audio nuisance removal (`audio_only`):** **`77.6% ± 7.8%` per-fold speaker accuracy** (**`80.1%` 5-seed OOF speaker accuracy**, `80.7%` balanced accuracy, **`0.845` speaker AUC**, `0.776` recording AUC).
+  - **Quality + sex/ethnicity nuisance removal (`qual_demog`):** **`78.4% ± 7.8%` per-fold speaker accuracy** (**`83.7%` 5-seed OOF speaker accuracy**, `84.3%` balanced accuracy, `80.0%` sensitivity, `88.5%` specificity, **`0.861` speaker AUC**, `72.0%` OOF recording accuracy).
+- **`ENS_BlockSph_V4` (4-Encoder Multi-Moment Block-Spherical Ensemble):** **`81.6%` OOF speaker accuracy** (`82.0%` balanced accuracy, **`0.857` speaker AUC**, **`0.783` OOF recording AUC**, `72.0%` recording accuracy).
+- **`ENS_4Foundation` (4-Encoder Probability Ensemble):** **`73.8%` pure-audio OOF recording accuracy** (`76.3%` post-onset recording accuracy, `78.0%–78.7%` OOF speaker accuracy, `0.843–0.852` speaker AUC).
+- **Stratified speaker accuracy by time-before-symptom-onset bucket (`WV3_MultiLayerSph` / `ENS_BlockSph_V4` 5-seed OOF vs. comparison controls, `data/results/v4/year_bucket_accuracy_v4.csv`):**
+  - **Post-onset (`0 y`, `23` dementia speakers):** **`83.3%` (`audio_only`) · `85.7%` (`qual_demog`)** (`82.1%` `ENS_BlockSph_V4`)
+  - **`0–5 y` pre-onset (`5 y`, `37` dementia speakers):** **`82.7%` (`audio_only`) · `84.7%` (`qual_demog`)** (`0.841` AUC `ENS_BlockSph_V4`)
+  - **Clinical proximity (`<= 5 y` pre-onset + post-onset, `52` dementia speakers):** **`81.4%` (`audio_only`) · `83.2%` (`qual_demog`)**
+  - **`5–10 y` pre-onset (`10 y`, `30` dementia speakers):** **`83.5%` (`audio_only`) · `86.8%` (`qual_demog`, `0.874` AUC)**
+  - **`10–15 y` pre-onset (`15 y`, `25` dementia speakers):** **`80.2%` (`audio_only`) · `82.6%` (`qual_demog`)** (`80.2%` / `0.804` AUC `ENS_BlockSph_V4`)
 
 ```bash
-# 1. Extract frozen V4 speech foundation representations (WavLM-Base, WavLM-Large, Whisper-Medium.en, Whisper-Large-v3)
+# 1. Extract frozen V4 speech foundation & WavLM-SV target-speaker multi-moment representations
 python scripts/31_extract_foundation_v4.py
 
 # 2. Run leak-free 5x5 speaker-disjoint evaluation & year-bucket breakdown (writes data/results/v4/*)
