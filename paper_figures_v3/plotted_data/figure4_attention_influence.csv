@@ -1,0 +1,5 @@
+experiment,scheme,display_label,n_speakers,top_abs_dlogit,rand_abs_dlogit,diff_top_minus_rand,ci_low,ci_high,color,marker,filled
+seg_fused,discrete_top20pct,Top-20% windows · Attention cls.,134,0.1536788787012827,0.0703034583658712,0.0833754203354115,0.0720284246429349,0.0962270285550068,#0072B2,o,True
+seg_joint,discrete_top20pct,Top-20% windows · Attention joint,134,0.1311931882750947,0.0653218013566451,0.0658713869184495,0.053721525760262,0.0794768738142908,#D55E00,s,True
+seg_fused,contiguous_span3_20s,Contiguous 3-win. span · Attention cls.,129,0.172512509026721,0.1198888999585649,0.0526236090681561,0.0413321457283396,0.0648525263256428,#0072B2,o,False
+seg_joint,contiguous_span3_20s,Contiguous 3-win. span · Attention joint,129,0.1539422415654134,0.1115609520882787,0.0423812894771346,0.0313275082304604,0.0554799581004986,#D55E00,s,False

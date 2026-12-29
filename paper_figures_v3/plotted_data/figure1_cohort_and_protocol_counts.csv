@@ -1,0 +1,2 @@
+total_recordings,total_speakers,dementia_speakers,dementia_recordings,comparison_speakers,comparison_recordings,v3_windows_total,v3_windows_ge3_words,ordered_recordings,ordered_speakers_any,ordered_speakers_ge2_distinct_buckets,ordered_recordings_metadata_url_matched,outer_folds,random_seeds,total_outer_splits,outer_train_recordings,outer_test_recordings,inner_train_recordings,inner_val_recordings,outer_test_speakers_min,outer_test_speakers_max
+275,141,80,126,61,149,2865,2822,82,36,31,79,5,5,25,220,55,176,44,28,29

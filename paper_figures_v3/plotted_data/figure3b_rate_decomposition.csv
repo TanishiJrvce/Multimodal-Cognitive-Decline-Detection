@@ -1,0 +1,4 @@
+component,display_label,n_speakers,mean_log_change,ci_low,ci_high,geometric_pct_change,share_of_mean_log_slowing_pct,sign_flip_p,bh_q,source,color,marker
+log_r,Total word rate Δ ln(words/s),31,-0.0946288348474946,-0.1873532704961296,-0.0064042606850804,-9.028947534088068,100.0,0.0478952104789521,0.071326200713262,data/results/v2/rate_decomposition.csv,#D55E00,D
+log_a,Pause-excl. delivery Δ ln(artic. rate),31,-0.085356200041326,-0.167803224796447,-0.0019034875909782,-8.181483144940643,90.20104725889047,0.0534946505349465,0.071326200713262,data/results/v2/rate_decomposition.csv,#009E73,s
+log_nonpause,Non-pause share Δ ln(1 − pause),31,-0.0092726348061685,-0.0520363955758304,0.0293903729926039,-0.9229776500149658,9.79895274110949,0.672932706729327,0.672932706729327,data/results/v2/rate_decomposition.csv,#0072B2,o
