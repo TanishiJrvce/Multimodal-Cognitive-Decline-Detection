@@ -88,6 +88,30 @@ pip install -e .
 pip install -r requirements.txt
 ```
 
+### V4 Multi-Encoder Speech Foundation Pipeline & Year-Bucket Evaluation (`data/results/v4/`)
+
+Combining complementary frozen speech foundation encoders (`Whisper-Large-v3-Turbo` upper decoder-interface layers `L30–32`, `Whisper-Medium.en` with word-timestamp speech-minus-pause contrast and frame velocity, `WavLM-Base-Plus` All-13 PCA, and `WavLM-Large` deep prosodic layers `L12–22`) with speaker-equiweighted logistic heads (`1 / n_clips(speaker)`, standard `p >= 0.50` threshold, zero test-fold tuning) and train-only Ridge nuisance orthogonalisation under the identical `5 × 5` speaker-disjoint CV (`ENS_4Foundation`) yields:
+
+- **Pure audio nuisance removal (`audio_only`):** **`75.4% ± 6.8%` per-fold speaker accuracy** (`78.0%` 5-seed OOF speaker accuracy, `78.3%` balanced accuracy, **`0.843` speaker AUC**) and **`70.1% ± 6.5%` per-fold recording accuracy** (`73.8%` 5-seed OOF recording accuracy, `0.769` recording AUC).
+- **Quality + sex/ethnicity nuisance removal (`qual_demog`):** **`77.6% ± 7.5%` per-fold speaker accuracy** (`78.7%` 5-seed OOF speaker accuracy, `79.1%` balanced accuracy, **`0.852` speaker AUC**; `79.4%` OOF speaker accuracy for `WV3_L30_32` solo) and **`71.0% ± 5.9%` per-fold recording accuracy** (`71.6%` OOF recording accuracy, `0.777` recording AUC).
+- **Stratified accuracy by time-before-symptom-onset bucket (`ENS_4Foundation` 5-seed OOF vs. comparison controls, `data/results/v4/year_bucket_accuracy_v4.csv`):**
+  - **Post-onset (`0 y`, `23` dementia speakers):** **`79.8%` speaker accuracy** (`79.3%` pure-audio balanced accuracy), **`76.3%` pure-audio recording accuracy** (`74.6%` `qual_demog`)
+  - **`0–5 y` pre-onset (`5 y`, `37` dementia speakers):** **`77.6%` speaker accuracy**, **`0.828`–`0.835` speaker AUC**, **`75.1%` pure-audio recording accuracy**
+  - **Clinical proximity (`<= 5 y` pre-onset + post-onset, `52` dementia speakers):** **`77.9%` pure-audio speaker accuracy** (`77.0%` `qual_demog`), **`75.6%` pure-audio recording accuracy**
+  - **`5–10 y` pre-onset (`10 y`, `30` dementia speakers):** **`80.2%` `qual_demog` speaker accuracy** (`79.1%` pure-audio), **`0.842`–`0.861` speaker AUC**, **`75.0%` pure-audio recording accuracy**
+  - **`10–15 y` pre-onset (`15 y`, `25` dementia speakers):** **`76.7%` speaker accuracy**, **`0.767`–`0.772` speaker AUC**, **`73.9%` pure-audio recording accuracy**
+
+```bash
+# 1. Extract frozen V4 speech foundation representations (WavLM-Base, WavLM-Large, Whisper-Medium.en, Whisper-Large-v3)
+python scripts/31_extract_foundation_v4.py
+
+# 2. Run leak-free 5x5 speaker-disjoint evaluation & year-bucket breakdown (writes data/results/v4/*)
+python scripts/32_train_evaluate_v4.py
+
+# 3. Run full 35-test verification suite (V1, V2, V3, and V4 anti-leakage tests)
+python -m pytest -v
+```
+
 ### V3 Segment Pipeline & Enhanced Verification Suite
 ```bash
 # 1. Extract 16 kHz audio, 13-layer WavLM windows, and Whisper-small.en aligned BERT windows (uses CUDA/MPS/CPU)

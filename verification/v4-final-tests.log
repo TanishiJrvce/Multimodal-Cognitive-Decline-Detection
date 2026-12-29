@@ -1,0 +1,54 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.0.3, pluggy-1.6.0 -- C:\Users\jtani\AppData\Local\Programs\Python\Python312\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\jtani\.gemini\antigravity\scratch\Multimodal-Cognitive-Decline-Detection
+configfile: pyproject.toml
+plugins: anyio-4.13.0, asyncio-1.3.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 35 items
+
+tests/test_core.py::test_pairs_need_basis PASSED                         [  2%]
+tests/test_core.py::test_speaker_disjoint_folds PASSED                   [  5%]
+tests/test_core.py::test_model_loss PASSED                               [  8%]
+tests/test_protocol_v2.py::test_unique_classification_and_joint_checkpoint_names PASSED [ 11%]
+tests/test_protocol_v2.py::test_outcome_and_metadata_rejected PASSED     [ 14%]
+tests/test_protocol_v2.py::test_train_only_preprocessing_is_independent_of_test_values PASSED [ 17%]
+tests/test_protocol_v2.py::test_all_real_outer_and_inner_partitions_are_disjoint PASSED [ 20%]
+tests/test_protocol_v2.py::test_real_pair_builder_excludes_ties_and_other_partitions PASSED [ 22%]
+tests/test_protocol_v2.py::test_feat_only_needs_no_embeddings_and_other_variants_fail_closed PASSED [ 25%]
+tests/test_protocol_v2.py::test_alignment_uses_index_not_file_order_and_rejects_duplicate_indices PASSED [ 28%]
+tests/test_protocol_v2.py::test_state_fit_rejects_unidentified_or_mixed_model_scores PASSED [ 31%]
+tests/test_protocol_v2.py::test_explicit_ranking_batches_have_observed_gradients PASSED [ 34%]
+tests/test_v1_corrections.py::test_mask_all_present PASSED               [ 37%]
+tests/test_v1_corrections.py::test_mask_feat_only PASSED                 [ 40%]
+tests/test_v1_corrections.py::test_mask_audio_only PASSED                [ 42%]
+tests/test_v1_corrections.py::test_mask_text_only PASSED                 [ 45%]
+tests/test_v1_corrections.py::test_mask_original_bug_fixed PASSED        [ 48%]
+tests/test_v1_corrections.py::test_excluded_stream_cannot_affect_output PASSED [ 51%]
+tests/test_v1_corrections.py::test_speaker_disjointness PASSED           [ 54%]
+tests/test_v1_corrections.py::test_no_same_bucket_pairs PASSED           [ 57%]
+tests/test_v1_corrections.py::test_no_nan_inf_in_screened_features PASSED [ 60%]
+tests/test_v1_corrections.py::test_embedding_alignment PASSED            [ 62%]
+tests/test_v1_corrections.py::test_speaker_label_consistency PASSED      [ 65%]
+tests/test_v1_corrections.py::test_gmm_accepts_k1 PASSED                 [ 68%]
+tests/test_v1_corrections.py::test_predictions_speaker_disjoint PASSED   [ 71%]
+tests/test_v3_pipeline.py::test_segnet_attention_and_mean_pooling_window_permutation_invariance PASSED [ 74%]
+tests/test_v3_pipeline.py::test_segnet_text_mask_zeroes_low_word_windows_strictly PASSED [ 77%]
+tests/test_v3_pipeline.py::test_v3_deconfound_uses_train_windows_only PASSED [ 80%]
+tests/test_v3_pipeline.py::test_v3_all_275_transcripts_pin_small_en PASSED [ 82%]
+tests/test_v3_pipeline.py::test_v2_consistent_temporal_protocol_handles_ties_and_speaker_balance PASSED [ 85%]
+tests/test_v3_pipeline.py::test_v3_saved_predictions_speaker_disjoint_and_reproduce_metrics PASSED [ 88%]
+tests/test_v3_pipeline.py::test_v3_same_model_scores_no_cross_fold_proxy PASSED [ 91%]
+tests/test_v3_pipeline.py::test_privacy_no_named_speakers_in_dashboard_demo_clips_or_trajectory_figures PASSED [ 94%]
+tests/test_v4_accuracy_pipeline.py::test_v4_train_test_strict_isolation_no_test_leakage PASSED [ 97%]
+tests/test_v4_accuracy_pipeline.py::test_v4_saved_results_speaker_disjoint_and_reproducible PASSED [100%]
+
+============================== warnings summary ===============================
+tests/test_v1_corrections.py::test_gmm_accepts_k1
+  C:\Users\jtani\AppData\Local\Programs\Python\Python312\Lib\site-packages\joblib\externals\loky\backend\context.py:131: UserWarning: Could not find the number of physical cores for the following reason:
+  [WinError 2] The system cannot find the file specified
+  Returning the number of logical cores instead. You can silence this warning by setting LOKY_MAX_CPU_COUNT to the number of cores you want to use.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 35 passed, 1 warning in 13.33s ========================

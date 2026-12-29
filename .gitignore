@@ -41,3 +41,7 @@ dashboard/.taste-skill/
 ## ── V3 segment pipeline (regenerable; large or derived from downloaded audio) ──
 data/processed/seg/audio16k/
 data/processed/seg/*.npy
+
+## ── V4 multi-encoder foundation representations (regenerable large arrays) ──
+data/processed/v4/*.npz
+data/processed/v4/*.npy

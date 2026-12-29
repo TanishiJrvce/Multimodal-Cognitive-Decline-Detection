@@ -1,0 +1,55 @@
+{
+  "pipeline": "V4_MultiEncoder_Speech_Foundation",
+  "n_recordings": 275,
+  "n_speakers": 141,
+  "outer_cv": "5x5 StratifiedGroupKFold grouped strictly by speaker",
+  "decision_threshold": 0.5,
+  "threshold_tuning": "None (direct Bayes-consistent LogisticRegression posterior >= 0.50)",
+  "ensemble_weights": {
+    "WV3_L30_32": 0.35,
+    "WM_sp_pause": 0.3,
+    "Joint_WV3_WM": 0.15,
+    "WB_All13_pca": 0.12,
+    "WL_L12_22": 0.08
+  },
+  "nuisance_modes": {
+    "audio_only": [
+      "snr_db",
+      "loudness_dbfs",
+      "peak",
+      "bw99_hz",
+      "duration_s",
+      "f0_mean",
+      "f0_std"
+    ],
+    "qual_demog": [
+      "snr_db",
+      "loudness_dbfs",
+      "peak",
+      "bw99_hz",
+      "duration_s",
+      "f0_mean",
+      "f0_std",
+      "gender_onehot_train",
+      "ethnicity_onehot_train"
+    ]
+  },
+  "excluded_columns": [
+    "birth_year",
+    "death",
+    "dementia type",
+    "first symptoms",
+    "group",
+    "label",
+    "suffix"
+  ],
+  "feature_sha256": {
+    "wavlm_frame_stats.npz": "689b315a0ff39c2b2265e4cdfd56d8829241debd2a2d68b0838051e2f43fb1ec",
+    "wavlm_large_rec_stats.npz": "fce37e49ef6731f861fb1c4a70cca3b62b43568746a94cd14c503897b6aa85dc",
+    "whisper_large_v3_rec_stats.npz": "2fa657d141fc3627dbcceb445e531ef7e5313d133d0ca79eefdf7141bcc13e6d",
+    "whisper_medium_rec_stats.npz": "0aa58603131925c3c761e9c80fe4c727fb4cdff052a8f15bf9496e600e9da6dc",
+    "whisper_medium_speech_pause.npz": "4f4dc17e888574ee90a1fe80cbc162f0694bf6ffde9cd4beb3aefe5eeeb044b9",
+    "whisper_small_rec_stats.npz": "4f6be7b2977ec08304c595b76431f599aa93e99d7b94418c773d173f315751d1"
+  },
+  "runtime_seconds": 25.76
+}
