@@ -1,20 +1,20 @@
-% Table 2: Stratified Accuracy by Time-Before-Symptoms Year Buckets (V4 WV3_MultiLayerSph)
+% Table 2: Stratified Accuracy by Time-Before-Symptoms Year Buckets (V4 SphericalFusionNet_WV3)
 \begin{table*}[t]
 \centering
-\caption{Held-out 5-seed OOF classification accuracy and ROC-AUC stratified by supplied time-before-symptom-onset buckets (each evaluated against the 61 held-out comparison speakers / 149 control recordings using standard $\text{logit} \ge 0$ boundary with zero test-fold threshold tuning).}
+\caption{Held-out 5-seed OOF classification accuracy and ROC-AUC of the V4 PyTorch \texttt{SphericalBlockFusionNet} stratified by supplied time-before-symptom-onset buckets (each evaluated against the 61 held-out comparison speakers / 149 control recordings using standard $\text{logit} \ge 0$ boundary with zero test-fold threshold tuning).}
 \label{tab:year_buckets}
 \footnotesize
 \begin{tabular}{lccccccc}
 \toprule
 Onset Horizon Bucket & Dem. Spk (Rec.) & Audio-Only Spk. ACC & Audio-Only Spk. AUC & Deconf. Spk. ACC & Deconf. Spk. BAC & Deconf. Spk. AUC & Deconf. Rec. ACC \\
 \midrule
-10--15 y pre-onset (15 y) & 25 (27) & $80.2\%$ & $0.792$ & $82.6\%$ & $78.3\%$ & $0.796$ & $72.2\%$ \\
-5--10 y pre-onset (10 y) & 30 (31) & $83.5\%$ & $0.862$ & $86.8\%$ & $85.9\%$ & $0.874$ & $74.4\%$ \\
-0--5 y pre-onset (5 y) & 37 (44) & $82.7\%$ & $0.818$ & $84.7\%$ & $83.5\%$ & $0.832$ & $73.6\%$ \\
-Post-onset (0 y) & 23 (24) & $83.3\%$ & $0.825$ & $85.7\%$ & $83.4\%$ & $0.819$ & $74.0\%$ \\
+10--15 y pre-onset (15 y) & 25 (27) & $80.2\%$ & $0.795$ & $82.6\%$ & $78.3\%$ & $0.795$ & $72.7\%$ \\
+5--10 y pre-onset (10 y) & 30 (31) & $83.5\%$ & $0.861$ & $86.8\%$ & $85.9\%$ & $0.874$ & $75.0\%$ \\
+0--5 y pre-onset (5 y) & 37 (44) & $82.7\%$ & $0.817$ & $84.7\%$ & $83.5\%$ & $0.828$ & $73.1\%$ \\
+Post-onset (0 y) & 23 (24) & $83.3\%$ & $0.821$ & $85.7\%$ & $83.4\%$ & $0.820$ & $74.0\%$ \\
 \midrule
-Clinical proximity ($\le 5$ y + post) & 52 (68) & $81.4\%$ & $0.815$ & $83.2\%$ & $82.7\%$ & $0.823$ & $73.3\%$ \\
-Full cohort (all horizons) & 80 (126) & $80.1\%$ & $0.845$ & $83.7\%$ & $84.3\%$ & $0.861$ & $72.0\%$ \\
+Clinical proximity ($\le 5$ y + post) & 52 (68) & $81.4\%$ & $0.812$ & $83.2\%$ & $82.7\%$ & $0.821$ & $72.8\%$ \\
+Full cohort (all horizons) & 80 (126) & $80.9\%$ & $0.845$ & $84.4\%$ & $84.9\%$ & $0.860$ & $72.4\%$ \\
 \bottomrule
 \end{tabular}
 \end{table*}

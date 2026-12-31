@@ -21,7 +21,6 @@ import pandas as pd
 import matplotlib as mpl
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
-from scipy.special import logit
 from sklearn.metrics import accuracy_score, roc_auc_score
 
 HERE = Path(__file__).resolve().parent
@@ -50,10 +49,10 @@ mpl.rcParams.update({
 
 # Colourblind-safe Okabe-Ito & high-contrast print palette
 C_BLUE   = "#0072B2"  # V3 primary models / fixed probes
-C_NAVY   = "#0B3C5D"  # V4 pure audio-only foundation models
+C_NAVY   = "#0B3C5D"  # V4 pure audio-only SphericalBlockFusionNet / foundation models
 C_VERM   = "#D55E00"  # V2 models / heuristic interval caps
-C_TEAL   = "#009E73"  # Nested inner-CV selection / algebraic delivery component / V4 multi-encoder
-C_PURP   = "#882255"  # Sensitivity (train-only linear residualisation) analyses
+C_TEAL   = "#009E73"  # V4 dual-pathway architecture / algebraic delivery component
+C_PURP   = "#882255"  # Train-only quality+demographics residualised analyses
 C_GREY   = "#5C6670"  # Quality baseline / cross-sectional logit reference
 C_LIGHT  = "#E9EEF3"
 C_BORDER = "#B8C4D0"
@@ -145,7 +144,7 @@ def verify_cohort_counts() -> dict:
 
 
 # ==============================================================================
-# FIGURE 1 — STUDY, V2/V3/V4 ARCHITECTURE & EVALUATION OVERVIEW (7.16 x 3.50 in)
+# FIGURE 1 — STUDY, V2/V3/V4 ARCHITECTURE & EVALUATION OVERVIEW (7.16 x 3.52 in)
 # ==============================================================================
 def make_figure1(c: dict) -> None:
     fig, ax = plt.subplots(figsize=(7.16, 3.52))
@@ -229,17 +228,16 @@ def make_figure1(c: dict) -> None:
         edge=C_BLUE, fill="#FBFDFF", title_bg="#DCEEFB", title_color="#0A3D62", title_fs=6.5, body_fs=5.8,
     )
 
-    # 2c. V4 Foundation & Block-Spherical Path
+    # 2c. V4 Dual-Pathway PyTorch SphericalBlockFusionNet Path
     draw_box(
         29.2, 11.2, 41.0, 12.5,
-        "2c. V4 Foundation & Block-Spherical Path",
+        "2c. V4 Dual-Pathway SphericalBlockFusionNet",
         (
-            "• Frozen Whisper-Large-v3 (33L), Whisper-Medium.en (25L),\n"
-            "  WavLM-Large (25L) & WavLM-Base + WavLM-SV diarisation\n"
-            "• Target-speaker speech-minus-pause, IQR & block-L2 cosine\n"
-            "  LR (speaker-equiweighted + train-only Ridge deconf.)"
+            "• Whisper-v3 (33L), Whisper-Med, WavLM-L/B + SV\n"
+            "• Path A: Block-L2 GELU encoders + Gated Block-Attention\n"
+            "  + wide spherical skip; Path B: FusionNet ranking (λ=0.5)"
         ),
-        edge=C_TEAL, fill="#FAFFFD", title_bg="#D6F5EC", title_color="#065F46", title_fs=6.5, body_fs=5.8,
+        edge=C_TEAL, fill="#FAFFFD", title_bg="#D6F5EC", title_color="#065F46", title_fs=6.45, body_fs=5.72,
     )
 
     # 3. Right: Separate Outputs
@@ -250,7 +248,7 @@ def make_figure1(c: dict) -> None:
             "• Speaker & recording ACC / AUC\n"
             "• Stratified onset-horizon buckets\n"
             "  (10–15y, 5–10y, 0–5y, post-onset)\n"
-            "• Matched pooling & probe ablations"
+            "• Neural vs. probe ablations"
         ),
         edge="#334155", fill="#FFFFFF", title_bg="#E2E8F0", title_fs=6.45, body_fs=5.8,
     )
@@ -258,7 +256,7 @@ def make_figure1(c: dict) -> None:
         72.8, 23.8, 26.7, 11.8,
         "3b. Supplied-Order Ranking",
         (
-            "• Pairwise bucket loss (λ = 0.5)\n"
+            "• Disentangled rank head (λ = 0.5)\n"
             f"• Held-out speaker-balanced\n"
             f"  concordance ({c['ordered_speakers_ge2_distinct_buckets']} speakers)\n"
             "• Cross-sectional logit references"
@@ -267,11 +265,11 @@ def make_figure1(c: dict) -> None:
     )
     draw_box(
         72.8, 11.2, 26.7, 11.4,
-        "3c. Window-Influence Audit",
+        "3c. Gate & Window Audits",
         (
             "• Top-20% & contiguous 3-win.\n"
             "  (20 s) removal vs. random\n"
-            "• Blinded acoustic/ASR audit"
+            "• Block-attention & ASR audits"
         ),
         edge=C_BLUE, fill="#FFFFFF", title_bg="#DCEEFB", title_color="#0A3D62", title_fs=6.45, body_fs=5.8,
     )
@@ -296,7 +294,7 @@ def make_figure1(c: dict) -> None:
     ax.text(
         1.7, 2.7,
         f"• Train-only fitting: scalers, PCA, Ridge nuisance orthogonalisers, and speaker weights (1/n_clips) fit strictly on outer-train;\n"
-        f"  neural epochs use grouped inner split ({c['inner_train_recordings']}/{c['inner_val_recordings']}); longitudinal & horizon CIs resample speakers (5,000 draws).",
+        f"  neural progression epochs use grouped inner split ({c['inner_train_recordings']}/{c['inner_val_recordings']}); longitudinal & horizon CIs resample speakers (5,000 draws).",
         ha="left", va="center", fontsize=5.9, linespacing=1.20, color=C_INK, zorder=4,
     )
 
@@ -313,13 +311,14 @@ def make_figure1(c: dict) -> None:
     arrow(70.4, 26.8, 72.6, 17.2, color=C_BLUE)
 
     arrow(70.4, 19.5, 72.6, 39.0, color=C_TEAL)
-    arrow(70.4, 15.8, 72.6, 27.2, color=C_TEAL)
+    arrow(70.4, 16.5, 72.6, 27.5, color=C_TEAL)
+    arrow(70.4, 13.8, 72.6, 15.8, color=C_TEAL)
 
     save_dual(fig, "figure1_overview")
 
 
 # ==============================================================================
-# FIGURE 2 — CLASSIFICATION, POOLING & V4 FOUNDATION SCALING (7.16 x 3.62 in)
+# FIGURE 2 — CLASSIFICATION, POOLING & V4 NEURAL SCALING (7.16 x 3.65 in)
 # ==============================================================================
 def make_figure2() -> None:
     fm3 = pd.read_csv(ROOT / "data/results/v3/fold_metrics_v3.csv")
@@ -356,7 +355,6 @@ def make_figure2() -> None:
     sum_a_df = pd.DataFrame(sum_a_rows)
     sum_a_df.to_csv(PLOT_DIR / "figure2a_summary.csv", index=False)
 
-    # Panel B: Outer-Fold Speaker AUC progression across V3 probes & V4 foundation models (all 25 splits)
     fm4_aud = fm4[fm4["mode"] == "audio_only"]
     fm4_qd = fm4[fm4["mode"] == "qual_demog"]
 
@@ -367,10 +365,10 @@ def make_figure2() -> None:
         ("V3 Uniform all-13 WavLM", nl3, "B_lr_wavlm_all13", "spk_auc", "auc", "v3_probe", C_BLUE, "D", True),
         ("V4 Whisper-Med.en (−aud.)", fm4_aud, "WM_sp_pause", "spk_auc", "rec_auc", "v4_audio", C_NAVY, "o", True),
         ("V4 4-Enc. Ensemble (−aud.)", fm4_aud, "ENS_4Foundation", "spk_auc", "rec_auc", "v4_audio", C_NAVY, "s", True),
-        ("V4 WV3 Block-Sph (−aud.)", fm4_aud, "WV3_MultiLayerSph", "spk_auc", "rec_auc", "v4_audio", C_NAVY, "D", True),
+        ("V4 SphericalFusionNet (−aud.)", fm4_aud, "SphericalFusionNet_WV3", "spk_auc", "rec_auc", "v4_audio", C_NAVY, "D", True),
         ("V3 WavLM L4–9 (−qual, −dem)", cb3, "B_lr_wavlm_deconf_qual_demog", "spk_auc", "auc", "sensitivity", C_PURP, "^", False),
-        ("V4 4-Enc. Block-Sph (−qual, −dem)", fm4_qd, "ENS_BlockSph_V4", "spk_auc", "rec_auc", "sensitivity", C_PURP, "s", False),
-        ("V4 WV3 Block-Sph (−qual, −dem)", fm4_qd, "WV3_MultiLayerSph", "spk_auc", "rec_auc", "sensitivity", C_PURP, "D", False),
+        ("V4 SphFusionNet 4-Enc (−q, −d)", fm4_qd, "SphericalFusionNet_MultiEnc", "spk_auc", "rec_auc", "sensitivity", C_PURP, "s", False),
+        ("V4 SphericalFusionNet (−q, −d)", fm4_qd, "SphericalFusionNet_WV3", "spk_auc", "rec_auc", "sensitivity", C_PURP, "D", False),
     ]
 
     rows_b = []
@@ -394,7 +392,7 @@ def make_figure2() -> None:
 
     fig = plt.figure(figsize=(7.16, 3.65))
     ax1 = fig.add_axes([0.112, 0.20, 0.318, 0.71])
-    ax2 = fig.add_axes([0.640, 0.20, 0.345, 0.71])
+    ax2 = fig.add_axes([0.642, 0.20, 0.343, 0.71])
 
     # --- Panel A ---
     rng_jit = np.random.default_rng(42)
@@ -468,12 +466,12 @@ def make_figure2() -> None:
         )
 
     ax2.set_yticks(y_pos_b)
-    ax2.set_yticklabels(df_b.display_label.tolist(), fontsize=7.0)
+    ax2.set_yticklabels(df_b.display_label.tolist(), fontsize=6.95)
     ax2.set_xlim(0.49, 1.135)
     ax2.set_xticks([0.50, 0.60, 0.70, 0.80, 0.90])
     ax2.set_ylim(-0.70, 10.0)
     ax2.set_xlabel("Outer-Fold Speaker AUC (Mean ± Fold SD)")
-    ax2.set_title("B   V3 Probe → V4 Foundation Progression", loc="left", fontweight="bold", pad=6)
+    ax2.set_title("B   V3 Probe → V4 Neural Progression", loc="left", fontweight="bold", pad=6)
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
 
@@ -490,18 +488,18 @@ def make_figure2() -> None:
 
 
 # ==============================================================================
-# FIGURE 3 — LONGITUDINAL ORDERING & SPEECH CHANGE (7.16 x 3.05 in)
+# FIGURE 3 — LONGITUDINAL ORDERING & SPEECH CHANGE (7.16 x 3.12 in)
 # ==============================================================================
 def make_figure3() -> None:
     comp = pd.read_csv(ROOT / "data/results/v4/temporal_v2_v3_v4_comparison.csv").set_index("model")
 
     labels_a = [
-        ("V2_joint", "V2 joint (rec. + feat.)", C_VERM, "D", True, "-", "trained"),
+        ("V2_joint", "V2 FusionNet joint", C_VERM, "D", True, "-", "trained"),
+        ("V4_SphericalFusionNet_WV3_qd_prog", "V4 SphericalFusionNet (Path B)", C_TEAL, "D", True, "-", "trained"),
         ("V3_seg_joint", "V3 attention joint", C_BLUE, "o", True, "-", "trained"),
-        ("V3_seg_mean_joint", "V3 mean joint", C_BLUE, "s", True, "-", "trained"),
         ("V3_seg_mean_joint_deconf", "V3 mean joint (−quality)", C_PURP, "s", False, "-", "sensitivity"),
         ("V3_B_lr_wavlm_logit_ref", "V3 WavLM logit ref. (λ=0)", C_GREY, "o", False, "--", "logit_ref"),
-        ("V4_WV3_MultiLayerSph_qd", "V4 WV3 Block-Sph ref. (λ=0)", C_NAVY, "D", False, "--", "logit_ref"),
+        ("V4_SphericalFusionNet_WV3_qd_logit_ref", "V4 SphFusionNet cls. ref. (λ=0)", C_NAVY, "D", False, "--", "logit_ref"),
     ]
     rows_a = []
     for mid, lbl, col, mk, filled, ls, role in labels_a:
@@ -561,15 +559,15 @@ def make_figure3() -> None:
     df_b = pd.DataFrame(rows_b)
     df_b.to_csv(PLOT_DIR / "figure3b_rate_decomposition.csv", index=False)
 
-    fig = plt.figure(figsize=(7.16, 2.98))
-    ax1 = fig.add_axes([0.172, 0.16, 0.335, 0.74])
+    fig = plt.figure(figsize=(7.16, 3.04))
+    ax1 = fig.add_axes([0.180, 0.16, 0.328, 0.74])
     ax2 = fig.add_axes([0.655, 0.16, 0.330, 0.74])
 
     y_a = np.array([5.5, 4.5, 3.5, 2.5, 1.05, 0.05])
     add_vgrid(ax1, [0.4, 0.6, 0.7, 0.8], skip=0.5)
     ax1.axvline(0.50, color=C_INK, linestyle="--", linewidth=0.85, alpha=0.8, zorder=1)
     ax1.axhline(1.85, color="#CBD5E1", linestyle="-", linewidth=0.75, zorder=1)
-    ax1.text(0.362, 1.72, "Cross-sectional group logits (no ranking objective)", fontsize=5.95, style="italic", color=C_GREY, va="top")
+    ax1.text(0.362, 1.72, "Cross-sectional group logits (no ranking objective)", fontsize=5.90, style="italic", color=C_GREY, va="top")
 
     for idx, r in df_a.iterrows():
         yp = y_a[idx]
@@ -580,10 +578,10 @@ def make_figure3() -> None:
             fmt="none", ecolor=r.color, elinewidth=1.4, linestyle=r.ls, capsize=2.8, capthick=0.9, zorder=3,
         )
         ax1.scatter([r.concordance], [yp], marker=r.marker, s=32, facecolors=mfc, edgecolors=r.color, linewidths=1.2, zorder=4)
-        ax1.text(0.830, yp, f"{r.concordance:.3f} [{r.ci_low:.3f}, {r.ci_high:.3f}]", va="center", ha="left", fontsize=6.35, color=C_GREY if r.role == "logit_ref" else C_INK)
+        ax1.text(0.830, yp, f"{r.concordance:.3f} [{r.ci_low:.3f}, {r.ci_high:.3f}]", va="center", ha="left", fontsize=6.30, color=C_GREY if r.role == "logit_ref" else C_INK)
 
     ax1.set_yticks(y_a)
-    ax1.set_yticklabels(df_a.display_label.tolist(), fontsize=7.1)
+    ax1.set_yticklabels(df_a.display_label.tolist(), fontsize=6.95)
     ax1.set_xlim(0.35, 1.16)
     ax1.set_xticks([0.4, 0.5, 0.6, 0.7, 0.8])
     ax1.set_ylim(-0.52, 6.05)
@@ -700,7 +698,7 @@ def make_figure4() -> None:
 
 
 # ==============================================================================
-# FIGURE 5 — ACCURACY & AUC BY TIME-BEFORE-SYMPTOMS YEAR BUCKETS (7.16 x 3.22 in)
+# FIGURE 5 — ACCURACY & AUC BY TIME-BEFORE-SYMPTOMS YEAR BUCKETS (7.16 x 3.25 in)
 # ==============================================================================
 def make_figure5() -> None:
     b_df = pd.read_csv(ROOT / "data/results/v4/year_bucket_bootstrap_v4.csv")
@@ -718,8 +716,8 @@ def make_figure5() -> None:
     series_specs = [
         ("seg_fused", "V3 SegNet Attention", C_GREY, "v", ":", -0.18),
         ("B_lr_wavlm", "V3 WavLM Probe (L4–9)", C_BLUE, "o", "--", -0.06),
-        ("V4_WV3_Sph_audio", "V4 WV3 Block-Sph (Audio-only)", C_NAVY, "s", "-", +0.06),
-        ("V4_WV3_Sph_qd", "V4 WV3 Block-Sph (Qual+demog deconf.)", C_PURP, "D", "-", +0.18),
+        ("V4_SphFusionNet_audio", "V4 SphericalFusionNet (Audio-only)", C_NAVY, "s", "-", +0.06),
+        ("V4_SphFusionNet_qd", "V4 SphericalFusionNet (Qual+demog deconf.)", C_PURP, "D", "-", +0.18),
     ]
 
     fig = plt.figure(figsize=(7.16, 3.25))
@@ -744,7 +742,6 @@ def make_figure5() -> None:
         auc_lo = np.array([sub.loc[h[0], "spk_auc_ci_low"] for h in horizons])
         auc_hi = np.array([sub.loc[h[0], "spk_auc_ci_high"] for h in horizons])
 
-        # Connect temporal trajectory across the 4 chronological onset buckets (indices 0..3)
         ax1.plot(x_idx[:4] + dx, accs[:4], color=col, linestyle=ls, linewidth=1.25, alpha=0.85, zorder=3)
         ax1.errorbar(
             x_idx + dx, accs,
@@ -761,7 +758,7 @@ def make_figure5() -> None:
         )
         ax2.scatter(x_idx + dx, aucs, marker=mk, s=30, color=col, edgecolors="#FFFFFF", linewidths=0.6, zorder=4, label=lbl)
 
-        if mkey == "V4_WV3_Sph_qd":
+        if mkey == "V4_SphFusionNet_qd":
             for xi, av, ahi in zip(x_idx, accs, acc_hi):
                 ax1.text(xi + dx, ahi + 1.2, f"{av:.1f}%", ha="center", va="bottom", fontsize=6.15, fontweight="bold", color=C_PURP)
 
@@ -772,7 +769,7 @@ def make_figure5() -> None:
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)
 
-    ax1.set_ylim(46.0, 100.5)
+    ax1.set_ylim(46.0, 101.0)
     ax1.set_yticks([50, 60, 70, 80, 90])
     ax1.set_ylabel("Speaker Accuracy (%, vs. 61 Controls)")
     ax1.set_title("A   Speaker Accuracy by Onset-Year Bucket", loc="left", fontweight="bold", pad=6)
@@ -784,9 +781,9 @@ def make_figure5() -> None:
 
     handles, labels = ax1.get_legend_handles_labels()
     fig.legend(
-        handles, labels, loc="lower center", bbox_to_anchor=(0.52, 0.01), ncol=4,
+        handles, labels, loc="lower center", bbox_to_anchor=(0.51, 0.01), ncol=4,
         frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1",
-        borderpad=0.35, columnspacing=1.1, handletextpad=0.4, fontsize=6.6,
+        borderpad=0.35, columnspacing=0.95, handletextpad=0.38, fontsize=6.45,
     )
 
     save_dual(fig, "figure5_year_buckets")
@@ -826,17 +823,18 @@ def make_tables() -> None:
 
     rows_t1 = [
         ("V2 quality-only RF", "5 quality covariates, RF", ("v23", v2_base, "model", "B7_quality_RF")),
-        ("V2 classification fusion", "Rec. WavLM + BERT + handcrafted, MLP", ("v23", v2_oof, "experiment", "V_cls")),
-        ("V2 joint fusion", "Rec. WavLM + BERT + handcrafted, MLP + rank", ("v23", v2_oof, "experiment", "V_joint")),
+        ("V2 classification fusion", "Rec. WavLM + BERT + handcrafted, FusionNet", ("v23", v2_oof, "experiment", "V_cls")),
+        ("V2 joint fusion", "Rec. WavLM + BERT + handcrafted, FusionNet + rank", ("v23", v2_oof, "experiment", "V_joint")),
         ("V3 fixed L4–9 WavLM probe", "10 s WavLM L4–9 mean, PCA-20 + LR", ("v23", v3_oof, "experiment", "B_lr_wavlm")),
         ("V3 uniform all-13 WavLM probe", "10 s WavLM L0–12 mean, PCA-20 + LR", ("v23", v3_nl_oof, "model", "B_lr_wavlm_all13")),
         ("V3 mean audio–text cls.", "10 s WavLM + BERT, mean pooling", ("v23", v3_oof, "experiment", "seg_mean_fused")),
         ("V3 attention audio–text cls.", "10 s WavLM + BERT, gated attention", ("v23", v3_oof, "experiment", "seg_fused")),
         ("V3 attention audio–text joint", "10 s WavLM + BERT, gated attention + rank", ("v23", v3_oof, "experiment", "seg_joint")),
         ("V4 4-Foundation (audio-only)", "WV3 + WM + WB + WL (−audio Ridge), prob. blend", ("v4", "audio_only", "ENS_4Foundation")),
-        ("V4 WV3 Block-Sph (audio-only)", "WV3 L25–32 + SV speech-pause (−audio), block-L2", ("v4", "audio_only", "WV3_MultiLayerSph")),
-        ("V4 4-Enc. Block-Sph (deconf.)", "4-enc. multi-moment (−qual, −demog), block-L2", ("v4", "qual_demog", "ENS_BlockSph_V4")),
-        ("V4 WV3 Block-Sph (deconf.)", "WV3 L25–32 + SV speech-pause (−qual, −demog)", ("v4", "qual_demog", "WV3_MultiLayerSph")),
+        ("V4 SphericalFusionNet (audio-only)", "5-block Gated-Spherical MLP + acoustic rank NN", ("v4", "audio_only", "SphericalFusionNet_WV3")),
+        ("V4 WV3 Block-Sph probe (deconf.)", "WV3 L25–32 + SV (−qual, −demog), cosine LR abl.", ("v4", "qual_demog", "WV3_MultiLayerSph")),
+        ("V4 SphFusionNet 4-Enc (deconf.)", "8-block 4-enc. Gated-Spherical MLP + rank NN", ("v4", "qual_demog", "SphericalFusionNet_MultiEnc")),
+        ("V4 SphericalFusionNet (deconf.)", "5-block Gated-Spherical MLP + FusionNet rank NN", ("v4", "qual_demog", "SphericalFusionNet_WV3")),
     ]
 
     csv_rows = []
@@ -849,7 +847,7 @@ def make_tables() -> None:
         "\\footnotesize",
         "\\begin{tabular}{llccccc}",
         "\\toprule",
-        "Model & Representation / pooling & Rec. AUC (mean $\\pm$ SD) & Spk. ACC (mean $\\pm$ SD) & Spk. AUC (mean $\\pm$ SD) & OOF Spk. ACC & OOF Spk. AUC \\\\",
+        "Model & Representation / architecture & Rec. AUC (mean $\\pm$ SD) & Spk. ACC (mean $\\pm$ SD) & Spk. AUC (mean $\\pm$ SD) & OOF Spk. ACC & OOF Spk. AUC \\\\",
         "\\midrule",
     ]
 
@@ -869,7 +867,7 @@ def make_tables() -> None:
             )
         csv_rows.append({
             "Model": m_label,
-            "Representation/pooling": rep_label,
+            "Representation/architecture": rep_label,
             "Recording AUC mean ± SD": f"{st['r_auc_m']:.3f} ± {st['r_auc_sd']:.3f}",
             "Speaker ACC mean ± SD": f"{st['s_acc_m']*100:.1f}% ± {st['s_acc_sd']*100:.1f}%",
             "Speaker AUC mean ± SD": f"{st['s_auc_m']:.3f} ± {st['s_auc_sd']:.3f}",
@@ -894,9 +892,9 @@ def make_tables() -> None:
     t1_df.to_csv(PLOT_DIR / "table1_results_full_precision.csv", index=False, encoding="utf-8")
     (HERE / "table1_results.tex").write_text("\n".join(tex_lines), encoding="utf-8")
 
-    # Table 2: Year-Before-Onset Bucket Accuracy Breakdown
-    b_aud = v4_bkt[(v4_bkt["mode"] == "audio_only") & (v4_bkt["model"] == "WV3_MultiLayerSph")].set_index("bucket_code")
-    b_qd = v4_bkt[(v4_bkt["mode"] == "qual_demog") & (v4_bkt["model"] == "WV3_MultiLayerSph")].set_index("bucket_code")
+    # Table 2: Year-Before-Onset Bucket Accuracy Breakdown (V4 SphericalFusionNet_WV3)
+    b_aud = v4_bkt[(v4_bkt["mode"] == "audio_only") & (v4_bkt["model"] == "SphericalFusionNet_WV3")].set_index("bucket_code")
+    b_qd = v4_bkt[(v4_bkt["mode"] == "qual_demog") & (v4_bkt["model"] == "SphericalFusionNet_WV3")].set_index("bucket_code")
     b_order = [
         ("pre_onset_10_15y", "10--15 y pre-onset (15 y)"),
         ("pre_onset_5_10y", "5--10 y pre-onset (10 y)"),
@@ -906,10 +904,10 @@ def make_tables() -> None:
         ("full_cohort_all", "Full cohort (all horizons)"),
     ]
     t2_csv, t2_tex = [], [
-        "% Table 2: Stratified Accuracy by Time-Before-Symptoms Year Buckets (V4 WV3_MultiLayerSph)",
+        "% Table 2: Stratified Accuracy by Time-Before-Symptoms Year Buckets (V4 SphericalFusionNet_WV3)",
         "\\begin{table*}[t]",
         "\\centering",
-        "\\caption{Held-out 5-seed OOF classification accuracy and ROC-AUC stratified by supplied time-before-symptom-onset buckets (each evaluated against the 61 held-out comparison speakers / 149 control recordings using standard $\\text{logit} \\ge 0$ boundary with zero test-fold threshold tuning).}",
+        "\\caption{Held-out 5-seed OOF classification accuracy and ROC-AUC of the V4 PyTorch \\texttt{SphericalBlockFusionNet} stratified by supplied time-before-symptom-onset buckets (each evaluated against the 61 held-out comparison speakers / 149 control recordings using standard $\\text{logit} \\ge 0$ boundary with zero test-fold threshold tuning).}",
         "\\label{tab:year_buckets}",
         "\\footnotesize",
         "\\begin{tabular}{lccccccc}",

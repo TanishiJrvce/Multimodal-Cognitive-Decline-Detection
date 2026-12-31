@@ -6,11 +6,11 @@
 \footnotesize
 \begin{tabular}{llccccc}
 \toprule
-Model & Representation / pooling & Rec. AUC (mean $\pm$ SD) & Spk. ACC (mean $\pm$ SD) & Spk. AUC (mean $\pm$ SD) & OOF Spk. ACC & OOF Spk. AUC \\
+Model & Representation / architecture & Rec. AUC (mean $\pm$ SD) & Spk. ACC (mean $\pm$ SD) & Spk. AUC (mean $\pm$ SD) & OOF Spk. ACC & OOF Spk. AUC \\
 \midrule
 V2 quality-only RF & 5 quality covariates, RF & $0.610 \pm 0.068$ & $62.6\% \pm 6.3\%$ & $0.658 \pm 0.084$ & $63.8\%$ & $0.667$ \\
-V2 classification fusion & Rec. WavLM + BERT + handcrafted, MLP & $0.637 \pm 0.079$ & $58.7\% \pm 10.4\%$ & $0.644 \pm 0.100$ & $62.4\%$ & $0.680$ \\
-V2 joint fusion & Rec. WavLM + BERT + handcrafted, MLP + rank & $0.628 \pm 0.097$ & $56.4\% \pm 11.0\%$ & $0.638 \pm 0.115$ & $63.1\%$ & $0.684$ \\
+V2 classification fusion & Rec. WavLM + BERT + handcrafted, FusionNet & $0.637 \pm 0.079$ & $58.7\% \pm 10.4\%$ & $0.644 \pm 0.100$ & $62.4\%$ & $0.680$ \\
+V2 joint fusion & Rec. WavLM + BERT + handcrafted, FusionNet + rank & $0.628 \pm 0.097$ & $56.4\% \pm 11.0\%$ & $0.638 \pm 0.115$ & $63.1\%$ & $0.684$ \\
 \midrule
 V3 fixed L4--9 WavLM probe & 10 s WavLM L4--9 mean, PCA-20 + LR & $0.691 \pm 0.079$ & $67.3\% \pm 6.1\%$ & $0.733 \pm 0.074$ & $65.2\%$ & $0.744$ \\
 V3 uniform all-13 WavLM probe & 10 s WavLM L0--12 mean, PCA-20 + LR & $0.709 \pm 0.070$ & $66.2\% \pm 8.7\%$ & $0.731 \pm 0.088$ & $70.2\%$ & $0.750$ \\
@@ -19,9 +19,10 @@ V3 attention audio--text cls. & 10 s WavLM + BERT, gated attention & $0.674 \pm 
 V3 attention audio--text joint & 10 s WavLM + BERT, gated attention + rank & $0.667 \pm 0.089$ & $55.7\% \pm 9.9\%$ & $0.673 \pm 0.112$ & $61.7\%$ & $0.690$ \\
 \midrule
 V4 4-Foundation (audio-only) & WV3 + WM + WB + WL (-audio Ridge), prob. blend & $0.761 \pm 0.079$ & $75.4\% \pm 6.8\%$ & $0.837 \pm 0.089$ & $78.0\%$ & $0.843$ \\
-V4 WV3 Block-Sph (audio-only) & WV3 L25--32 + SV speech-pause (-audio), block-L2 & $0.764 \pm 0.067$ & $77.6\% \pm 7.8\%$ & $0.844 \pm 0.083$ & $80.1\%$ & $0.845$ \\
-V4 4-Enc. Block-Sph (deconf.) & 4-enc. multi-moment (-qual, -demog), block-L2 & $0.775 \pm 0.076$ & $77.6\% \pm 7.2\%$ & $0.849 \pm 0.081$ & $81.6\%$ & $0.857$ \\
-V4 WV3 Block-Sph (deconf.) & WV3 L25--32 + SV speech-pause (-qual, -demog) & $0.765 \pm 0.066$ & $78.4\% \pm 7.8\%$ & $0.849 \pm 0.082$ & $83.7\%$ & $0.861$ \\
+V4 SphericalFusionNet (audio-only) & 5-block Gated-Spherical MLP + acoustic rank NN & $0.764 \pm 0.068$ & $77.7\% \pm 7.7\%$ & $0.840 \pm 0.084$ & $80.9\%$ & $0.845$ \\
+V4 WV3 Block-Sph probe (deconf.) & WV3 L25--32 + SV (-qual, -demog), cosine LR abl. & $0.765 \pm 0.066$ & $78.4\% \pm 7.8\%$ & $0.849 \pm 0.082$ & $83.7\%$ & $0.861$ \\
+V4 SphFusionNet 4-Enc (deconf.) & 8-block 4-enc. Gated-Spherical MLP + rank NN & $0.766 \pm 0.071$ & $77.4\% \pm 7.8\%$ & $0.847 \pm 0.080$ & $78.7\%$ & $0.854$ \\
+V4 SphericalFusionNet (deconf.) & 5-block Gated-Spherical MLP + FusionNet rank NN & $0.766 \pm 0.066$ & $78.4\% \pm 8.2\%$ & $0.849 \pm 0.082$ & $84.4\%$ & $0.860$ \\
 \bottomrule
 \end{tabular}
 \end{table*}

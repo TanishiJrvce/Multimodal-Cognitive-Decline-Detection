@@ -1,9 +1,24 @@
 {
-  "pipeline": "V4_BlockSpherical_MultiEncoder_Speech_Foundation",
+  "pipeline": "V4_SphericalBlockFusionNet_DualPathway_PyTorch_NN",
+  "neural_architecture": "SphericalBlockFusionNet (src/mcd/models.py): Pathway A Wide & Deep Gated Block-Spherical MLP + Pathway B Task-Disentangled FusionNet Progression Subnetwork",
+  "device": "cuda",
+  "torch_version": "2.6.0+cu124",
   "n_recordings": 275,
   "n_speakers": 141,
   "outer_cv": "5x5 StratifiedGroupKFold grouped strictly by speaker",
+  "inner_cv": "5-fold StratifiedGroupKFold inside outer_train for progression epoch selection",
   "decision_boundary": "prob >= 0.50 (logit >= 0.0 for log-odds Bayesian speaker pooling); zero test-fold tuning",
+  "neural_hyperparameters": {
+    "cls_hidden": 32,
+    "mlp_blend": 0.03,
+    "c_reg_cosine": 30.0,
+    "lam_mlp": 0.015,
+    "prog_hidden": 64,
+    "prog_dropout": 0.3,
+    "prog_lr": 0.0001,
+    "prog_lambda_rank": 0.5,
+    "prog_modality_dropout": 0.2
+  },
   "ensemble_4found_weights": {
     "WV3_L30_32": 0.35,
     "WM_sp_pause": 0.3,
@@ -61,5 +76,6 @@
     "whisper_medium_speech_pause.npz": "4f4dc17e888574ee90a1fe80cbc162f0694bf6ffde9cd4beb3aefe5eeeb044b9",
     "whisper_small_rec_stats.npz": "4f6be7b2977ec08304c595b76431f599aa93e99d7b94418c773d173f315751d1"
   },
-  "runtime_seconds": 53.31
+  "n_saved_pytorch_checkpoints": 50,
+  "runtime_seconds": 317.74
 }

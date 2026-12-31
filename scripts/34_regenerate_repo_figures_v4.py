@@ -1,4 +1,4 @@
-"""Update repository figures/ directory with V2->V3->V4 classification progression and year-bucket plots.
+"""Update repository figures/ directory with V2->V3->V4 SphericalBlockFusionNet progression and year-bucket plots.
 
 Updates/creates:
   - figures/fig_model_comparison.png
@@ -55,9 +55,9 @@ def build_model_progression_figures():
         ("V3 SegNet Attention", *oof_v23(v3_oof, "experiment", "seg_fused"), "#3B82F6"),
         ("V3 WavLM Probe (L4–9)", *oof_v23(v3_oof, "experiment", "B_lr_wavlm"), "#0284C7"),
         ("V4 4-Enc Linear (Audio-Only)", *oof_v4("audio_only", "ENS_4Foundation"), "#0D9488"),
-        ("V4 WV3 Block-Sph (Audio-Only)", *oof_v4("audio_only", "WV3_MultiLayerSph"), "#0F766E"),
-        ("V4 4-Enc Block-Sph (Deconf.)", *oof_v4("qual_demog", "ENS_BlockSph_V4"), "#7C3AED"),
-        ("V4 WV3 Block-Sph (Deconf.)", *oof_v4("qual_demog", "WV3_MultiLayerSph"), "#882255"),
+        ("V4 SphericalFusionNet (Audio-Only)", *oof_v4("audio_only", "SphericalFusionNet_WV3"), "#0F766E"),
+        ("V4 WV3 Block-Sph Probe (Deconf.)", *oof_v4("qual_demog", "WV3_MultiLayerSph"), "#7C3AED"),
+        ("V4 SphericalFusionNet (Deconf.)", *oof_v4("qual_demog", "SphericalFusionNet_WV3"), "#882255"),
     ]
 
     labels = [x[0] for x in items]
@@ -66,7 +66,7 @@ def build_model_progression_figures():
     rec_acc = np.array([x[3] for x in items])
     colors = [x[4] for x in items]
 
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.4), sharey=True)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.8, 4.5), sharey=True)
     y_pos = np.arange(len(items))
 
     ax1.axvline(50.0, color="#9CA3AF", linestyle=":", linewidth=1.0)
@@ -74,8 +74,8 @@ def build_model_progression_figures():
     for b, v, rv in zip(bars1, spk_acc, rec_acc):
         ax1.text(v + 0.8, b.get_y() + b.get_height() / 2, f"{v:.1f}% (rec {rv:.1f}%)", va="center", fontsize=8.3, fontweight="bold", color="#1E293B")
     ax1.set_yticks(y_pos)
-    ax1.set_yticklabels(labels, fontsize=9.0, fontweight="bold")
-    ax1.set_xlim(40, 103)
+    ax1.set_yticklabels(labels, fontsize=8.9, fontweight="bold")
+    ax1.set_xlim(40, 104)
     ax1.set_xlabel("5-Seed Held-Out Speaker Accuracy (%)")
     ax1.set_title("A. Speaker & Recording Accuracy Progression (V2 → V4)", loc="left", fontweight="bold")
     ax1.grid(axis="x", color="#E2E8F0", linewidth=0.6)
@@ -114,11 +114,11 @@ def build_year_bucket_figure():
     models = [
         ("seg_fused", "V3 SegNet Attention", "#94A3B8", -1.5 * width),
         ("B_lr_wavlm", "V3 WavLM Probe", "#0284C7", -0.5 * width),
-        ("V4_WV3_Sph_audio", "V4 WV3 Block-Sph (Audio-Only)", "#0F766E", +0.5 * width),
-        ("V4_WV3_Sph_qd", "V4 WV3 Block-Sph (Deconfounded)", "#882255", +1.5 * width),
+        ("V4_SphFusionNet_audio", "V4 SphericalFusionNet (Audio-Only)", "#0F766E", +0.5 * width),
+        ("V4_SphFusionNet_qd", "V4 SphericalFusionNet (Deconfounded)", "#882255", +1.5 * width),
     ]
 
-    fig, ax = plt.subplots(figsize=(10.2, 4.5))
+    fig, ax = plt.subplots(figsize=(10.3, 4.5))
     ax.axhline(50.0, color="#9CA3AF", linestyle=":", linewidth=1.0)
     ax.axvline(3.5, color="#CBD5E1", linestyle="--", linewidth=1.0)
     ax.grid(axis="y", color="#E2E8F0", linewidth=0.6)
@@ -137,10 +137,10 @@ def build_year_bucket_figure():
 
     ax.set_xticks(x)
     ax.set_xticklabels([h[1] for h in horizons], fontsize=9.2, fontweight="bold")
-    ax.set_ylim(45, 100.5)
+    ax.set_ylim(45, 101.0)
     ax.set_ylabel("Held-Out Speaker Accuracy (%, vs. 61 Controls)")
-    ax.set_title("Held-Out Speaker Accuracy Across Time-Before-Symptom-Onset Year Buckets (5×5 Speaker-Disjoint CV)", loc="left", fontweight="bold", pad=10)
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=4, frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1", fontsize=8.3)
+    ax.set_title("Held-Out Speaker Accuracy Across Time-Before-Symptom-Onset Year Buckets (V4 SphericalBlockFusionNet)", loc="left", fontweight="bold", pad=10)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=4, frameon=True, facecolor="#FFFFFF", edgecolor="#CBD5E1", fontsize=8.1)
 
     fig.tight_layout()
     fig.savefig(FIGS / "10_v4_year_bucket_accuracy.png", dpi=300, bbox_inches="tight")

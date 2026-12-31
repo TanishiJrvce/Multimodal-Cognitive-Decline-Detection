@@ -88,30 +88,39 @@ pip install -e .
 pip install -r requirements.txt
 ```
 
-### V4 Block-Spherical & Multi-Encoder Speech Foundation Pipeline (`data/results/v4/`)
+### V4 Dual-Pathway PyTorch `SphericalBlockFusionNet` & Multi-Encoder Speech Foundation Pipeline (`src/mcd/models.py`, `data/results/v4/`)
 
-Combining hierarchical upper-layer representations from `Whisper-Large-v3-Turbo` (`5M` hours), `Whisper-Medium.en` (`680k` hours, 25 layers + post-LN states), `WavLM-Base-Plus`, and `WavLM-Large` with unsupervised `WavLM-SV` target-interviewee diarisation, word-timestamp speech-minus-pause contrast, inter-decile range (`IQR`), block-wise spherical (`L2`) cosine heads (`C = 30`), train-only Ridge nuisance orthogonalisation, and Bayesian log-odds (`logit >= 0.0`) speaker pooling under strict `5 × 5` speaker-disjoint CV (zero test-fold threshold tuning) yields:
+V4 extends the repository's original `FusionNet` into **`SphericalBlockFusionNet`** (`nn.Module` in `src/mcd/models.py`), a dual-pathway trainable PyTorch neural architecture over frozen multi-encoder speech foundation representations (`Whisper-Large-v3-Turbo` 33 layers, `Whisper-Medium.en` 25 layers + post-LN states, `WavLM-Base-Plus`, and `WavLM-Large`) combined with unsupervised `WavLM-SV` target-interviewee diarisation and word-timestamp speech-minus-pause contrast under strict `5 × 5` speaker-disjoint CV (zero speaker overlap across `inner_train`, `inner_val`, and `outer_test`; zero test-fold threshold tuning at `logit >= 0.0` / `prob >= 0.50`):
 
-- **`WV3_MultiLayerSph` (`Whisper-Large-v3` Hierarchical Block-Spherical Head + `WavLM-SV` Target-Speech-Minus-Pause Contrast):**
-  - **Pure audio nuisance removal (`audio_only`):** **`77.6% ± 7.8%` per-fold speaker accuracy** (**`80.1%` 5-seed OOF speaker accuracy**, `80.7%` balanced accuracy, **`0.845` speaker AUC**, `0.776` recording AUC).
-  - **Quality + sex/ethnicity nuisance removal (`qual_demog`):** **`78.4% ± 7.8%` per-fold speaker accuracy** (**`83.7%` 5-seed OOF speaker accuracy**, `84.3%` balanced accuracy, `80.0%` sensitivity, `88.5%` specificity, **`0.861` speaker AUC**, `72.0%` OOF recording accuracy).
-- **`ENS_BlockSph_V4` (4-Encoder Multi-Moment Block-Spherical Ensemble):** **`81.6%` OOF speaker accuracy** (`82.0%` balanced accuracy, **`0.857` speaker AUC**, **`0.783` OOF recording AUC**, `72.0%` recording accuracy).
-- **`ENS_4Foundation` (4-Encoder Probability Ensemble):** **`73.8%` pure-audio OOF recording accuracy** (`76.3%` post-onset recording accuracy, `78.0%–78.7%` OOF speaker accuracy, `0.843–0.852` speaker AUC).
-- **Stratified speaker accuracy by time-before-symptom-onset bucket (`WV3_MultiLayerSph` / `ENS_BlockSph_V4` 5-seed OOF vs. comparison controls, `data/results/v4/year_bucket_accuracy_v4.csv`):**
-  - **Post-onset (`0 y`, `23` dementia speakers):** **`83.3%` (`audio_only`) · `85.7%` (`qual_demog`)** (`82.1%` `ENS_BlockSph_V4`)
-  - **`0–5 y` pre-onset (`5 y`, `37` dementia speakers):** **`82.7%` (`audio_only`) · `84.7%` (`qual_demog`)** (`0.841` AUC `ENS_BlockSph_V4`)
+1. **Pathway A (Wide & Deep Gated Block-Spherical Classification Subnetwork):** Projects train-only Ridge-deconfounded blocks onto the prior-weighted unit hypersphere, encodes each block via a trainable `Linear -> LayerNorm -> GELU` neural bottleneck, learns recording-adaptive **Gated Block-Attention** (`Softmax` weights across blocks: `0.330` `WV3 L32`, `0.227` `WV3 L29–32 Temporal Std`, `0.169` `WavLM-SV Target-Speech-Minus-Pause`, `0.141` `WV3 L29–31`, `0.132` `WV3 L25–28`), and fuses a unit-hypersphere GELU MLP head (standalone deep-MLP OOF speaker AUC `0.814`–`0.836`) with an isotropic spherical cosine margin skip.
+2. **Pathway B (Task-Disentangled Multimodal Progression Subnetwork — `FusionNet`):** Trains a dedicated `FusionNet` (`FoldPreprocessor` handcrafted timing/linguistic features + `WavLM` + `BERT` -> 64-unit GELU shared layer -> auxiliary group head + pairwise longitudinal ranking head, $\lambda = 0.5$, early-stopped strictly on speaker-disjoint `inner_split`), resolving the gradient conflict between `10–15 y` prodromal detection and within-person longitudinal ordering.
+
+- **`SphericalFusionNet_WV3` (Flagship Dual-Pathway PyTorch Neural Network):**
+  - **Pure audio-only (`audio_only`):** **`77.7% ± 7.4%` per-fold speaker accuracy** (**`80.9%` 5-seed OOF speaker accuracy** `[74.5%, 87.2%]`, `114 / 141` speakers, `81.4%` balanced accuracy, **`0.845` OOF speaker AUC**, `0.776` recording AUC).
+  - **Quality + sex/ethnicity deconfounded (`qual_demog`):** **`78.4% ± 7.7%` per-fold speaker accuracy** (**`84.4%` 5-seed OOF speaker accuracy** `[78.0%, 90.1%]`, `119 / 141` speakers, `84.9%` balanced accuracy, **`0.849 ± 0.086` per-fold speaker AUC**, **`0.860` OOF speaker AUC**, `72.4%` OOF recording accuracy).
+  - **31-Speaker Held-Out Longitudinal Supplied-Order Concordance (Pathway B):** **`71.2%` (`0.712`, 95% speaker-bootstrap CI `[0.598, 0.815]`, permutation $p = 0.0006$)** under the exact V2 temporal protocol (`+0.009 [-0.019, +0.037]` paired vs. `V2_joint` `0.703`).
+- **`SphericalFusionNet_MultiEnc` (8-Block 4-Foundation Dual-Pathway PyTorch Neural Network):** **`77.4%` per-fold / `78.7%` OOF speaker accuracy**, **`0.847` per-fold / `0.854` OOF speaker AUC** (`0.836` standalone deep-MLP AUC), and **`71.2%` (`p = 0.0004`) longitudinal concordance**.
+- **Matched Block-Spherical & Linear Probe Ablations:** `WV3_MultiLayerSph` (`80.1%` `audio_only` / `83.7%` `qual_demog` OOF speaker accuracy, `0.861` AUC), `ENS_BlockSph_V4` (`81.6%` OOF speaker accuracy, `0.857` AUC), and `ENS_4Foundation` (`73.8%` pure-audio OOF recording accuracy, `78.0%–78.7%` speaker accuracy).
+- **Stratified speaker accuracy by time-before-symptom-onset bucket (`SphericalFusionNet_WV3` 5-seed OOF vs. 61 comparison controls, `data/results/v4/year_bucket_accuracy_v4.csv`):**
+  - **Post-onset (`0 y`, `23` dementia speakers):** **`83.3%` (`audio_only`) · `85.7%` (`qual_demog`, 95% CI `[77.4%, 92.9%]`)**
+  - **`0–5 y` pre-onset (`5 y`, `37` dementia speakers):** **`82.7%` (`audio_only`) · `84.7%` (`qual_demog`, 95% CI `[77.6%, 91.8%]`)**
   - **Clinical proximity (`<= 5 y` pre-onset + post-onset, `52` dementia speakers):** **`81.4%` (`audio_only`) · `83.2%` (`qual_demog`)**
-  - **`5–10 y` pre-onset (`10 y`, `30` dementia speakers):** **`83.5%` (`audio_only`) · `86.8%` (`qual_demog`, `0.874` AUC)**
-  - **`10–15 y` pre-onset (`15 y`, `25` dementia speakers):** **`80.2%` (`audio_only`) · `82.6%` (`qual_demog`)** (`80.2%` / `0.804` AUC `ENS_BlockSph_V4`)
+  - **`5–10 y` pre-onset (`10 y`, `30` dementia speakers):** **`83.5%` (`audio_only`) · `86.8%` (`qual_demog`, 95% CI `[79.1%, 93.4%]`, `0.874` AUC)**
+  - **`10–15 y` pre-onset (`15 y`, `25` dementia speakers):** **`80.2%` (`audio_only`) · `82.6%` (`qual_demog`, 95% CI `[74.4%, 90.7%]`)**
 
 ```bash
 # 1. Extract frozen V4 speech foundation & WavLM-SV target-speaker multi-moment representations
 python scripts/31_extract_foundation_v4.py
 
-# 2. Run leak-free 5x5 speaker-disjoint evaluation & year-bucket breakdown (writes data/results/v4/*)
+# 2. Train & evaluate V4 PyTorch SphericalBlockFusionNet + probe ablations (writes data/results/v4/*)
 python scripts/32_train_evaluate_v4.py
+python scripts/33_analyze_v4_and_master.py
 
-# 3. Run full 35-test verification suite (V1, V2, V3, and V4 anti-leakage tests)
+# 3. Regenerate IEEE publication figures (1-5), LaTeX tables (1-2), and repository figures
+python paper_figures_v3/make_figures.py
+python scripts/34_regenerate_repo_figures_v4.py
+
+# 4. Run full 36-test verification suite (V1, V2, V3, and V4 PyTorch & anti-leakage tests)
 python -m pytest -v
 ```
 

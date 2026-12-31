@@ -1,14 +1,15 @@
-"""Compute V4 longitudinal logit concordance, year-bucket speaker-bootstrap CIs, and V2/V3/V4 master table.
+"""Compute V4 SphericalBlockFusionNet longitudinal concordance, year-bucket speaker-bootstrap CIs, and V2/V3/V4 master table.
 
-1. Evaluates V4 classification logits (`WV3_MultiLayerSph`, `ENS_BlockSph_V4`) on the
-   exact 31-speaker V2 longitudinal protocol alongside V2 and V3 under ONE single
-   5,000-draw speaker-bootstrap RNG sequence (`temporal_v2_v3_v4_comparison.csv`).
+1. Evaluates V4 `SphericalBlockFusionNet` trained progression outputs (`prog_trained=True`)
+   alongside cross-sectional group-logit references (`prog_trained=False`), V2, and V3
+   on the exact 31-speaker V2 longitudinal protocol under ONE single 5,000-draw
+   speaker-bootstrap RNG sequence (`temporal_v2_v3_v4_comparison.csv`).
 2. Computes 5,000-draw stratified speaker-bootstrap 95% CIs on Speaker Accuracy,
    Balanced Accuracy, Sensitivity, and ROC-AUC across all time-before-onset year
    buckets (`10-15 y`, `5-10 y`, `0-5 y`, `<= 5 y`, `0 y` post-onset, and Full Cohort)
    comparing V3 baselines against V4 (`year_bucket_bootstrap_v4.csv`).
 3. Compiles the complete version-labelled V2/V3/V4 master table recomputed directly
-   from saved out-of-fold predictions (`master_versioned_results_v2_v3_v4.csv/.md`).
+   from saved out-of-fold predictions (`master_versioned_results_v2_v3_v4.csv`).
 """
 import importlib.util
 import sys
@@ -20,7 +21,7 @@ sys.path.insert(0, str(ROOT / "src"))
 import numpy as np
 import pandas as pd
 from scipy.special import logit
-from sklearn.metrics import accuracy_score, balanced_accuracy_score, roc_auc_score
+from sklearn.metrics import roc_auc_score
 
 from mcd.protocol import load_candidates
 
@@ -29,7 +30,7 @@ v3_long = importlib.util.module_from_spec(spec26)
 spec26.loader.exec_module(v3_long)
 
 
-def evaluate_v4_longitudinal(out_dir: Path):
+def evaluate_v4_longitudinal(out_dir: Path) -> pd.DataFrame:
     order = pd.read_csv(ROOT / "data/processed/recording_order.csv").dropna(subset=["rank"]).rename(columns={"recording": "file"})
     if "order_basis" in order:
         order = order[order.order_basis.fillna("").str.strip().ne("")]
@@ -40,20 +41,28 @@ def evaluate_v4_longitudinal(out_dir: Path):
     perm_v3 = pd.read_csv(ROOT / "data/results/v3/temporal_permutation_v3.csv").set_index("experiment")
 
     oof_v4 = pd.read_csv(out_dir / "oof_predictions_v4.csv")
+    # (tag, mode, model, use_trained_prog_head)
     v4_specs = [
-        ("V4_WV3_MultiLayerSph_audio", "audio_only", "WV3_MultiLayerSph"),
-        ("V4_WV3_MultiLayerSph_qd", "qual_demog", "WV3_MultiLayerSph"),
-        ("V4_ENS_BlockSph_qd", "qual_demog", "ENS_BlockSph_V4"),
+        ("V4_SphericalFusionNet_WV3_audio_prog", "audio_only", "SphericalFusionNet_WV3", True),
+        ("V4_SphericalFusionNet_WV3_qd_prog", "qual_demog", "SphericalFusionNet_WV3", True),
+        ("V4_SphericalFusionNet_MultiEnc_qd_prog", "qual_demog", "SphericalFusionNet_MultiEnc", True),
+        ("V4_SphericalFusionNet_WV3_qd_logit_ref", "qual_demog", "SphericalFusionNet_WV3", False),
+        ("V4_WV3_MultiLayerSph_audio", "audio_only", "WV3_MultiLayerSph", False),
+        ("V4_WV3_MultiLayerSph_qd", "qual_demog", "WV3_MultiLayerSph", False),
+        ("V4_ENS_BlockSph_qd", "qual_demog", "ENS_BlockSph_V4", False),
     ]
 
     v4_person_dfs = []
     v4_perms = {}
     rng_perm = np.random.default_rng(20261229)
-    for tag, mode, mname in v4_specs:
+    for tag, mode, mname, use_trained in v4_specs:
         sub = oof_v4[(oof_v4["mode"] == mode) & (oof_v4["model"] == mname)].copy()
         sub["experiment"] = tag
-        sub["prog_trained"] = False
-        sub["prog_score"] = logit(np.clip(sub["prob_spk_prior"].to_numpy(), 1e-5, 1.0 - 1e-5))
+        sub["prog_trained"] = bool(use_trained)
+        if use_trained:
+            assert sub["prog_score"].notna().all(), f"Missing trained prog_score for {tag}"
+        else:
+            sub["prog_score"] = logit(np.clip(sub["prob_spk_prior"].to_numpy(), 1e-5, 1.0 - 1e-5))
         rec_df = v3_long.temporal_records(sub, order)
         v4_person_dfs.append(rec_df)
         v4_perms[tag] = v3_long.run_permutation_test(sub, order, rng_perm, n_perm=10000)["one_sided_p"]
@@ -72,9 +81,9 @@ def evaluate_v4_longitudinal(out_dir: Path):
         ("V3_seg_mean_joint_deconf", True, per_v3[(per_v3.experiment == "seg_mean_joint_deconf") & (per_v3.split == "test")].groupby("speaker").concordance.mean().loc[speakers_31].to_numpy(), float(perm_v3.loc["seg_mean_joint_deconf", "one_sided_p"])),
         ("V3_B_lr_wavlm_logit_ref", False, per_v3[(per_v3.experiment == "B_lr_wavlm") & (per_v3.split == "test")].groupby("speaker").concordance.mean().loc[speakers_31].to_numpy(), float(perm_v3.loc["B_lr_wavlm", "one_sided_p"])),
     ]
-    for tag, _, _ in v4_specs:
+    for tag, _, _, use_trained in v4_specs:
         arr = v4_per_all[v4_per_all.experiment == tag].groupby("speaker").concordance.mean().loc[speakers_31].to_numpy()
-        series.append((tag, False, arr, float(v4_perms[tag])))
+        series.append((tag, bool(use_trained), arr, float(v4_perms[tag])))
 
     # Single unified 5,000-draw speaker-bootstrap stream for all compared models
     rng_boot = np.random.default_rng(20261230)
@@ -105,7 +114,7 @@ def evaluate_v4_longitudinal(out_dir: Path):
     return comp_df
 
 
-def compute_year_bucket_bootstraps(out_dir: Path):
+def compute_year_bucket_bootstraps(out_dir: Path) -> pd.DataFrame:
     d, _ = load_candidates(ROOT)
     m = pd.read_csv(ROOT / "data/processed/manifest.csv")
     if not (d.file.to_numpy() == m.file.to_numpy()).all():
@@ -115,7 +124,6 @@ def compute_year_bucket_bootstraps(out_dir: Path):
     oof_v3 = pd.read_csv(ROOT / "data/results/v3/oof_predictions_v3.csv")
     oof_v4 = pd.read_csv(out_dir / "oof_predictions_v4.csv")
 
-    # Assemble per-recording OOF aggregated scores for V3 & V4 comparison models
     rec_tables = {}
     for v3_id, disp in [("seg_fused", "V3 SegNet Attention"), ("B_lr_wavlm", "V3 WavLM Probe")]:
         sub = oof_v3[oof_v3.experiment == v3_id].groupby("file", as_index=False).agg(
@@ -127,8 +135,11 @@ def compute_year_bucket_bootstraps(out_dir: Path):
         rec_tables[v3_id] = (disp, False, sub)
 
     for v4_key, mode, mname, disp, use_l in [
-        ("V4_WV3_Sph_audio", "audio_only", "WV3_MultiLayerSph", "V4 WV3 Block-Sph (Audio-Only)", True),
-        ("V4_WV3_Sph_qd", "qual_demog", "WV3_MultiLayerSph", "V4 WV3 Block-Sph (Deconf.)", True),
+        ("V4_SphFusionNet_audio", "audio_only", "SphericalFusionNet_WV3", "V4 SphericalFusionNet (Audio-Only)", True),
+        ("V4_SphFusionNet_qd", "qual_demog", "SphericalFusionNet_WV3", "V4 SphericalFusionNet (Deconf.)", True),
+        ("V4_SphFusionNet_MultiEnc_qd", "qual_demog", "SphericalFusionNet_MultiEnc", "V4 SphericalFusionNet 4-Enc (Deconf.)", True),
+        ("V4_WV3_Sph_audio", "audio_only", "WV3_MultiLayerSph", "V4 WV3 Block-Sph Probe (Audio-Only)", True),
+        ("V4_WV3_Sph_qd", "qual_demog", "WV3_MultiLayerSph", "V4 WV3 Block-Sph Probe (Deconf.)", True),
         ("V4_ENS_Sph_qd", "qual_demog", "ENS_BlockSph_V4", "V4 4-Enc Block-Sph (Deconf.)", True),
         ("V4_ENS_4Found_audio", "audio_only", "ENS_4Foundation", "V4 4-Enc Linear (Audio-Only)", False),
     ]:
@@ -154,8 +165,7 @@ def compute_year_bucket_bootstraps(out_dir: Path):
     rng = np.random.default_rng(20261231)
     rows = []
     for bcode, blabel, bfn in buckets:
-        # Pre-draw stratified speaker bootstrap indices once per bucket so model comparisons share draws!
-        sample_df = rec_tables["V4_WV3_Sph_qd"][2]
+        sample_df = rec_tables["V4_SphFusionNet_qd"][2]
         keep_rec = (sample_df.label == 0) | ((sample_df.label == 1) & bfn(sample_df.suffix.to_numpy()))
         spk_ref = sample_df[keep_rec].groupby("speaker", as_index=False).agg(label=("label", "first")).sort_values("speaker")
         pos_spks = spk_ref[spk_ref.label == 1].speaker.to_numpy()
@@ -212,7 +222,7 @@ def compute_year_bucket_bootstraps(out_dir: Path):
     return b_df
 
 
-def build_master_v2_v3_v4(out_dir: Path, long_df: pd.DataFrame):
+def build_master_v2_v3_v4(out_dir: Path, long_df: pd.DataFrame) -> pd.DataFrame:
     v2_v3 = pd.read_csv(ROOT / "data/results/v3/master_versioned_results_v2_v3.csv")
     sum_v4 = pd.read_csv(out_dir / "summary_metrics_v4.csv")
     long_map = long_df.set_index("model")
@@ -224,10 +234,13 @@ def build_master_v2_v3_v4(out_dir: Path, long_df: pd.DataFrame):
         ("audio_only", "WM_sp_pause", "Whisper-Medium.en speech-pause-vel probe", "Post-LN + speech-pause + vel + Ridge(-audio) + LR", "Whisper-Medium.en", None),
         ("audio_only", "WV3_L30_32", "Whisper-Large-v3 upper-layer probe", "L30-32 mean/std + Ridge(-audio) + LR", "Whisper-Large-v3 (L30-32)", None),
         ("audio_only", "ENS_4Foundation", "4-Foundation multi-encoder linear ensemble (audio-only)", "Weighted probability blend (4 encoders)", "WV3 + WM + WB + WL (-audio)", None),
-        ("audio_only", "WV3_MultiLayerSph", "Whisper-Large-v3 block-spherical + WavLM-SV contrast (audio-only)", "Block-L2 cosine LR + Bayesian logit pool", "WV3 L25-32 + SV speech-pause (-audio)", "V4_WV3_MultiLayerSph_audio"),
+        ("audio_only", "WV3_MultiLayerSph", "Whisper-Large-v3 block-spherical probe ablation (audio-only)", "Block-L2 cosine LR + Bayesian logit pool", "WV3 L25-32 + SV speech-pause (-audio)", "V4_WV3_MultiLayerSph_audio"),
+        ("audio_only", "SphericalFusionNet_WV3", "Dual-Pathway PyTorch SphericalBlockFusionNet (audio-only)", "Gated Block-Spherical MLP + acoustic FusionNet rank", "WV3 L25-32 + SV + acoustic timing (-audio)", "V4_SphericalFusionNet_WV3_audio_prog"),
         ("qual_demog", "ENS_4Foundation", "4-Foundation multi-encoder linear ensemble (deconfounded)", "Weighted probability blend (4 encoders)", "WV3 + WM + WB + WL (-qual-demog)", None),
-        ("qual_demog", "ENS_BlockSph_V4", "4-Encoder multi-moment block-spherical ensemble (deconfounded)", "Block-L2 cosine LR + Bayesian logit pool", "WV3 + WM25 + WB + WL + SV multi-moments", "V4_ENS_BlockSph_qd"),
-        ("qual_demog", "WV3_MultiLayerSph", "Whisper-Large-v3 block-spherical + WavLM-SV contrast (deconfounded)", "Block-L2 cosine LR + Bayesian logit pool", "WV3 L25-32 + SV speech-pause (-qual-demog)", "V4_WV3_MultiLayerSph_qd"),
+        ("qual_demog", "ENS_BlockSph_V4", "4-Encoder multi-moment block-spherical probe (deconfounded)", "Block-L2 cosine LR + Bayesian logit pool", "WV3 + WM25 + WB + WL + SV multi-moments", "V4_ENS_BlockSph_qd"),
+        ("qual_demog", "WV3_MultiLayerSph", "Whisper-Large-v3 block-spherical probe ablation (deconfounded)", "Block-L2 cosine LR + Bayesian logit pool", "WV3 L25-32 + SV speech-pause (-qual-demog)", "V4_WV3_MultiLayerSph_qd"),
+        ("qual_demog", "SphericalFusionNet_MultiEnc", "4-Foundation 8-Block PyTorch SphericalBlockFusionNet (deconfounded)", "8-Block Gated-Spherical MLP + FusionNet rank", "WV3 + WM + WB + WL + SV + multimodal rank", "V4_SphericalFusionNet_MultiEnc_qd_prog"),
+        ("qual_demog", "SphericalFusionNet_WV3", "Flagship Dual-Pathway PyTorch SphericalBlockFusionNet (deconfounded)", "5-Block Gated-Spherical MLP + FusionNet rank", "WV3 L25-32 + SV + multimodal FusionNet rank", "V4_SphericalFusionNet_WV3_qd_prog"),
     ]
 
     for mode, mid, desc, arch, streams, lkey in v4_meta:
@@ -235,7 +248,11 @@ def build_master_v2_v3_v4(out_dir: Path, long_df: pd.DataFrame):
         if lkey is not None and lkey in long_map.index:
             lr = long_map.loc[lkey]
             c_val, c_lo, c_hi, p_val = float(lr.concordance), float(lr.ci_low), float(lr.ci_high), float(lr.perm_one_sided_p)
-            l_note = "Cross-sectional logit reference (no ranking loss)"
+            l_note = (
+                "Trained FusionNet progression pathway (lambda = 0.5)"
+                if bool(lr.prog_trained)
+                else "Cross-sectional logit reference (no ranking loss)"
+            )
         else:
             c_val, c_lo, c_hi, p_val, l_note = np.nan, np.nan, np.nan, np.nan, "Classification-only"
         v4_rows.append(dict(
@@ -275,12 +292,13 @@ def build_master_v2_v3_v4(out_dir: Path, long_df: pd.DataFrame):
 def main():
     out_dir = ROOT / "data/results/v4"
     long_df = evaluate_v4_longitudinal(out_dir)
-    print("=== Longitudinal Comparison (V2 vs V3 vs V4 Logit Ref) ===")
+    print("=== Longitudinal Comparison (V2 vs V3 vs V4 SphericalBlockFusionNet) ===")
     print(long_df.to_string(index=False))
 
     bkt_df = compute_year_bucket_bootstraps(out_dir)
-    print("\n=== Year-Bucket Speaker Bootstrap Summary (V4 WV3_Sph_qd & Audio) ===")
-    print(bkt_df[bkt_df.model_key.isin(["B_lr_wavlm", "V4_WV3_Sph_audio", "V4_WV3_Sph_qd"])][["bucket_code", "model_key", "spk_acc", "spk_acc_ci_low", "spk_acc_ci_high", "spk_auc"]].to_string(index=False))
+    print("\n=== Year-Bucket Speaker Bootstrap Summary (V4 SphericalBlockFusionNet) ===")
+    show_keys = ["B_lr_wavlm", "V4_SphFusionNet_audio", "V4_SphFusionNet_qd"]
+    print(bkt_df[bkt_df.model_key.isin(show_keys)][["bucket_code", "model_key", "spk_acc", "spk_acc_ci_low", "spk_acc_ci_high", "spk_auc"]].to_string(index=False))
 
     build_master_v2_v3_v4(out_dir, long_df)
     print("\nSaved master_versioned_results_v2_v3_v4.csv")

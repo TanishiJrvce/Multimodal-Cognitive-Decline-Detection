@@ -1,7 +1,7 @@
 Onset Horizon Bucket,Dementia Speakers (Recordings),Audio-Only Speaker ACC,Audio-Only Speaker AUC,Deconfounded Speaker ACC,Deconfounded Speaker BAC,Deconfounded Speaker AUC,Deconfounded Recording ACC
-10–15 y pre-onset (15 y),25 (27),80.2%,0.792,82.6%,78.3%,0.796,72.2%
-5–10 y pre-onset (10 y),30 (31),83.5%,0.862,86.8%,85.9%,0.874,74.4%
-0–5 y pre-onset (5 y),37 (44),82.7%,0.818,84.7%,83.5%,0.832,73.6%
-Post-onset (0 y),23 (24),83.3%,0.825,85.7%,83.4%,0.819,74.0%
-Clinical proximity (<= 5 y + post),52 (68),81.4%,0.815,83.2%,82.7%,0.823,73.3%
-Full cohort (all horizons),80 (126),80.1%,0.845,83.7%,84.3%,0.861,72.0%
+10–15 y pre-onset (15 y),25 (27),80.2%,0.795,82.6%,78.3%,0.795,72.7%
+5–10 y pre-onset (10 y),30 (31),83.5%,0.861,86.8%,85.9%,0.874,75.0%
+0–5 y pre-onset (5 y),37 (44),82.7%,0.817,84.7%,83.5%,0.828,73.1%
+Post-onset (0 y),23 (24),83.3%,0.821,85.7%,83.4%,0.820,74.0%
+Clinical proximity (<= 5 y + post),52 (68),81.4%,0.812,83.2%,82.7%,0.821,72.8%
+Full cohort (all horizons),80 (126),80.9%,0.845,84.4%,84.9%,0.860,72.4%
