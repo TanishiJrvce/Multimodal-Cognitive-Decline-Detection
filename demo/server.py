@@ -1,7 +1,9 @@
 """Local live demo: pick a dataset clip, watch the pipeline run, see held-out model outputs.
 
 Run:  python demo/server.py        then open http://localhost:8765
-Needs: data/models/demo/ (scripts/24_train_demo_models.py), data/processed/seg/ (scripts/20, 21).
+Needs: data/models/demo/ (scripts/24_train_demo_models.py), data/processed/seg/ (scripts/20, 21), data/results/v4/oof_predictions_v4.csv.
+
+Models A and B (V3) run live. V4 is a saved held-out score, looked up rather than computed (see demo/v4_scores.py).
 
 Honesty rules baked in:
   * every clip is scored by the fold model that never saw that clip's speaker (held-out prediction);
@@ -18,6 +20,8 @@ ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT / "src")
 spec = importlib.util.spec_from_file_location("v3", ROOT / "scripts/22_train_segments_v3.py")
 v3 = importlib.util.module_from_spec(spec); spec.loader.exec_module(v3)
 from transformers import Wav2Vec2FeatureExtractor, WavLMModel, BertTokenizerFast, BertModel
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from v4_scores import load_v4
 
 SEG = ROOT / "data/processed/seg"; MODELS = ROOT / "data/models/demo"
 WIN, HOP, MIN_TAIL, KMAX = 10.0, 5.0, 4.0, v3.KMAX
@@ -56,6 +60,7 @@ ATT = {}
 for k in range(5):
     ck = torch.load(MODELS / f"att_fold{k}.pt", weights_only=False); net = v3.SegNet(True, True); net.load_state_dict(ck["state"]); net.eval()
     ATT[k] = (net, np.asarray(ck["train_prog"]))
+V4, V4_SUMMARY = load_v4(ROOT, clips)
 LOCK = threading.Lock()
 app = Flask(__name__, static_folder=str(Path(__file__).parent / "static"))
 
@@ -128,6 +133,8 @@ def analyze(cid):
         lw = torch.softmax(net.layer_w, 0).numpy()
     prog = float(ps[0]); pct = float((train_prog < prog).mean())
     yield ev("attention", weights=wt[0, :K].numpy().round(4).tolist(), layer_weights=lw.round(4).tolist(), prob=sig(float(lg[0])), prog=prog, prog_percentile=pct)
+    # --- V4 multi-encoder ensemble (saved held-out score, not run live) ---
+    yield ev("v4", **V4[cid])
     # --- interpretable handcrafted features (precomputed) ---
     fr = feat.loc[fname]; out = []
     for k, label in FEATS.items():
@@ -136,10 +143,10 @@ def analyze(cid):
     # --- verdict (ground truth revealed only here) ---
     h0 = np.histogram(clips[clips.label == 0].lr_prob, bins=10, range=(0.2, 0.8))[0].tolist()
     h1 = np.histogram(clips[clips.label == 1].lr_prob, bins=10, range=(0.2, 0.8))[0].tolist()
-    yield ev("verdict", prob_probe=p_lr, prob_att=sig(float(lg[0])), truth=int(r.label), hist=dict(comparison=h0, dementia=h1, lo=0.2, hi=0.8),
+    yield ev("verdict", prob_probe=p_lr, prob_att=sig(float(lg[0])), prob_v4=V4[cid]["prob"], truth=int(r.label), hist=dict(comparison=h0, dementia=h1, lo=0.2, hi=0.8),
              scores=dict(comparison=clips[clips.label == 0].lr_prob.round(3).tolist(), dementia=clips[clips.label == 1].lr_prob.round(3).tolist()),
-             heldout_auc=dict(probe=0.691, attention=0.666),
-             note="Model trained without this speaker. Typical held-out AUC ~0.69: many individuals are misclassified.")
+             heldout_auc=dict(probe=0.691, attention=0.666, v4=V4_SUMMARY["rec_auc"]), v4_rec_acc=V4_SUMMARY["rec_acc"],
+             note="Model trained without this speaker. Held-out recording AUC is about 0.67 to 0.77: many individuals are misclassified.")
     yield ev("done")
 
 

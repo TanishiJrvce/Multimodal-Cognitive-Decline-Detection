@@ -76,7 +76,7 @@ sup.wm{font-size:10px;color:var(--faint);margin-right:3px}
 <body>
 <div class="layout">
 <aside class="rail">
-  <div><h1>Speech trajectories</h1><p class="lead">Watch two models score a recording, one step at a time.</p></div>
+  <div><h1>Speech trajectories</h1><p class="lead">Watch two models score a recording step by step, then compare them with the V4 ensemble.</p></div>
   <div>
     <label for="clip">Recording</label>
     <select id="clip"></select>
@@ -85,7 +85,7 @@ sup.wm{font-size:10px;color:var(--faint);margin-right:3px}
   <div><label for="aud">Listen</label><audio id="aud" controls preload="auto"></audio></div>
   <div id="status">Choose a recording and press Analyse.</div>
   <ol class="trace" id="trace">
-    <li data-s="1">Recording</li><li data-s="2">Speech model</li><li data-s="3">Transcript</li><li data-s="4">Model A</li><li data-s="5">Model B</li><li data-s="6">Result</li>
+    <li data-s="1">Recording</li><li data-s="2">Speech model</li><li data-s="3">Transcript</li><li data-s="4">Model A</li><li data-s="5">Model B</li><li data-s="6">V4 ensemble</li><li data-s="7">Result</li>
   </ol>
   <p class="disc">Research prototype, not a diagnostic tool. Each score comes from a model trained without this speaker, and speakers are anonymised.</p>
 </aside>
@@ -141,12 +141,25 @@ sup.wm{font-size:10px;color:var(--faint);margin-right:3px}
     </div>
   </section>
 
-  <section class="step result" id="s6">
+  <section class="step" id="s6">
+    <h2>V4: multi-encoder ensemble</h2>
+    <p class="cap">V4 combines four larger speech encoders. They are too heavy to run here, so these are saved scores from the V4 evaluation, not a live run. They come from the matching fold, which never saw this speaker.</p>
+    <div class="cols">
+      <div><div class="small" style="margin-bottom:6px">Each encoder on its own</div><div id="v4enc"></div></div>
+      <div>
+        <div class="small">Probability of dementia-associated, this recording</div><div class="num" id="v4prob">–</div>
+        <div class="small" style="margin-top:18px" id="v4spkl">All recordings from this speaker, pooled</div><div class="num sm" id="v4spk">–</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="step result" id="s7">
     <h2>Result</h2>
-    <p class="cap">Where this clip falls among held-out clips whose group is known. Both models were trained without this speaker.</p>
+    <p class="cap">Where this clip falls among held-out clips whose group is known. All three models were trained without this speaker.</p>
     <div class="nums">
       <div><div class="num" id="vA">–</div><p>Model A, probe</p></div>
       <div><div class="num" id="vB">–</div><p>Model B, attention network</p></div>
+      <div><div class="num" id="vC">–</div><p>V4 ensemble, saved score</p></div>
     </div>
     <canvas id="plot" height="150"></canvas>
     <div class="keys"><span><i class="sw" style="background:var(--blue)"></i>comparison speakers</span><span><i class="sw" style="background:var(--ochre)"></i>dementia-associated speakers</span><span>Model A score, held out</span></div>
@@ -179,11 +192,12 @@ async function init(){
 function pick(){aud.src='/api/audio/'+$('#clip').value}
 
 function reset(){
-  for(let n=1;n<=6;n++)stage(n,null);
+  for(let n=1;n<=7;n++)stage(n,null);
   fit($('#wave'),124);fit($('#heat'),208);fit($('#wprobe'),40);fit($('#plot'),150);
   $('#wkeys').innerHTML='';$('#transcript').innerHTML='';$('#tkeys').innerHTML='';$('#pcbars').innerHTML='';
   $('#logit').textContent='0.00';$('#pprobe').textContent='–';$('#attbars').innerHTML='';$('#lbars').innerHTML='';
-  $('#patt').textContent='–';$('#prog').textContent='–';$('#progmk').style.opacity=0;$('#vA').textContent='–';$('#vB').textContent='–';
+  $('#patt').textContent='–';$('#prog').textContent='–';$('#progmk').style.opacity=0;$('#vA').textContent='–';$('#vB').textContent='–';$('#vC').textContent='–';
+  $('#v4enc').innerHTML='';for(const i of['#v4prob','#v4spk']){$(i).textContent='–';$(i).style.color=''}$('#v4spkl').textContent='All recordings from this speaker, pooled';
   $('#feats').innerHTML='';$('#reveal').innerHTML='<button class="link" id="revealbtn" style="display:none">Show the recorded group</button>';$('#note').style.display='none';
   $('#playhead').style.opacity=0;S={clips:S.clips};
 }
@@ -246,11 +260,22 @@ const H={
   const k=Math.round(e.prog_percentile*100),m=k%100,sfx=(m>=11&&m<=13)?'th':({1:'st',2:'nd',3:'rd'}[k%10]||'th');
   $('#prog').textContent=`${k}${sfx} percentile`;const mk=$('#progmk');mk.style.opacity=1;await sleep(40);mk.style.left=`calc(${e.prog_percentile*100}% - 1px)`;
   await sleep(1100);stage(5,'done');stage(6,'active')},
+ async v4(e){
+  st('Looking up the saved V4 score.');const E=$('#v4enc');
+  e.encoders.forEach((c,i)=>E.insertAdjacentHTML('beforeend',`<div class="row" style="grid-template-columns:122px 1fr 44px"><span>${c.name}</span><div class="track mid"><div class="fillbar" id="ve${i}"></div></div><span>${(c.prob*100).toFixed(0)}%</span></div>`));
+  await sleep(80);
+  e.encoders.forEach((c,i)=>{const b=$('#ve'+i),wd=Math.abs(c.prob-.5)*100;b.style.background=col(c.prob);b.style.left=c.prob>.5?'50%':(50-wd)+'%';b.style.width=wd+'%'});
+  await sleep(700);
+  $('#v4prob').textContent=(e.prob*100).toFixed(1)+'%';$('#v4prob').style.color=col(e.prob);
+  $('#v4spkl').textContent=e.n_recordings>1?`All ${e.n_recordings} recordings from this speaker, pooled`:'Speaker score (this is their only recording)';
+  $('#v4spk').textContent=(e.speaker_prob*100).toFixed(1)+'%';$('#v4spk').style.color=col(e.speaker_prob);
+  await sleep(900);stage(6,'done');stage(7,'active')},
  async features(e){S.feat=e.items},
  async verdict(e){
   st('Comparing with held-out clips.');
   $('#vA').textContent=(e.prob_probe*100).toFixed(0)+'%';$('#vA').style.color=col(e.prob_probe);
-  $('#vB').textContent=(e.prob_att*100).toFixed(0)+'%';$('#vB').style.color=col(e.prob_att);await sleep(500);
+  $('#vB').textContent=(e.prob_att*100).toFixed(0)+'%';$('#vB').style.color=col(e.prob_att);
+  $('#vC').textContent=(e.prob_v4*100).toFixed(0)+'%';$('#vC').style.color=col(e.prob_v4);await sleep(500);
   const[x,w,h]=fit($('#plot'),150),lo=.2,hi=.8,px=v=>clamp((v-lo)/(hi-lo),0,1)*(w-120)+110;
   const rows=[['comparison',e.scores.comparison,'rgba(47,93,158,.55)',40],['dementia-assoc.',e.scores.dementia,'rgba(185,121,31,.55)',100]];
   font(x,12,'#6a7280');
@@ -266,10 +291,10 @@ const H={
   for(const f of S.feat||[])F.insertAdjacentHTML('beforeend',`<div class="row" style="grid-template-columns:190px 1fr 40px"><span>${f.label}</span><div class="track"><div class="fillbar" id="ft_${f.key}" style="background:#8d96a6;left:0"></div></div><span>${Math.round(f.percentile*100)}%</span></div>`);
   await sleep(60);(S.feat||[]).forEach(f=>$('#ft_'+f.key).style.width=(f.percentile*100)+'%');
   const btn=$('#revealbtn');btn.style.display='';await new Promise(r=>{btn.onclick=r;if(location.hash==='#auto')setTimeout(r,600)});
-  const okA=(e.prob_probe>.5)==!!e.truth,okB=(e.prob_att>.5)==!!e.truth,g=e.truth?'dementia-associated':'comparison';
-  $('#reveal').innerHTML=`This speaker is in the <b>${g}</b> group. Model A said ${(e.prob_probe*100).toFixed(0)}%, which is <span class="${okA?'hit':'miss'}">${okA?'correct':'incorrect'}</span> at a 50% cut-off. Model B said ${(e.prob_att*100).toFixed(0)}%, which is <span class="${okB?'hit':'miss'}">${okB?'correct':'incorrect'}</span>.`;
-  const n=$('#note');n.style.display='';n.textContent=`Across held-out folds the probe scores an AUC of ${e.heldout_auc.probe} and the attention network ${e.heldout_auc.attention}, where 0.5 is a coin flip, so many individual recordings are misjudged. "Dementia-associated" describes the speaker's group in the dataset. It does not mean this recording shows impairment.`;
-  stage(6,'done');st('Done. Pick another recording to continue.')}
+  const okA=(e.prob_probe>.5)==!!e.truth,okB=(e.prob_att>.5)==!!e.truth,okC=(e.prob_v4>.5)==!!e.truth,g=e.truth?'dementia-associated':'comparison';
+  $('#reveal').innerHTML=`This speaker is in the <b>${g}</b> group. Model A said ${(e.prob_probe*100).toFixed(0)}%, which is <span class="${okA?'hit':'miss'}">${okA?'correct':'incorrect'}</span> at a 50% cut-off. Model B said ${(e.prob_att*100).toFixed(0)}%, which is <span class="${okB?'hit':'miss'}">${okB?'correct':'incorrect'}</span>. V4 said ${(e.prob_v4*100).toFixed(0)}%, which is <span class="${okC?'hit':'miss'}">${okC?'correct':'incorrect'}</span>.`;
+  const n=$('#note');n.style.display='';n.textContent=`Across held-out folds the recording-level AUC is ${e.heldout_auc.probe} for the probe, ${e.heldout_auc.attention} for the attention network and ${e.heldout_auc.v4} for V4, where 0.5 is a coin flip. V4 gets about ${Math.round(e.v4_rec_acc*100)}% of single recordings right, so many are still misjudged. "Dementia-associated" describes the speaker's group in the dataset. It does not mean this recording shows impairment.`;
+  stage(7,'done');st('Done. Pick another recording to continue.')}
 };
 
 async function run(){

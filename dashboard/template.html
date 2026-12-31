@@ -136,8 +136,8 @@ code{font-family:var(--mono);font-size:.9em}
   <a class="skip-link" href="#top">Skip to content</a>
   <div class="mark"><i aria-hidden="true"></i>Speech trajectories</div>
   <nav class="jump" aria-label="Sections">
-    <a href="#models"><span>01</span>Models</a><a href="#time"><span>02</span>Temporal ordering</a><a href="#speakers"><span>03</span>Speakers</a>
-    <a href="#features"><span>04</span>Features</a><a href="#states"><span>05</span>States and data</a><a href="#checks"><span>06</span>Verification</a>
+    <a href="#models"><span>01</span>Models</a><a href="#versions"><span>02</span>V2, V3 and V4</a><a href="#time"><span>03</span>Temporal ordering</a><a href="#speakers"><span>04</span>Speakers</a>
+    <a href="#features"><span>05</span>Features</a><a href="#states"><span>06</span>States and data</a><a href="#checks"><span>07</span>Verification</a>
   </nav>
   <div class="side-group"><p class="side-h">Dataset</p><ul class="facts" id="meta"></ul></div>
   <div class="side-foot"><button class="btn" id="theme" type="button" aria-label="Switch colour theme">Dark mode</button></div>
@@ -147,7 +147,7 @@ code{font-family:var(--mono);font-size:.9em}
 <main id="top">
   <div class="hero">
     <div>
-      <p class="eyebrow">V2 analysis · DementiaNet · speaker-grouped 5×5 cross-validation</p>
+      <p class="eyebrow">V2 analysis with V3 and V4 comparison · DementiaNet · speaker-grouped 5×5 cross-validation</p>
       <h1>Learning cognitive-decline trajectories from spontaneous speech</h1>
     </div>
     <p class="lede">FusionNet combines handcrafted acoustic and linguistic features with frozen WavLM and BERT embeddings. It is trained to separate the two groups and to rank each person’s later recordings above their earlier ones. <span class="muted">Every number below is read from the committed result tables. None of it supports clinical staging or diagnosis.</span></p>
@@ -156,11 +156,20 @@ code{font-family:var(--mono);font-size:.9em}
   <div class="kpis" id="kpis"></div>
 
   <section class="block" id="models">
-    <h2>Model performance. <span class="muted">Fusion edges past the recording-quality baseline, not far.</span></h2>
+    <h2>V2 model performance. <span class="muted">Fusion edges past the recording-quality baseline, not far.</span></h2>
     <div class="grid">
       <div class="card c12" id="card-models"></div>
       <div class="card c7" id="card-folds"></div>
       <div class="card c5" id="card-ensemble"></div>
+    </div>
+  </section>
+
+  <section class="block" id="versions">
+    <h2>V2, V3 and V4. <span class="muted">Classification improved with each version. Ordering a person’s recordings did not.</span></h2>
+    <div class="grid">
+      <div class="card c12" id="card-versions"></div>
+      <div class="card c6" id="card-buckets"></div>
+      <div class="card c6" id="card-ordering"></div>
     </div>
   </section>
 
@@ -203,7 +212,7 @@ code{font-family:var(--mono);font-size:.9em}
 </main>
 
 <footer><div>
-  <p>Source: <code>data/results/v2/*.csv</code>, <code>data/results/speaker_group_effects_v1.csv</code> and <code>data/processed/{manifest,recording_order}.csv</code>. Rebuild with <code>python3 dashboard/build.py</code>.</p>
+  <p>Source: <code>data/results/v2/*.csv</code>, <code>data/results/v4/*.csv</code> (V2, V3 and V4 comparison), <code>data/results/speaker_group_effects_v1.csv</code> and <code>data/processed/{manifest,recording_order}.csv</code>. Rebuild with <code>python3 dashboard/build.py</code>.</p>
   <p>Recording order comes from filename suffix buckets and is not independently verified. ASR provenance of the transcripts is unresolved. Group contrasts are descriptive; none survives Benjamini–Hochberg correction across 37 features.</p>
   <p>Design tokens from the tasteskill deal “white-link-blue” with Chivo; chart colours, marks and interaction follow the dataviz method.</p>
 </div></footer>
@@ -411,6 +420,50 @@ function renderEnsemble() {
   body.insertAdjacentHTML("afterend", `<p class="note">V_joint minus quality RF: <b>${c.mean_difference >= 0 ? "+" : ""}${c.mean_difference.toFixed(3)}</b> (interval ${c.low.toFixed(3)} to ${c.high.toFixed(3)}). The interval spans zero.</p>`);
 }
 
+/* ---------- V2 / V3 / V4 ---------- */
+let verMetric = "auc";
+const verColor = v => v === "V4" ? css("--accent") : v === "V3" ? css("--series-2") : css("--dim-2");
+function renderVersions() {
+  const m = verMetric, list = D.versions;
+  const { body } = card("card-versions", {
+    title: "Mean AUC by version",
+    sub: "Dot is the mean across 25 outer folds (5 folds × 5 seeds), all grouped by speaker; whisker spans ± one standard deviation.",
+    tools: `<div class="seg" role="group" aria-label="Metric"><button type="button" data-m="auc" aria-pressed="${m === "auc"}">Recording</button><button type="button" data-m="spk_auc" aria-pressed="${m === "spk_auc"}">Speaker</button></div>`,
+    table: { cols: [{ h: "Version", k: "version" }, { h: "Model", k: "name" }, { h: "Recording AUC", n: 1, f: r => f3(r.auc) }, { h: "SD", n: 1, f: r => f3(r.auc_sd) }, { h: "Speaker AUC", n: 1, f: r => f3(r.spk_auc) }, { h: "SD", n: 1, f: r => f3(r.spk_auc_sd) }, { h: "Speaker accuracy", n: 1, f: r => r.spk_acc == null ? "—" : pct(r.spk_acc) }], rows: list },
+  });
+  document.querySelectorAll("#card-versions [data-m]").forEach(b => b.onclick = () => { verMetric = b.dataset.m; renderVersions(); });
+  const legend = document.createElement("div"); legend.className = "legend";
+  legend.innerHTML = ["V2", "V3", "V4"].map(v => `<span><i class="sw" style="background:${verColor(v)}"></i>${v}</span>`).join("");
+  body.before(legend);
+  intervalPlot(body, list.map(d => ({
+    label: `${d.version} · ${d.name}`, short: `${d.version} ${d.name.split(",")[0]}`, v: d[m], low: d[m] - d[m + "_sd"], high: d[m] + d[m + "_sd"], color: verColor(d.version),
+    tip: `<b>${d.version} · ${d.name}</b><br>Recording AUC <span class="m">${f3(d.auc)} ± ${f3(d.auc_sd)}</span><br>Speaker AUC <span class="m">${f3(d.spk_auc)} ± ${f3(d.spk_auc_sd)}</span>${d.spk_acc == null ? "" : `<br>Speaker accuracy <span class="m">${pct(d.spk_acc)}</span>`}`,
+  })), { domain: [0.45, 0.95], fmt: f3, refs: [{ v: .5, label: "chance" }], aria: "Mean AUC for V2, V3 and V4 models", labW: 320, rowH: 38 });
+  body.insertAdjacentHTML("afterend", `<p class="note">* Adjusted models remove what recording quality, sex and ethnicity explain, fitted on training speakers only, so they need the speaker’s sex and ethnicity as inputs. Speaker accuracy (table view) averages predictions over five seeds first.</p>`);
+}
+function renderBuckets() {
+  const { body } = card("card-buckets", {
+    title: "V4: dementia-group speakers found, by time to onset",
+    sub: "Share of dementia-group speakers classified correctly, using recordings from each period. Whisker is the 95% bootstrap interval.",
+    table: { cols: [{ h: "Period", k: "name" }, { h: "Speakers", n: 1, k: "n" }, { h: "Found", n: 1, f: r => pct(r.sens) }, { h: "Accuracy incl. comparison", n: 1, f: r => pct(r.acc) }, { h: "AUC", n: 1, f: r => f3(r.auc) }], rows: D.buckets },
+  });
+  intervalPlot(body, D.buckets.map(d => ({ label: `${d.name} (n=${d.n})`, short: d.name, v: d.sens, low: d.low, high: d.high, color: css("--accent"), vtext: pct(d.sens),
+    tip: `<b>${d.name}</b><br>Found <span class="m">${pct(d.sens)}</span><br>95% interval <span class="m">${pct(d.low)}–${pct(d.high)}</span><br>Accuracy incl. comparison group <span class="m">${pct(d.acc)}</span>` })),
+    { domain: [0.2, 1], fmt: pct, tick: t => Math.round(t * 100) + "%", aria: "V4 sensitivity by period relative to onset", labW: 200, rowH: 44 });
+  body.insertAdjacentHTML("afterend", `<p class="note">Model: Whisper large-v3 head, adjusted. Every period is compared with the same comparison speakers, ${pct(D.buckets[0].spec)} of whom are classified correctly, so accuracy across periods is not independent. Periods come from filename buckets, not verified dates.</p>`);
+}
+function renderOrdering() {
+  const { body } = card("card-ordering", {
+    title: "Ordering a person’s recordings, by version",
+    sub: `Concordance with the supplied recording order, ${D.ordering[0].n} dementia-group speakers. Whisker is the 95% bootstrap interval.`,
+    table: { cols: [{ h: "Model", k: "name" }, { h: "Concordance", n: 1, f: r => f3(r.c) }, { h: "Low", n: 1, f: r => f3(r.low) }, { h: "High", n: 1, f: r => f3(r.high) }, { h: "p", n: 1, f: r => f3(r.p) }], rows: D.ordering },
+  });
+  intervalPlot(body, D.ordering.map(d => ({ label: d.name, short: d.name.split(",")[0], v: d.c, low: d.low, high: d.high, color: verColor(d.name.slice(0, 2)),
+    tip: `<b>${d.name}</b><br>Concordance <span class="m">${f3(d.c)}</span><br>95% interval <span class="m">${f3(d.low)}–${f3(d.high)}</span><br>One-sided p <span class="m">${f3(d.p)}</span>` })),
+    { domain: [0.3, 0.9], fmt: f3, refs: [{ v: .5, label: "chance" }], aria: "Temporal concordance by version", labW: 200, rowH: 40 });
+  body.insertAdjacentHTML("afterend", `<p class="note">V2 and V3 joint models were trained to rank recordings. The V3 probe and the V4 models were trained only to separate the groups, so their scores are a reference here, not a progression measure.</p>`);
+}
+
 /* ---------- temporal ---------- */
 function renderTemporal() {
   const ids = ["V_joint", "V_cls", "V_audio", "V_text", "V_feat"];
@@ -586,7 +639,7 @@ function renderVerify() {
 
 function renderAll() {
   hideTip();
-  renderHeader(); renderModels(); renderFolds(); renderEnsemble(); renderTemporal(); renderRate();
+  renderHeader(); renderModels(); renderFolds(); renderEnsemble(); renderVersions(); renderBuckets(); renderOrdering(); renderTemporal(); renderRate();
   renderTraj(); renderShap(); renderFamily(); renderGroups(); renderAssoc(); renderStates(); renderData(); renderTypes(); renderVerify();
 }
 renderAll();

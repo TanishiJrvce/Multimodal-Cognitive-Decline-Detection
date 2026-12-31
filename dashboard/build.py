@@ -1,4 +1,4 @@
-"""Build dashboard/index.html from the committed V2 result tables.
+"""Build dashboard/index.html from the committed V2 result tables, plus the V2/V3/V4 comparison tables.
 
 Run from the repository root:  python3 dashboard/build.py
 Reads only files under data/; writes dashboard/index.html (self-contained, data embedded).
@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 R2 = ROOT / "data" / "results" / "v2"
 R1 = ROOT / "data" / "results"
+R4 = R1 / "v4"
 P = ROOT / "data" / "processed"
 HERE = Path(__file__).resolve().parent
 
@@ -156,7 +157,33 @@ for s, pts in sorted(speakers.items()):
     trajectories.append({"speaker": anon_spk, "label": int(m["label"]), "type": m["dementia type"] or "Comparison",
                          "points": anon_pts})
 
+# ---- versions (V2 / V3 / V4 comparison) -------------------------------------
+VERSION_NAMES = {
+    "B7_quality_RF": "Quality-only random forest", "V_joint": "FusionNet, joint", "V_cls": "FusionNet, classification only",
+    "seg_fused": "Attention network, audio + text", "B_lr_wavlm": "WavLM probe, layers 4–9",
+    "B_lr_wavlm_deconf_qual_demog": "WavLM probe, adjusted*",
+    "ENS_4Foundation_audio_only": "4-encoder average", "WV3_MultiLayerSph_audio_only": "Whisper large-v3 head",
+    "WV3_MultiLayerSph_qual_demog": "Whisper large-v3 head, adjusted*", "ENS_BlockSph_V4_qual_demog": "4-encoder ensemble, adjusted*",
+}
+versions = [{"id": x["model_id"], "version": x["version"], "name": VERSION_NAMES[x["model_id"]],
+             "auc": r(x["rec_auc_mean"]), "auc_sd": r(x["rec_auc_sd"]), "spk_auc": r(x["spk_auc_mean"]), "spk_auc_sd": r(x["spk_auc_sd"]),
+             "spk_acc": r(x["oof_spk_acc"]) if x["oof_spk_acc"] else None}
+            for x in rows(R4 / "master_versioned_results_v2_v3_v4.csv") if x["model_id"] in VERSION_NAMES]
+assert len(versions) == len(VERSION_NAMES), "a compared model is missing from the V4 master table"
+BUCKETS = {"post_onset_0y": "After onset", "pre_onset_0_5y": "0–5 years before", "pre_onset_5_10y": "5–10 years before",
+           "pre_onset_10_15y": "10–15 years before"}
+boot = {x["bucket_code"]: x for x in rows(R4 / "year_bucket_bootstrap_v4.csv") if x["model_key"] == "V4_WV3_Sph_qd"}
+buckets = [{"name": n, "n": int(boot[c]["n_dementia_speakers"]), "sens": r(boot[c]["spk_sens"]), "low": r(boot[c]["spk_sens_ci_low"]),
+            "high": r(boot[c]["spk_sens_ci_high"]), "spec": r(boot[c]["spk_spec"]), "acc": r(boot[c]["spk_acc"]), "auc": r(boot[c]["spk_auc"])}
+           for c, n in BUCKETS.items()]
+ORDER_NAMES = {"V2_joint": "V2 FusionNet, joint", "V3_seg_joint": "V3 attention network, joint", "V3_B_lr_wavlm_logit_ref": "V3 WavLM probe",
+               "V4_WV3_MultiLayerSph_qd": "V4 Whisper large-v3 head", "V4_ENS_BlockSph_qd": "V4 4-encoder ensemble"}
+ordering = [{"id": x["model"], "name": ORDER_NAMES[x["model"]], "c": r(x["concordance"]), "low": r(x["ci_low"]), "high": r(x["ci_high"]),
+             "p": r(x["perm_one_sided_p"]), "trained": x["prog_trained"] == "True", "n": int(x["n_speakers"])}
+            for x in rows(R4 / "temporal_v2_v3_v4_comparison.csv") if x["model"] in ORDER_NAMES]
+
 data = {
+    "versions": versions, "buckets": buckets, "ordering": ordering,
     "dataset": dataset, "models": models, "folds": folds, "ensemble": ensemble, "contrasts": contrasts,
     "temporal": temporal, "perm": {"n": int(perm["n_speakers"]), "c": r(perm["concordance"]),
                                    "p": r(perm["one_sided_p"])},
@@ -165,7 +192,7 @@ data = {
     "trajectories": trajectories,
 }
 
-template = (HERE / "template.html").read_text()
+template = (HERE / "template.html").read_text(encoding="utf-8")
 out = template.replace("/*__DATA__*/null", json.dumps(data, separators=(",", ":")))
-(HERE / "index.html").write_text(out)
+(HERE / "index.html").write_text(out, encoding="utf-8")
 print(f"wrote {HERE / 'index.html'} ({len(out) // 1024} KB, {len(trajectories)} trajectories)")
